@@ -32,11 +32,11 @@ H6 appears in a muted tone, useful for annotations or minor notes.
 
 ## Paragraphs and Inline Elements
 
-Regular paragraph text uses a serif typeface optimized for reading. The line length is constrained to approximately 65 characters for comfortable reading.
+Regular paragraph text uses a serif typeface optimized for reading. The line length is constrained to approximately 70 characters for comfortable reading.
 
 You can emphasize text with *italics* or make it **bold** for stronger emphasis. Combine them for ***bold italics*** when needed. You can also use <mark>highlighted text</mark> to draw attention to key phrases.
 
-Links like [this one](#) use the accent color and transition smoothly on hover.
+Links like [this one](#) are bold, italic and underlined, like the details on my business card. The underline gets thicker on hover.
 
 For technical writing, use `inline code` to reference variable names, file paths like `/usr/local/bin`, or short commands. Keyboard shortcuts can be shown as <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>.
 
@@ -95,16 +95,16 @@ For longer code examples, use fenced code blocks:
 
 ```css
 :root {
-  --bg-color: #FAFAF8;
-  --text-color: #2D2926;
-  --link-color: #B5654A;
+  --card-color: #F5CB35;
+  --sheet-color: #F9F7F0;
+  --card-text: #1D1A10;
 }
 
 body {
-  font-family: "Source Serif 4", Georgia, serif;
-  line-height: 1.7;
-  color: var(--text-color);
-  background-color: var(--bg-color);
+  font-family: "FH Serif", Georgia, serif;
+  line-height: 1.68;
+  color: var(--card-text);
+  background-color: var(--card-color);
 }
 ```
 
@@ -122,11 +122,11 @@ Tables are useful for presenting structured data:
 | API Access | No | Yes | Yes |
 | SSO | No | No | Yes |
 
-Tables use the UI font for better readability of data and include subtle row separators.
+Tables use slightly smaller text, with numerals that line up in columns and subtle row separators.
 
 ## Images
 
-Images are displayed at full width with subtle rounded corners:
+Images are centered on the page and can be wider than the text:
 
 ![A placeholder for demonstration](/assets/images/freddie-portrait.jpg)
 
@@ -143,7 +143,7 @@ Use horizontal rules to separate major sections:
 
 ---
 
-The rule above creates a clear visual break between sections without being too prominent.
+The rule above becomes a bold italic ampersand, a clear break between sections without being too prominent.
 
 ## Definition Lists
 
@@ -181,9 +181,9 @@ Elements work together naturally. For example, a blockquote might contain a list
 
 Or a list might contain code:
 
-- Set the primary color with `--link-color: #B5654A`
+- Set the card color with `--card-color: #F5CB35`
 - Adjust spacing using the `--space-md` variable
-- Apply transitions with `transition: color 150ms ease`
+- Center text with `text-align: center`
 
 ---
 
