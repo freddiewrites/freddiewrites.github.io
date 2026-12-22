@@ -37,6 +37,7 @@ export colorPanel = frame {
     children: [
       cardColorSwatch,
       cardTextSwatch,
+      logoColorSwatch,
       cardBorderSwatch,
       cardErrorSwatch,
       cardEmbossSwatch,
@@ -71,6 +72,20 @@ export colorPanel = frame {
 
     tokenValue {
       contents: "#1D1A10"
+    }
+  }
+
+  logoColorSwatch = frame : swatches.swatch {
+    chip {
+      fill[0].color: colorTokens.colors.logo-color
+    }
+
+    tokenName {
+      contents: "logo-color"
+    }
+
+    tokenValue {
+      contents: "card-text"
     }
   }
 
@@ -349,6 +364,12 @@ export darkColorPanel = frame : colorPanel {
       }
     }
 
+    logoColorSwatch {
+      tokenValue {
+        contents: "#DFB836"
+      }
+    }
+
     cardErrorSwatch {
       tokenValue {
         contents: "#F0958A"
@@ -423,7 +444,7 @@ export darkColorPanel = frame : colorPanel {
 
     underlineColorSwatch {
       tokenValue {
-        contents: "#C9A537"
+        contents: "logo-color"
       }
     }
 
