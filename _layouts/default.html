@@ -6,5 +6,6 @@
     {{ content }}
   </main>
   {% unless page.layout == "home" %}{% include footer.html %}{% endunless %}
+  {% if content contains "data-email-link" %}<script src="{{ '/assets/js/email.js' | relative_url }}" defer></script>{% endif %}
 </body>
 </html>

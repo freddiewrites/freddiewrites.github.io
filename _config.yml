@@ -1,7 +1,6 @@
 title: Freddie Harrison
-email: freddie@freddiewrit.es
 description: >-
-  I’m Freddie Harrison, a writer and marketer working on Elyx and Sketch. I write about what I’ve been thinking, seeing and reading.
+  I’m Freddie Harrison, a writer and (accidental) marketer working on Elyx and Sketch. I write about what I’ve been thinking, seeing and reading.
 url: 'https://freddiewrit.es'
 timezone: Europe/London
 locale: en_GB
@@ -30,7 +29,7 @@ defaults:
         path: /assets/images/social-image.png
         width: 1200
         height: 630
-        alt: "A yellow card that reads: Hello, my name is Freddie Harrison. I’m a writer and marketer."
+        alt: "A yellow card that reads: Hello, my name is Freddie Harrison. I’m a writer and (accidental) marketer."
 
 # Build settings
 markdown: kramdown
