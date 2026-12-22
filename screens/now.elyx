@@ -4,6 +4,7 @@ import "tokens/typography.elyx" as typeTokens
 import "blocks/page-layout.elyx" as layouts
 import "controls/text-styles.elyx" as textStyles
 import "blocks/prose-section.elyx" as sections
+import "controls/divider.elyx" as dividers
 
 // The Now page (now.md, _layouts/now.html), showing the latest Now update
 // (_posts/2026-10-03-october-2026.md).
@@ -15,9 +16,11 @@ export now = frame : layouts.sheetLayout {
 
   main {
     sheet {
+      layout.stack.item-gap: lengthTokens.insets.divider-gap,
       overrides: [
         insert(sentence, after = .nil),
-        insert(column, after = sentence)
+        insert(openingDivider, after = sentence),
+        insert(column, after = openingDivider)
       ]
     }
 
@@ -38,6 +41,8 @@ export now = frame : layouts.sheetLayout {
     letter-spacing: -0.8%,
     align: .center
   }
+
+  openingDivider = frame : dividers.divider {}
 
   column = frame {
     width: 100%,

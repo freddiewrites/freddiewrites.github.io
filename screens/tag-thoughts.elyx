@@ -2,6 +2,7 @@ import "tokens/colors.elyx" as colorTokens
 import "tokens/lengths.elyx" as lengthTokens
 import "tokens/typography.elyx" as typeTokens
 import "blocks/page-layout.elyx" as layouts
+import "controls/divider.elyx" as dividers
 
 // The Thoughts tag page (/tags/thoughts/, _layouts/tag.html), one sentence per year.
 // Four boards: desktop light, desktop dark, mobile light and mobile dark.
@@ -11,7 +12,11 @@ export thoughtsTag = frame : layouts.cardLayout {
   top: 0px,
 
   main {
-    overrides: [insert(sentence, after = .nil), insert(years, after = sentence)]
+    overrides: [
+      insert(sentence, after = .nil),
+      insert(openingDivider, after = sentence),
+      insert(years, after = openingDivider)
+    ]
   }
 
   sentence = text {
@@ -32,6 +37,8 @@ export thoughtsTag = frame : layouts.cardLayout {
     letter-spacing: -0.8%,
     align: .center
   }
+
+  openingDivider = frame : dividers.divider {}
 
   years = frame {
     width: 100%,
@@ -151,13 +158,21 @@ export thoughtsTag = frame : layouts.cardLayout {
       align: .center
     }
 
-    // 1em more space above the last line.
+    // The last line has a divider and 1em more space above it.
     ending = frame {
       width: 100%,
       height: .auto,
-      layout: {stack: {direction: .column}},
+      layout: {
+        stack: {
+          direction: .column,
+          align-items: .center,
+          item-gap: lengthTokens.insets.divider-gap
+        }
+      },
       padding-top: typeTokens.fontSizes.closing,
-      children: wayBack,
+      children: [endingDivider, wayBack],
+
+      endingDivider = frame : dividers.divider {}
 
       wayBack = text {
         width: 100%,

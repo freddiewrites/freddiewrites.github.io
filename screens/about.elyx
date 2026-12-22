@@ -7,6 +7,7 @@ import "blocks/portrait.elyx" as portraits
 import "blocks/prose-section.elyx" as sections
 import "controls/experience-item.elyx" as experience
 import "controls/award-item.elyx" as awards
+import "controls/divider.elyx" as dividers
 
 // The About page (about.markdown) in _layouts/page.html.
 // Four boards: desktop light, desktop dark, mobile light and mobile dark.
@@ -19,8 +20,7 @@ export about = frame : layouts.sheetLayout {
     sheet {
       overrides: [
         insert(aboutPortrait, after = .nil),
-        insert(sentence, after = aboutPortrait),
-        insert(column, after = sentence)
+        insert(textGroup, after = aboutPortrait)
       ]
     }
 
@@ -31,443 +31,459 @@ export about = frame : layouts.sheetLayout {
 
   aboutPortrait = frame : portraits.portrait {}
 
-  sentence = text {
-    width: 100%,
-    fill: colorTokens.colors.heading-color,
-    subrange: {range: [4, 20], font-style: "Bold Italic", underline: .single},
-    contents: "I’m Freddie Harrison, a writer turned full-stack marketer who cares about making things simple, accessible and human.",
-    font-size: typeTokens.fontSizes.sheet-sentence,
-    font-family: typeTokens.fonts.font-body,
-    font-style: "Medium",
-    line-height: typeTokens.lineHeights.sentence,
-    letter-spacing: -0.8%,
-    align: .center
-  }
-
-  column = frame {
+  // The sentence, divider and text sit closer together than the portrait does.
+  textGroup = frame {
     width: 100%,
     height: .auto,
-    max-width: lengthTokens.sizes.content-width,
     layout: {
-      stack: {direction: .column, item-gap: lengthTokens.textGaps.section-gap}
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: lengthTokens.insets.divider-gap
+      }
     },
-    children: [aboutText, clients, experienceSection, awardsSection, colophon],
+    children: [sentence, openingDivider, column],
 
-    aboutText = frame {
+    sentence = text {
+      width: 100%,
+      fill: colorTokens.colors.heading-color,
+      subrange: {range: [4, 20], font-style: "Bold Italic", underline: .single},
+      contents: "I’m Freddie Harrison, a writer turned full-stack marketer who cares about making things simple, accessible and human.",
+      font-size: typeTokens.fontSizes.sheet-sentence,
+      font-family: typeTokens.fonts.font-body,
+      font-style: "Medium",
+      line-height: typeTokens.lineHeights.sentence,
+      letter-spacing: -0.8%,
+      align: .center
+    }
+
+    openingDivider = frame : dividers.divider {}
+
+    column = frame {
       width: 100%,
       height: .auto,
+      max-width: lengthTokens.sizes.content-width,
       layout: {
-        stack: {
-          direction: .column,
-          item-gap: lengthTokens.textGaps.paragraph-gap
-        }
+        stack: {direction: .column, item-gap: lengthTokens.textGaps.section-gap}
       },
-      children: [
-        background,
-        currentWork,
-        homeLife,
-        previousRoles,
-        firstJob,
-        education,
-        awardsSummary,
-        findMe
-      ],
+      children: [aboutText, clients, experienceSection, awardsSection, colophon],
 
-      background = text : textStyles.paragraph {
-        width: 100%,
-        contents: "I’ve spent over a decade creating content, comms, and copy for universities, non-profits, SaaS products, and two of the UK’s most valuable brands."
-      }
-
-      currentWork = text {
-        width: 100%,
-        fill: colorTokens.colors.text-color,
-        subrange: [
-          {range: [26, 30], font-style: "Bold Italic", underline: .single},
-          {range: [35, 41], font-style: "Bold Italic", underline: .single}
-        ],
-        contents: "Right now, I’m working on Elyx and Sketch.",
-        font-size: typeTokens.fontSizes.body,
-        font-family: typeTokens.fonts.font-body,
-        line-height: typeTokens.lineHeights.body
-      }
-
-      homeLife = text : textStyles.paragraph {
-        width: 100%,
-        contents: "I work remotely and live in Buckinghamshire (UK) with my lovely wife and son. Outside of work, I’m usually reading, walking, lifting weights, or nerding out about making coffee."
-      }
-
-      previousRoles = text {
-        width: 100%,
-        fill: colorTokens.colors.text-color,
-        subrange: [
-          {range: [51, 55], font-style: "Bold Italic", underline: .single},
-          {range: [131, 152], font-style: "Bold Italic", underline: .single}
-        ],
-        contents: "Previously, I was a senior writer at Sideshow (now Gain), a freelance copywriter, and web editor for Arts University Bournemouth’s award-winning website.",
-        font-size: typeTokens.fontSizes.body,
-        font-family: typeTokens.fonts.font-body,
-        line-height: typeTokens.lineHeights.body
-      }
-
-      firstJob = text {
-        width: 100%,
-        fill: colorTokens.colors.text-color,
-        subrange: {
-          range: [78, 98],
-          font-style: "Bold Italic",
-          underline: .single
-        },
-        contents: "I got my start at iCreate Magazine, where I co-authored the iTunes bestseller iCloud for Beginners and worked my way up to Features Editor.",
-        font-size: typeTokens.fontSizes.body,
-        font-family: typeTokens.fonts.font-body,
-        line-height: typeTokens.lineHeights.body
-      }
-
-      education = text {
-        width: 100%,
-        fill: colorTokens.colors.text-color,
-        subrange: {
-          range: [63, 85],
-          font-style: "Bold Italic",
-          underline: .single
-        },
-        contents: "I graduated from the renowned Multi-Media Journalism degree at Bournemouth University.",
-        font-size: typeTokens.fontSizes.body,
-        font-family: typeTokens.fonts.font-body,
-        line-height: typeTokens.lineHeights.body
-      }
-
-      awardsSummary = text : textStyles.paragraph {
-        width: 100%,
-        contents: "My work has won awards from Computer Arts, the Chartered Institute of Marketing and HEIST, among others."
-      }
-
-      findMe = text {
-        width: 100%,
-        fill: colorTokens.colors.text-color,
-        subrange: [
-          {range: [24, 25], font-style: "Bold Italic", underline: .single},
-          {range: [30, 38], font-style: "Bold Italic", underline: .single}
-        ],
-        contents: "You can also find me on X and LinkedIn.",
-        font-size: typeTokens.fontSizes.body,
-        font-family: typeTokens.fonts.font-body,
-        line-height: typeTokens.lineHeights.body
-      }
-    }
-
-    clients = frame : sections.proseSection {
-      width: 100%,
-
-      sectionBody {
-        overrides: [
-          insert(clientList, after = .nil),
-          remove(sections.proseSection.sectionBody.sectionText)
-        ]
-      }
-
-      sectionHeading {
-        contents: "Selected clients"
-      }
-
-      clientList = text : textStyles.paragraph {
-        width: 100%,
-        contents: "Arts University Bournemouth, Bond & Coyne, Brunel University London, BT, Direct Line, EE, Experian, Future Publishing, Harper Adams University, HSBC, Investec Asset Management, Sketch, Kingston University, Visa."
-      }
-    }
-
-    experienceSection = frame : sections.proseSection {
-      width: 100%,
-
-      sectionBody {
-        overrides: [
-          insert(experienceList, after = .nil),
-          remove(sections.proseSection.sectionBody.sectionText)
-        ]
-      }
-
-      sectionHeading {
-        contents: "Experience"
-      }
-
-      experienceList = frame {
+      aboutText = frame {
         width: 100%,
         height: .auto,
-        layout: {stack: {direction: .column}},
-        border: {color: colorTokens.colors.border-color, sides: .bottom},
+        layout: {
+          stack: {
+            direction: .column,
+            item-gap: lengthTokens.textGaps.paragraph-gap
+          }
+        },
         children: [
-          elyxRole,
-          sketchRole,
-          sideshowRole,
-          freelanceRole,
-          aubRole,
-          icreateRole
+          background,
+          currentWork,
+          homeLife,
+          previousRoles,
+          firstJob,
+          education,
+          awardsSummary,
+          findMe
         ],
 
-        elyxRole = frame : experience.experienceItem {
+        background = text : textStyles.paragraph {
           width: 100%,
-
-          years {
-            contents: "2026–Now"
-          }
-
-          details {
-            role {
-              contents: "Founding Team Member, Elyx"
-            }
-
-            summary {
-              contents: "Defining Elyx’s early voice and communications. Bringing the product out of stealth and into private beta."
-            }
-          }
+          contents: "I’ve spent over a decade creating content, comms, and copy for universities, non-profits, SaaS products, and two of the UK’s most valuable brands."
         }
 
-        sketchRole = frame : experience.experienceItem {
+        currentWork = text {
           width: 100%,
-
-          years {
-            contents: "2020–Now"
-          }
-
-          details {
-            role {
-              contents: "Marketing Lead, Sketch"
-            }
-
-            summary {
-              contents: "Leading marketing for the design tool used by thousands — from freelancers to the Fortune 500."
-            }
-          }
+          fill: colorTokens.colors.text-color,
+          subrange: [
+            {range: [26, 30], font-style: "Bold Italic", underline: .single},
+            {range: [35, 41], font-style: "Bold Italic", underline: .single}
+          ],
+          contents: "Right now, I’m working on Elyx and Sketch.",
+          font-size: typeTokens.fontSizes.body,
+          font-family: typeTokens.fonts.font-body,
+          line-height: typeTokens.lineHeights.body
         }
 
-        sideshowRole = frame : experience.experienceItem {
+        homeLife = text : textStyles.paragraph {
           width: 100%,
-
-          years {
-            contents: "2017–2019"
-          }
-
-          details {
-            role {
-              contents: "Senior Writer, Sideshow"
-            }
-
-            summary {
-              contents: "Wrote for Sideshow’s roster of clients across tech, telecoms, and finance."
-            }
-          }
+          contents: "I work remotely and live in Buckinghamshire (UK) with my lovely wife and son. Outside of work, I’m usually reading, walking, lifting weights, or nerding out about making coffee."
         }
 
-        freelanceRole = frame : experience.experienceItem {
+        previousRoles = text {
           width: 100%,
-
-          years {
-            contents: "2015–2017"
-          }
-
-          details {
-            role {
-              contents: "Freelance Copywriter"
-            }
-
-            summary {
-              contents: "Independent work for universities, charities, and creative agencies."
-            }
-          }
+          fill: colorTokens.colors.text-color,
+          subrange: [
+            {range: [51, 55], font-style: "Bold Italic", underline: .single},
+            {range: [131, 152], font-style: "Bold Italic", underline: .single}
+          ],
+          contents: "Previously, I was a senior writer at Sideshow (now Gain), a freelance copywriter, and web editor for Arts University Bournemouth’s award-winning website.",
+          font-size: typeTokens.fontSizes.body,
+          font-family: typeTokens.fonts.font-body,
+          line-height: typeTokens.lineHeights.body
         }
 
-        aubRole = frame : experience.experienceItem {
+        firstJob = text {
           width: 100%,
-
-          years {
-            contents: "2013–2015"
-          }
-
-          details {
-            role {
-              contents: "Web Editor, Arts University Bournemouth"
-            }
-
-            summary {
-              contents: "Led content strategy and copy for an award-winning website and app launch."
-            }
-          }
+          fill: colorTokens.colors.text-color,
+          subrange: {
+            range: [78, 98],
+            font-style: "Bold Italic",
+            underline: .single
+          },
+          contents: "I got my start at iCreate Magazine, where I co-authored the iTunes bestseller iCloud for Beginners and worked my way up to Features Editor.",
+          font-size: typeTokens.fontSizes.body,
+          font-family: typeTokens.fonts.font-body,
+          line-height: typeTokens.lineHeights.body
         }
 
-        icreateRole = frame : experience.experienceItem {
+        education = text {
           width: 100%,
+          fill: colorTokens.colors.text-color,
+          subrange: {
+            range: [63, 85],
+            font-style: "Bold Italic",
+            underline: .single
+          },
+          contents: "I graduated from the renowned Multi-Media Journalism degree at Bournemouth University.",
+          font-size: typeTokens.fontSizes.body,
+          font-family: typeTokens.fonts.font-body,
+          line-height: typeTokens.lineHeights.body
+        }
 
-          years {
-            contents: "2011–2013"
-          }
+        awardsSummary = text : textStyles.paragraph {
+          width: 100%,
+          contents: "My work has won awards from Computer Arts, the Chartered Institute of Marketing and HEIST, among others."
+        }
 
-          details {
-            role {
-              contents: "Features Editor, iCreate Magazine"
-            }
-
-            summary {
-              contents: "Started as a staff writer, promoted to features editor. Co-authored the iTunes bestseller iCloud for Beginners."
-            }
-          }
+        findMe = text {
+          width: 100%,
+          fill: colorTokens.colors.text-color,
+          subrange: [
+            {range: [24, 25], font-style: "Bold Italic", underline: .single},
+            {range: [30, 38], font-style: "Bold Italic", underline: .single}
+          ],
+          contents: "You can also find me on X and LinkedIn.",
+          font-size: typeTokens.fontSizes.body,
+          font-family: typeTokens.fonts.font-body,
+          line-height: typeTokens.lineHeights.body
         }
       }
-    }
 
-    awardsSection = frame : sections.proseSection {
-      width: 100%,
-
-      sectionBody {
-        overrides: [
-          insert(awardList, after = .nil),
-          remove(sections.proseSection.sectionBody.sectionText)
-        ]
-      }
-
-      sectionHeading {
-        contents: "Awards"
-      }
-
-      awardList = frame {
+      clients = frame : sections.proseSection {
         width: 100%,
-        height: .auto,
-        layout: {stack: {direction: .column}},
-        border: {color: colorTokens.colors.border-color, sides: .bottom},
-        children: [
-          heistInnovation,
-          brandImpactEducation,
-          heistEmployer,
-          cimGrandPrix,
-          cimInnovation,
-          brandImpactCampaign,
-          heistCreativity,
-          heistWebsite
-        ],
 
-        heistInnovation = frame : awards.awardItem {
-          width: 100%,
-
-          awardYear {
-            contents: "2017"
-          }
-
-          awardName {
-            contents: "HEIST Awards — Best Use of Innovation"
-          }
+        sectionBody {
+          overrides: [
+            insert(clientList, after = .nil),
+            remove(sections.proseSection.sectionBody.sectionText)
+          ]
         }
 
-        brandImpactEducation = frame : awards.awardItem {
-          width: 100%,
-
-          awardYear {
-            contents: "2016"
-          }
-
-          awardName {
-            contents: "Brand Impact Awards — Education"
-          }
+        sectionHeading {
+          contents: "Selected clients"
         }
 
-        heistEmployer = frame : awards.awardItem {
+        clientList = text : textStyles.paragraph {
           width: 100%,
-
-          awardYear {
-            contents: "2016"
-          }
-
-          awardName {
-            contents: "HEIST Awards — Employer Marketing Initiative"
-          }
-        }
-
-        cimGrandPrix = frame : awards.awardItem {
-          width: 100%,
-
-          awardYear {
-            contents: "2015"
-          }
-
-          awardName {
-            contents: "CIM Excellence Awards — Chair’s Grand Prix"
-          }
-        }
-
-        cimInnovation = frame : awards.awardItem {
-          width: 100%,
-
-          awardYear {
-            contents: "2015"
-          }
-
-          awardName {
-            contents: "CIM Excellence Awards — Innovation"
-          }
-        }
-
-        brandImpactCampaign = frame : awards.awardItem {
-          width: 100%,
-
-          awardYear {
-            contents: "2014"
-          }
-
-          awardName {
-            contents: "Brand Impact Awards — Best Education Campaign"
-          }
-        }
-
-        heistCreativity = frame : awards.awardItem {
-          width: 100%,
-
-          awardYear {
-            contents: "2014"
-          }
-
-          awardName {
-            contents: "Heist Awards — Creativity and Innovation"
-          }
-        }
-
-        heistWebsite = frame : awards.awardItem {
-          width: 100%,
-
-          awardYear {
-            contents: "2014"
-          }
-
-          awardName {
-            contents: "Heist Awards — Best Website"
-          }
+          contents: "Arts University Bournemouth, Bond & Coyne, Brunel University London, BT, Direct Line, EE, Experian, Future Publishing, Harper Adams University, HSBC, Investec Asset Management, Sketch, Kingston University, Visa."
         }
       }
-    }
 
-    colophon = frame : sections.proseSection {
-      width: 100%,
-
-      sectionBody {
-        overrides: [
-          insert(colophonText, after = .nil),
-          remove(sections.proseSection.sectionBody.sectionText)
-        ]
-      }
-
-      sectionHeading {
-        contents: "Colophon"
-      }
-
-      colophonText = text {
+      experienceSection = frame : sections.proseSection {
         width: 100%,
-        fill: colorTokens.colors.text-color,
-        subrange: [
-          {range: [21, 27], font-style: "Bold Italic", underline: .single},
-          {range: [45, 57], font-style: "Bold Italic", underline: .single},
-          {range: [94, 105], font-style: "Bold Italic", underline: .single}
-        ],
-        contents: "This website runs on Jekyll and is hosted on GitHub Pages. I built it with a lot of help from Claude Code. There are no trackers or analytics.",
-        font-size: typeTokens.fontSizes.body,
-        font-family: typeTokens.fonts.font-body,
-        line-height: typeTokens.lineHeights.body
+
+        sectionBody {
+          overrides: [
+            insert(experienceList, after = .nil),
+            remove(sections.proseSection.sectionBody.sectionText)
+          ]
+        }
+
+        sectionHeading {
+          contents: "Experience"
+        }
+
+        experienceList = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          border: {color: colorTokens.colors.border-color, sides: .bottom},
+          children: [
+            elyxRole,
+            sketchRole,
+            sideshowRole,
+            freelanceRole,
+            aubRole,
+            icreateRole
+          ],
+
+          elyxRole = frame : experience.experienceItem {
+            width: 100%,
+
+            years {
+              contents: "2026–Now"
+            }
+
+            details {
+              role {
+                contents: "Founding Team Member, Elyx"
+              }
+
+              summary {
+                contents: "Defining Elyx’s early voice and communications. Bringing the product out of stealth and into private beta."
+              }
+            }
+          }
+
+          sketchRole = frame : experience.experienceItem {
+            width: 100%,
+
+            years {
+              contents: "2020–Now"
+            }
+
+            details {
+              role {
+                contents: "Marketing Lead, Sketch"
+              }
+
+              summary {
+                contents: "Leading marketing for the design tool used by thousands — from freelancers to the Fortune 500."
+              }
+            }
+          }
+
+          sideshowRole = frame : experience.experienceItem {
+            width: 100%,
+
+            years {
+              contents: "2017–2019"
+            }
+
+            details {
+              role {
+                contents: "Senior Writer, Sideshow"
+              }
+
+              summary {
+                contents: "Wrote for Sideshow’s roster of clients across tech, telecoms, and finance."
+              }
+            }
+          }
+
+          freelanceRole = frame : experience.experienceItem {
+            width: 100%,
+
+            years {
+              contents: "2015–2017"
+            }
+
+            details {
+              role {
+                contents: "Freelance Copywriter"
+              }
+
+              summary {
+                contents: "Independent work for universities, charities, and creative agencies."
+              }
+            }
+          }
+
+          aubRole = frame : experience.experienceItem {
+            width: 100%,
+
+            years {
+              contents: "2013–2015"
+            }
+
+            details {
+              role {
+                contents: "Web Editor, Arts University Bournemouth"
+              }
+
+              summary {
+                contents: "Led content strategy and copy for an award-winning website and app launch."
+              }
+            }
+          }
+
+          icreateRole = frame : experience.experienceItem {
+            width: 100%,
+
+            years {
+              contents: "2011–2013"
+            }
+
+            details {
+              role {
+                contents: "Features Editor, iCreate Magazine"
+              }
+
+              summary {
+                contents: "Started as a staff writer, promoted to features editor. Co-authored the iTunes bestseller iCloud for Beginners."
+              }
+            }
+          }
+        }
+      }
+
+      awardsSection = frame : sections.proseSection {
+        width: 100%,
+
+        sectionBody {
+          overrides: [
+            insert(awardList, after = .nil),
+            remove(sections.proseSection.sectionBody.sectionText)
+          ]
+        }
+
+        sectionHeading {
+          contents: "Awards"
+        }
+
+        awardList = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column}},
+          border: {color: colorTokens.colors.border-color, sides: .bottom},
+          children: [
+            heistInnovation,
+            brandImpactEducation,
+            heistEmployer,
+            cimGrandPrix,
+            cimInnovation,
+            brandImpactCampaign,
+            heistCreativity,
+            heistWebsite
+          ],
+
+          heistInnovation = frame : awards.awardItem {
+            width: 100%,
+
+            awardYear {
+              contents: "2017"
+            }
+
+            awardName {
+              contents: "HEIST Awards — Best Use of Innovation"
+            }
+          }
+
+          brandImpactEducation = frame : awards.awardItem {
+            width: 100%,
+
+            awardYear {
+              contents: "2016"
+            }
+
+            awardName {
+              contents: "Brand Impact Awards — Education"
+            }
+          }
+
+          heistEmployer = frame : awards.awardItem {
+            width: 100%,
+
+            awardYear {
+              contents: "2016"
+            }
+
+            awardName {
+              contents: "HEIST Awards — Employer Marketing Initiative"
+            }
+          }
+
+          cimGrandPrix = frame : awards.awardItem {
+            width: 100%,
+
+            awardYear {
+              contents: "2015"
+            }
+
+            awardName {
+              contents: "CIM Excellence Awards — Chair’s Grand Prix"
+            }
+          }
+
+          cimInnovation = frame : awards.awardItem {
+            width: 100%,
+
+            awardYear {
+              contents: "2015"
+            }
+
+            awardName {
+              contents: "CIM Excellence Awards — Innovation"
+            }
+          }
+
+          brandImpactCampaign = frame : awards.awardItem {
+            width: 100%,
+
+            awardYear {
+              contents: "2014"
+            }
+
+            awardName {
+              contents: "Brand Impact Awards — Best Education Campaign"
+            }
+          }
+
+          heistCreativity = frame : awards.awardItem {
+            width: 100%,
+
+            awardYear {
+              contents: "2014"
+            }
+
+            awardName {
+              contents: "Heist Awards — Creativity and Innovation"
+            }
+          }
+
+          heistWebsite = frame : awards.awardItem {
+            width: 100%,
+
+            awardYear {
+              contents: "2014"
+            }
+
+            awardName {
+              contents: "Heist Awards — Best Website"
+            }
+          }
+        }
+      }
+
+      colophon = frame : sections.proseSection {
+        width: 100%,
+
+        sectionBody {
+          overrides: [
+            insert(colophonText, after = .nil),
+            remove(sections.proseSection.sectionBody.sectionText)
+          ]
+        }
+
+        sectionHeading {
+          contents: "Colophon"
+        }
+
+        colophonText = text {
+          width: 100%,
+          fill: colorTokens.colors.text-color,
+          subrange: [
+            {range: [21, 27], font-style: "Bold Italic", underline: .single},
+            {range: [45, 57], font-style: "Bold Italic", underline: .single},
+            {range: [94, 105], font-style: "Bold Italic", underline: .single}
+          ],
+          contents: "This website runs on Jekyll and is hosted on GitHub Pages. I built it with a lot of help from Claude Code. There are no trackers or analytics.",
+          font-size: typeTokens.fontSizes.body,
+          font-family: typeTokens.fonts.font-body,
+          line-height: typeTokens.lineHeights.body
+        }
       }
     }
   }

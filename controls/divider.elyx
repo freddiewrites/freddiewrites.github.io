@@ -1,0 +1,12 @@
+import "tokens/colors.elyx" as colorTokens
+import "tokens/lengths.elyx" as lengthTokens
+
+// The short line that sets a centered opening apart from what follows it, on
+// posts, About, Now and the lists of posts (_layout.scss).
+export divider = frame {
+  left: 0px,
+  top: 0px,
+  width: lengthTokens.sizes.divider-width,
+  height: 1px,
+  fill: colorTokens.colors.divider-color
+}

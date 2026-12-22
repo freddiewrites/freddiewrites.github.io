@@ -2,8 +2,10 @@ import "tokens/colors.elyx" as colorTokens
 import "tokens/lengths.elyx" as lengthTokens
 import "tokens/typography.elyx" as typeTokens
 import "controls/text-styles.elyx" as textStyles
+import "controls/divider.elyx" as dividers
 
 // The post title and the sentence under it, from _layouts/post.html.
+// A post with a lead image has the image in place of the second divider.
 // The byline is a plain text layer so its links can carry inline styles.
 export postHeader = frame {
   left: 0px,
@@ -13,14 +15,16 @@ export postHeader = frame {
   layout: {
     direction: .column,
     align-items: .center,
-    item-gap: lengthTokens.insets.header-gap
+    item-gap: lengthTokens.insets.divider-gap
   },
-  children: [postTitle, bylineColumn],
+  children: [postTitle, titleDivider, bylineColumn, bylineDivider],
 
   postTitle = text : textStyles.heading1 {
     width: 100%,
     contents: "Style Guide"
   }
+
+  titleDivider = frame : dividers.divider {}
 
   bylineColumn = frame {
     width: 100%,
@@ -41,4 +45,6 @@ export postHeader = frame {
       align: .center
     }
   }
+
+  bylineDivider = frame : dividers.divider {}
 }

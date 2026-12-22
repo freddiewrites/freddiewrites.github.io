@@ -38,6 +38,7 @@ export sizes = tokens {
   // The two columns of the experience and awards lists.
   years-width: 101,
   details-width: 483,
+  divider-width: 92,
   mark-size: 48,
   home-mark-size: 61
 }
@@ -55,7 +56,8 @@ export insets = tokens {
   sheet-padding-y: 72,
   // Between a sheet's opening and its text.
   sheet-gap: 45,
-  header-gap: 25,
+  // Above and below the short dividers.
+  divider-gap: 31,
   // Between the sheet and the closing line.
   sheet-closing-gap: 61,
   sheet-page-bottom: 41,

@@ -27,6 +27,7 @@ export styleGuidePost = frame : layouts.sheetLayout {
 
   main {
     sheet {
+      layout.stack.item-gap: lengthTokens.insets.divider-gap,
       overrides: [insert(header, after = .nil), insert(column, after = header)]
     }
 

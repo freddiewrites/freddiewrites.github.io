@@ -2,6 +2,7 @@ import "tokens/colors.elyx" as colorTokens
 import "tokens/lengths.elyx" as lengthTokens
 import "tokens/typography.elyx" as typeTokens
 import "blocks/page-layout.elyx" as layouts
+import "controls/divider.elyx" as dividers
 
 // The Posts archive (posts.md): every visible post, one sentence per year
 // (_includes/post-archive.html).
@@ -12,7 +13,11 @@ export posts = frame : layouts.cardLayout {
   top: 0px,
 
   main {
-    overrides: [insert(sentence, after = .nil), insert(years, after = sentence)]
+    overrides: [
+      insert(sentence, after = .nil),
+      insert(openingDivider, after = sentence),
+      insert(years, after = openingDivider)
+    ]
   }
 
   sentence = text {
@@ -33,6 +38,8 @@ export posts = frame : layouts.cardLayout {
     letter-spacing: -0.8%,
     align: .center
   }
+
+  openingDivider = frame : dividers.divider {}
 
   years = frame {
     width: 100%,
@@ -248,13 +255,21 @@ export posts = frame : layouts.cardLayout {
       align: .center
     }
 
-    // 1em more space above the last line.
+    // The last line has a divider and 1em more space above it.
     ending = frame {
       width: 100%,
       height: .auto,
-      layout: {stack: {direction: .column}},
+      layout: {
+        stack: {
+          direction: .column,
+          align-items: .center,
+          item-gap: lengthTokens.insets.divider-gap
+        }
+      },
       padding-top: typeTokens.fontSizes.closing,
-      children: wayBack,
+      children: [endingDivider, wayBack],
+
+      endingDivider = frame : dividers.divider {}
 
       wayBack = text {
         width: 100%,

@@ -20,5 +20,6 @@ export darkColors = tokens : base.colors {
   mark-bg: rgb(36.0784%, 29.0196%, 12.1569%),
   // Muted card yellow, only ever used for lines, never text.
   underline-color: rgb(78.8235%, 64.7059%, 21.5686%),
-  selection-bg: rgb(78.8235%, 64.7059%, 21.5686%, 35%)
+  selection-bg: rgb(78.8235%, 64.7059%, 21.5686%, 35%),
+  divider-color: rgb(90.1961%, 88.2353%, 83.5294%, 32%)
 }
