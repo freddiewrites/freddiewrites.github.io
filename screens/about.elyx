@@ -115,10 +115,10 @@ export about = frame : layouts.sheetLayout {
           width: 100%,
           fill: colorTokens.colors.text-color,
           subrange: [
-            {range: [24, 25], font-style: "Bold Italic", underline: .single},
-            {range: [30, 38], font-style: "Bold Italic", underline: .single}
+            {range: [19, 20], font-style: "Bold Italic", underline: .single},
+            {range: [25, 33], font-style: "Bold Italic", underline: .single}
           ],
-          contents: "You can also find me on X and LinkedIn.",
+          contents: "You can find me on X and LinkedIn.",
           font-size: typeTokens.fontSizes.body,
           font-family: typeTokens.fonts.font-body,
           line-height: typeTokens.lineHeights.body
@@ -181,13 +181,29 @@ export about = frame : layouts.sheetLayout {
             }
 
             details {
-              role {
-                contents: "Founding Team Member, Elyx"
-              }
+              overrides: [
+                insert(elyxTitle, after = .nil),
+                remove(experience.experienceItem.details.role)
+              ],
 
               summary {
-                contents: "Shaping Elyx’s early voice, and taking it from stealth to private beta."
+                contents: "Shaping Elyx’s early voice, and taking it from stealth to launch."
               }
+            }
+
+            elyxTitle = text {
+              width: 100%,
+              fill: colorTokens.colors.text-color,
+              subrange: {
+                range: [22, 26],
+                font-style: "Bold Italic",
+                underline: .single
+              },
+              contents: "Founding Team Member, Elyx",
+              font-size: typeTokens.fontSizes.body,
+              font-family: typeTokens.fonts.font-body,
+              font-style: "Bold",
+              line-height: typeTokens.lineHeights.body
             }
           }
 
@@ -199,13 +215,29 @@ export about = frame : layouts.sheetLayout {
             }
 
             details {
-              role {
-                contents: "Marketing Lead, Sketch"
-              }
+              overrides: [
+                insert(sketchTitle, after = .nil),
+                remove(experience.experienceItem.details.role)
+              ],
 
               summary {
                 contents: "Leading marketing for the design tool used by thousands — from freelancers to the Fortune 500."
               }
+            }
+
+            sketchTitle = text {
+              width: 100%,
+              fill: colorTokens.colors.text-color,
+              subrange: {
+                range: [16, 22],
+                font-style: "Bold Italic",
+                underline: .single
+              },
+              contents: "Marketing Lead, Sketch",
+              font-size: typeTokens.fontSizes.body,
+              font-family: typeTokens.fonts.font-body,
+              font-style: "Bold",
+              line-height: typeTokens.lineHeights.body
             }
           }
 

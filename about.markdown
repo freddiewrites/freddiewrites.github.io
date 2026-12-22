@@ -20,7 +20,7 @@ I studied Multi-Media Journalism at [Bournemouth University](https://www.bournem
 
 These days I work remotely from Buckinghamshire (UK), where I live with my lovely wife and son. Outside of work, I’m usually reading, walking, lifting weights, or nerding out about making coffee.
 
-You can also find me on [X](https://twitter.com/freddiewrites) and [LinkedIn](https://www.linkedin.com/in/fharrison/).
+You can find me on [X](https://twitter.com/freddiewrites) and [LinkedIn](https://www.linkedin.com/in/fharrison/).
 
 ## Selected clients
 Arts University Bournemouth, Bond & Coyne, Brunel University London, BT, Direct Line, EE, Experian, Future Publishing, Harper Adams University, HSBC, Investec Asset Management, Sketch, Kingston University, Visa.
@@ -31,14 +31,14 @@ Arts University Bournemouth, Bond & Coyne, Brunel University London, BT, Direct 
   <li class="experience-item">
     <span class="experience-years">2026–Now</span>
     <div class="experience-details">
-      <div class="experience-role">Founding Team Member, Elyx</div>
-      <div class="experience-summary">Shaping Elyx’s early voice, and taking it from stealth to private beta.</div>
+      <div class="experience-role">Founding Team Member, <a href="https://www.elyx.design">Elyx</a></div>
+      <div class="experience-summary">Shaping Elyx’s early voice, and taking it from stealth to launch.</div>
     </div>
   </li>
   <li class="experience-item">
     <span class="experience-years">2020–Now</span>
     <div class="experience-details">
-      <div class="experience-role">Marketing Lead, Sketch</div>
+      <div class="experience-role">Marketing Lead, <a href="https://www.sketch.com">Sketch</a></div>
       <div class="experience-summary">Leading marketing for the design tool used by thousands — from freelancers to the Fortune 500.</div>
     </div>
   </li>
