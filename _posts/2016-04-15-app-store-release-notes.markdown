@@ -5,7 +5,7 @@ categories: thoughts
 excerpt: If you’re an indie developer trying to make yoiur mark on the App Store, don’t ignore your release notes.
 ---
 ### Learning from the good, the average and the ugly
-I’ve written before about how [great copy should live everywhere](https://freddiewrit.es/about-app-copy/). If you’re an indie developer trying to make your mark on the App Store, ensuring that the copy inside and around your app is written to win over users can only be a good thing. Not convinced? Here are a few reasons why:
+I’ve written before about how [great copy should live everywhere](/journal/2015/about-app-copy/). If you’re an indie developer trying to make your mark on the App Store, ensuring that the copy inside and around your app is written to win over users can only be a good thing. Not convinced? Here are a few reasons why:
 
 **It doesn’t have to be hard.** If you’ve ever stood in front of a stranger and explained how your app works to the point where they’re smiling, you’ve pretty much nailed it already. Write whatever you said down and you’ve got a solid starting point.
 
