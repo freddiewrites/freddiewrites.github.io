@@ -4,7 +4,8 @@ import "resources/icons/fh-logo.svg" as fhLogo
 
 // The round fh mark. This one sits below the text on every page except the
 // homepage and links back to it (_includes/footer.html).
-// Its pale 1px lower edge makes it look pressed into the card.
+// In light mode, its pale 1px lower edge makes it look pressed into the card.
+// Dark mode has no edge, because it made the mark look blurry.
 @variants(homeMark)
 export fhMark = frame {
   left: 0px,

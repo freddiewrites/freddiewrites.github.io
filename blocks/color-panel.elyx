@@ -384,7 +384,7 @@ export darkColorPanel = frame : colorPanel {
 
     markEmbossSwatch {
       tokenValue {
-        contents: "white, 12%"
+        contents: "none"
       }
     }
 

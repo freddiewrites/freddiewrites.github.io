@@ -5,7 +5,7 @@
   --logo-color: var(--card-text);   /* the round fh mark */
   --card-grain: url("/assets/images/card-grain.png");
   --card-emboss: 0 1px 0 rgba(255, 255, 255, 0.38);  /* pale lower edge, like pressed type */
-  --mark-emboss: 0 1px 0 rgba(255, 255, 255, 0.45);
+  --mark-emboss: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.45));
   --card-border: rgba(29, 26, 16, 0.25);
   --card-error: #7A1A10;            /* dark red for form errors */
 
@@ -69,7 +69,7 @@
     --logo-color: #DFB836;          /* softer card yellow, for the mark and lines but never text */
     --card-grain: none;
     --card-emboss: none;
-    --mark-emboss: 0 1px 0 rgba(255, 255, 255, 0.12);
+    --mark-emboss: none;            /* on black it only made the mark look blurry */
     --card-border: rgba(230, 225, 213, 0.25);
     --card-error: #F0958A;
 

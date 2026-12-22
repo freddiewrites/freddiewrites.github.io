@@ -142,7 +142,7 @@ main {
   margin-top: calc(var(--divider-gap) + 0.08em);
 }
 
-/* The fh mark, pressed into the card like the type */
+/* The fh mark, pressed into the card like the type in light mode */
 .mark {
   display: block;
   color: var(--logo-color);
@@ -154,7 +154,7 @@ main {
     width: 100%;
     height: auto;
     overflow: visible;
-    filter: drop-shadow(var(--mark-emboss));
+    filter: var(--mark-emboss);
   }
 }
 
