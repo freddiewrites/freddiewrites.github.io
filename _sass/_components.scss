@@ -3,8 +3,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(20px, 2.4vw, 32px);
-  margin-bottom: var(--sheet-gap);
+  gap: var(--divider-gap);
+  margin-bottom: var(--divider-gap);
+
+  /* A lead image separates the header from the text, so there's no second divider */
+  &:has(.post-hero) {
+    margin-bottom: var(--sheet-gap);
+  }
 }
 
 .byline {
@@ -18,7 +23,7 @@
 }
 
 .post-hero {
-  margin: var(--space-sm) 0 0;
+  margin: 0;
 }
 
 /* About page */
