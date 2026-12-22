@@ -66,60 +66,91 @@
   font-weight: 700;
 }
 
-/* Newsletter signup: a sentence with form fields in it */
-.newsletter-form {
-  width: 100%;
+/* Newsletter signup: a narrower sheet with a sentence to fill in */
+.newsletter {
+  max-width: 860px;
 
-  .sentence {
-    margin-inline: auto;
-    line-height: 1.75;
+  + .closing {
+    font-size: var(--text-note);
   }
 }
 
-.newsletter-field,
-.newsletter-send {
-  white-space: nowrap;
-}
-
-.newsletter-field input {
-  width: 6.4em;
-  max-width: 100%;
-  min-height: 48px;
-  padding: 0 0.1em;
-  font: italic 700 1em/1.2 var(--font-body);
+.page > .newsletter-form {
+  max-width: none;
   text-align: center;
-  color: inherit;
-  background: transparent;
-  border: 0;
-  border-bottom: 3px solid currentColor;
-  border-radius: 0;
-
-  &:focus-visible {
-    outline-offset: 0;
-  }
-
-  &::placeholder {
-    color: currentColor;
-    opacity: 0.72;
-  }
-
-  &[aria-invalid="true"] {
-    border-bottom-color: var(--card-error);
-  }
 }
 
-.newsletter-field-email input {
-  width: 9.6em;
+.newsletter-sentence {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-xs) 0.25em;
+  font-size: var(--text-field);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.newsletter-part {
+  white-space: nowrap;
+
+  input {
+    width: 7em;
+    height: 2em;
+    padding: 0 0.3em;
+    font: italic 700 1em/1.2 var(--font-body);
+    text-align: center;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    border-radius: 0;
+    transition: background-color 0.15s, box-shadow 0.15s;
+
+    &::placeholder {
+      font-weight: 400;
+      color: currentColor;
+      opacity: 0.65;
+    }
+
+    /* The field you're in gets a tint and a thicker line. The outline is
+       see-through, but shows up in Windows high contrast mode */
+    &:focus {
+      outline: 2px solid transparent;
+      background-color: var(--field-focus);
+      box-shadow: inset 0 -2px 0 currentColor;
+
+      &::placeholder {
+        opacity: 0;
+      }
+    }
+
+    &[aria-invalid="true"] {
+      border-bottom-color: var(--card-error);
+      box-shadow: inset 0 -2px 0 var(--card-error);
+    }
+  }
+
+  .newsletter-email {
+    width: 11em;
+  }
 }
 
 .newsletter-button {
-  min-height: 44px;
-  font: italic 700 1em var(--font-body);
-  letter-spacing: inherit;
-  text-shadow: inherit;
-  background: none;
+  min-height: 54px;
+  margin-top: var(--space-md);
+  padding: 0.8em 1.6em;
+  font: italic 700 var(--text-body)/1.2 var(--font-body);
+  color: var(--button-text);
+  background-color: var(--button-color);
   border: 0;
+  border-radius: 0;
   cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
 
   &:disabled {
     opacity: 0.7;
@@ -129,10 +160,10 @@
 
 .newsletter-error,
 .newsletter-status {
-  margin: var(--space-sm) 0 0;
-  font-size: var(--text-note);
+  margin: 0;
+  font-size: var(--text-small);
   font-weight: 600;
-  text-align: center;
+  line-height: 1.5;
 
   &:empty {
     display: none;
@@ -140,44 +171,58 @@
 }
 
 .newsletter-error {
+  flex-basis: 100%;
+  order: 1;
   color: var(--card-error);
 }
 
-.notes {
-  display: flex;
-  flex-direction: column;
-  gap: var(--card-gap);
-  max-width: 33em;
-  font-size: var(--text-note);
-  font-weight: 500;
-  line-height: 1.6;
+.newsletter-status {
+  margin-top: var(--space-sm);
+}
+
+.page > .newsletter-notes {
+  max-width: 34em;
+  margin-top: var(--divider-gap);
+  font-size: var(--text-small);
+  line-height: 1.55;
   text-align: center;
+  color: var(--text-muted);
 
   p {
     margin: 0;
   }
+
+  p + p {
+    margin-top: 0.7em;
+  }
 }
 
-/* On phones, each part of the sentence gets its own line and full-width field */
 @media (max-width: 640px) {
-  .newsletter-form .sentence {
-    display: flex;
+  .newsletter-sentence {
     flex-direction: column;
-    gap: 26px;
-    max-width: 21em;
-    line-height: 1.4;
+    flex-wrap: nowrap;
+    gap: 0;
   }
 
-  .newsletter-field {
-    display: block;
-    margin-top: 2px;
+  .newsletter-part {
+    + .newsletter-error + .newsletter-part {
+      margin-top: 14px;
+    }
 
-    input {
+    input,
+    .newsletter-email {
+      display: block;
       width: 100%;
     }
   }
 
-  .newsletter-stop {
-    display: none;
+  .newsletter-error {
+    flex-basis: auto;
+    order: 0;
+    margin-top: var(--space-xs);
+  }
+
+  .newsletter-button {
+    width: 100%;
   }
 }

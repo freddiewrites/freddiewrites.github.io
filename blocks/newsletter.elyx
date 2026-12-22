@@ -1,177 +1,102 @@
-import "tokens/colors.elyx" as colorTokens
-import "tokens/typography.elyx" as typeTokens
+import "tokens/lengths.elyx" as lengthTokens
 import "controls/text-styles.elyx" as textStyles
 import "controls/text-field.elyx" as fields
+import "controls/button.elyx" as buttons
 
-// The newsletter signup from _includes/newsletter-fields.html: a sentence with
-// the fields inside it. Text can't wrap around a field here, so each line is a
-// row, broken where a 1024px window breaks it.
+// The newsletter signup from _includes/newsletter-fields.html: a sentence to
+// fill in, then a button.
 @variants(mobileNewsletterForm)
 export newsletterForm = frame {
   left: 0px,
   top: 0px,
-  width: 902px,
+  width: 738px,
   height: .auto,
-  layout: {stack: {direction: .column, align-items: .center}},
-  children: [nameRow, emailRow, sendRow, phoneRows],
+  layout: {
+    stack: {
+      direction: .column,
+      align-items: .center,
+      item-gap: lengthTokens.spacing.space-md
+    }
+  },
+  children: [fillIn, sendButton],
 
-  nameRow = frame {
-    width: .auto,
-    height: 69px,
-    layout: {stack: {align-items: .center}},
-    children: [nameLead, nameField, nameTail],
+  fillIn = frame {
+    width: 100%,
+    height: .auto,
+    layout: {
+      stack: {justify-content: .center, align-items: .center, item-gap: 6px}
+    },
+    children: [namePart, emailPart],
 
-    nameLead = text : textStyles.sentence {
-      contents: "Hello, my name is"
+    namePart = frame {
+      width: .auto,
+      height: .auto,
+      layout: {stack: {align-items: .center, item-gap: 6px}},
+      children: [nameLead, nameField],
+
+      nameLead = text : textStyles.fieldLead {
+        contents: "My name is"
+      }
+
+      nameField = frame : fields.textField {}
     }
 
-    nameField = frame : fields.textField {}
+    emailPart = frame {
+      width: .auto,
+      height: .auto,
+      layout: {stack: {align-items: .center, item-gap: 6px}},
+      children: [emailLead, emailField],
 
-    nameTail = text : textStyles.sentence {
-      contents: ". My email address"
-    }
-  }
+      emailLead = text : textStyles.fieldLead {
+        contents: "and my email is"
+      }
 
-  emailRow = frame {
-    width: .auto,
-    height: 69px,
-    layout: {stack: {align-items: .center}},
-    children: [emailLead, emailField, emailTail],
+      emailField = frame : fields.textField {
+        width: 242px,
 
-    emailLead = text : textStyles.sentence {
-      contents: "is"
-    }
-
-    emailField = frame : fields.textField {
-      width: 386px,
-
-      fieldLine {
-        placeholder {
+        fieldText {
           contents: "you@example.com"
         }
       }
     }
-
-    emailTail = text : textStyles.sentence {
-      contents: ". Please"
-    }
   }
 
-  // The button looks like a link.
-  sendRow = frame {
-    width: 100%,
-    height: 69px,
-    layout: {stack: {align-items: .center}},
-    children: sendText,
-
-    sendText = text {
-      width: 100%,
-      fill: colorTokens.colors.card-text,
-      shadow: {
-        drop-shadow: {
-          color: colorTokens.colors.card-emboss,
-          offset: point(0px, 1px)
-        }
-      },
-      subrange: {range: [0, 22], font-style: "Bold Italic", underline: .single},
-      contents: "send me the newsletter.",
-      font-size: typeTokens.fontSizes.sentence,
-      font-family: typeTokens.fonts.font-body,
-      font-style: "Medium",
-      line-height: typeTokens.lineHeights.sentence,
-      letter-spacing: -0.8%,
-      align: .center
-    }
-  }
-
-  // Below 640px each part of the sentence gets its own line and full-width field.
-  phoneRows = frame {
-    width: 100%,
-    height: .auto,
-    display: .none,
-    layout: {stack: {direction: .column, item-gap: 26px}},
-    children: [phoneName, phoneEmail, phoneSend],
-
-    phoneName = frame {
-      width: 100%,
-      height: .auto,
-      layout: {stack: {direction: .column, item-gap: 2px}},
-      children: [phoneNameLabel, phoneNameField],
-
-      phoneNameLabel = text : textStyles.sentence {
-        width: 100%,
-        contents: "Hello, my name is"
-      }
-
-      phoneNameField = frame : fields.textField {
-        width: 100%,
-        padding-left: 0px
-      }
-    }
-
-    phoneEmail = frame {
-      width: 100%,
-      height: .auto,
-      layout: {stack: {direction: .column, item-gap: 2px}},
-      children: [phoneEmailLabel, phoneEmailField],
-
-      phoneEmailLabel = text : textStyles.sentence {
-        width: 100%,
-        contents: "My email address is"
-      }
-
-      phoneEmailField = frame : fields.textField {
-        width: 100%,
-        padding-left: 0px,
-
-        fieldLine {
-          placeholder {
-            contents: "you@example.com"
-          }
-        }
-      }
-    }
-
-    phoneSend = text {
-      width: 100%,
-      fill: colorTokens.colors.card-text,
-      shadow: {
-        drop-shadow: {
-          color: colorTokens.colors.card-emboss,
-          offset: point(0px, 1px)
-        }
-      },
-      subrange: {range: [7, 29], font-style: "Bold Italic", underline: .single},
-      contents: "Please send me the newsletter.",
-      font-size: typeTokens.fontSizes.sentence,
-      font-family: typeTokens.fonts.font-body,
-      font-style: "Medium",
-      line-height: typeTokens.lineHeights.sentence,
-      letter-spacing: -0.8%,
-      align: .center
-    }
-  }
+  sendButton = frame : buttons.button {}
 }
 
+// Below 640px each half of the sentence gets its own line and full-width field.
 @context(media="mobile")
 export mobileNewsletterForm = frame : newsletterForm {
   left: 0px,
-  top: 280px,
-  width: 344px,
+  top: 200px,
+  width: 304px,
 
-  nameRow {
-    display: .none
+  fillIn {
+    layout.stack.direction: .column,
+    layout.stack.item-gap: 14px,
+
+    namePart {
+      width: 100%,
+      layout.stack.direction: .column,
+      layout.stack.item-gap: 0px,
+
+      nameField {
+        width: 100%
+      }
+    }
+
+    emailPart {
+      width: 100%,
+      layout.stack.direction: .column,
+      layout.stack.item-gap: 0px,
+
+      emailField {
+        width: 100%
+      }
+    }
   }
 
-  emailRow {
-    display: .none
-  }
-
-  sendRow {
-    display: .none
-  }
-
-  phoneRows {
-    display: .visible
+  sendButton {
+    width: 100%
   }
 }

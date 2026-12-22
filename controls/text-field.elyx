@@ -2,32 +2,52 @@ import "tokens/colors.elyx" as colorTokens
 import "tokens/lengths.elyx" as lengthTokens
 import "tokens/typography.elyx" as typeTokens
 
-// An empty field in the newsletter sentence: a line to write on, with a faint
-// placeholder. The 8px on the left stands in for the space before it.
+// A blank in the newsletter sentence: a thin line to write on, with a faint
+// placeholder. Set the width on instances.
+@variants(focusedField, errorField)
 export textField = frame {
   left: 0px,
   top: 0px,
-  width: 260px,
-  height: .auto,
-  layout: {stack: {direction: .column}},
-  padding-left: lengthTokens.spacing.space-xs,
-  children: fieldLine,
+  width: 154px,
+  height: 44px,
+  layout: {stack: {justify-content: .center, align-items: .center}},
+  border: {color: colorTokens.colors.text-color, width: 1px, sides: .bottom},
+  children: fieldText,
 
-  fieldLine = frame {
-    width: 100%,
-    height: 50px,
-    layout: {stack: {justify-content: .center, align-items: .center}},
-    border: {color: colorTokens.colors.card-text, width: 3px, sides: .bottom},
-    children: placeholder,
+  fieldText = text {
+    fill: colorTokens.colors.placeholder-color,
+    contents: "first name",
+    font-size: typeTokens.fontSizes.field,
+    font-family: typeTokens.fonts.font-body,
+    font-style: "Italic",
+    line-height: typeTokens.lineHeights.heading
+  }
+}
 
-    placeholder = text {
-      fill: colorTokens.colors.card-placeholder,
-      contents: "first name",
-      font-size: typeTokens.fontSizes.sentence,
-      font-family: typeTokens.fonts.font-body,
-      font-style: "Bold Italic",
-      line-height: typeTokens.lineHeights.heading,
-      letter-spacing: -0.8%
-    }
+// The field you're typing in: a soft tint and a thicker line.
+export focusedField = frame : textField {
+  left: 194px,
+  top: 0px,
+  fill: colorTokens.colors.field-focus,
+  border: {color: colorTokens.colors.text-color, width: 3px, sides: .bottom},
+
+  fieldText {
+    contents: "Alex",
+    font-style: "Bold Italic",
+    fill[0].color: colorTokens.colors.text-color
+  }
+}
+
+// A field that needs fixing. Its message goes under it on phones, and under the
+// whole sentence on wider screens.
+export errorField = frame : textField {
+  left: 388px,
+  top: 0px,
+  border: {color: colorTokens.colors.card-error, width: 3px, sides: .bottom},
+
+  fieldText {
+    contents: "alex@",
+    font-style: "Bold Italic",
+    fill[0].color: colorTokens.colors.text-color
   }
 }

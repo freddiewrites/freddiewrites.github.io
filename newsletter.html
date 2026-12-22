@@ -4,10 +4,12 @@ title: Newsletter
 description: "Get an occasional email of things I’ve been reading, watching, thinking and discovering."
 permalink: /newsletter/
 ---
-<h1 class="visually-hidden">Newsletter</h1>
-{% include newsletter-fields.html %}
-<div class="notes">
-  <p>It’s an occasional email of things I’ve been reading, watching, thinking and discovering. No tracking. Unsubscribe anytime.</p>
-  <p>Buttondown, the service I use to send it, opens in a new tab to finish signing you up. You’ll get an email asking you to confirm your address.</p>
-  <p>Not for you? Go <a href="/">back to the start</a>.</p>
-</div>
+<article class="sheet page newsletter">
+  <h1 class="sentence">I’m <a href="/">Freddie Harrison</a>, and I send an occasional email of things I’ve been reading, watching, thinking and discovering.</h1>
+  {% include newsletter-fields.html %}
+  <div class="newsletter-notes">
+    <p>No tracking. Unsubscribe anytime.</p>
+    <p>Buttondown, the service I use to send it, opens in a new tab to finish signing you up. You’ll get an email asking you to confirm your address.</p>
+  </div>
+</article>
+<div class="closing"><p>Not for you? Go <a href="/">back to the start</a>.</p></div>

@@ -16,6 +16,11 @@
   --code-bg: #EEEBE1;
   --mark-bg: #F9E08A;               /* pale card yellow highlight */
 
+  /* Forms, on the sheet */
+  --button-color: #F5CB35;
+  --button-text: #1D1A10;
+  --field-focus: rgba(29, 26, 16, 0.09);
+
   /* Both */
   --underline-color: currentColor;
   --selection-bg: rgba(29, 26, 16, 0.2);
@@ -42,6 +47,8 @@
   --font-code: "SF Mono", "Monaco", "Inconsolata", "Fira Code", monospace;
   --text-body: clamp(1.125rem, 1.6vw, 1.3125rem);
   --text-note: clamp(1.125rem, 1.55vw, 1.25rem);
+  --text-small: clamp(1rem, 1.3vw, 1.0625rem);
+  --text-field: clamp(1.375rem, 1.75vw, 1.4375rem);
   --text-byline: clamp(1.25rem, 2vw, 1.625rem);
   --text-closing: clamp(1.375rem, 2.7vw, 2.125rem);
   --text-sentence: clamp(1.5625rem, 1.15rem + 2.05vw, 3.125rem);       /* on the card */
@@ -67,6 +74,10 @@
     --border-color: rgba(239, 234, 219, 0.25);
     --code-bg: #302E29;
     --mark-bg: #5C4A1F;
+
+    --button-color: #DBD7CC;
+    --button-text: #23221E;
+    --field-focus: rgba(219, 215, 204, 0.09);
 
     --underline-color: #C9A537;     /* muted card yellow, only ever used for lines */
     --selection-bg: rgba(201, 165, 55, 0.35);

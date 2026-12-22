@@ -63,7 +63,7 @@ strong, b {
 }
 
 /* Links look like the details on the card: bold, italic and underlined */
-a, .newsletter-button {
+a {
   color: inherit;
   font-weight: 700;
   font-style: italic;
@@ -385,13 +385,4 @@ a.reversefootnote {
   font-size: 0.8em;
   margin-left: 0.3em;
   text-decoration: none;
-}
-
-/* Read by screen readers, but not shown */
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
 }

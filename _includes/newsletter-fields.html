@@ -1,16 +1,17 @@
 {% comment %}
-  Newsletter signup, written as a sentence with the fields inside it. Posts to
-  Buttondown. On phones each part of the sentence gets its own line.
+  Newsletter signup: a sentence to fill in, then a button. Posts to Buttondown.
+  On phones each half of the sentence gets its own line and full-width field,
+  with any error right under it. On wider screens errors sit below the sentence.
 {% endcomment %}
 <form class="newsletter-form" action="https://buttondown.com/api/emails/embed-subscribe/freddiewrites" method="post" target="_blank">
-  <p class="sentence">
-    <span class="newsletter-part">Hello, my name is <span class="newsletter-field"><input type="text" name="metadata__first_name" aria-label="First name" placeholder="first name" autocomplete="given-name" required aria-describedby="newsletter-first-name-error"><span class="newsletter-stop">.</span></span></span>
-    <span class="newsletter-part">My email address is <span class="newsletter-field newsletter-field-email"><input type="email" name="email" aria-label="Email" placeholder="you@example.com" autocomplete="email" required aria-describedby="newsletter-email-error"><span class="newsletter-stop">.</span></span></span>
-    <span class="newsletter-part">Please <span class="newsletter-send"><button type="submit" class="newsletter-button">send me the newsletter</button>.</span></span>
-  </p>
+  <div class="newsletter-sentence">
+    <label class="newsletter-part">My name is <input type="text" name="metadata__first_name" aria-label="First name" placeholder="first name" autocomplete="given-name" required aria-describedby="newsletter-first-name-error"></label>
+    <p class="newsletter-error" id="newsletter-first-name-error" hidden></p>
+    <label class="newsletter-part">and my email is <input class="newsletter-email" type="email" name="email" aria-label="Email" placeholder="you@example.com" autocomplete="email" required aria-describedby="newsletter-email-error"></label>
+    <p class="newsletter-error" id="newsletter-email-error" hidden></p>
+  </div>
   <input type="hidden" name="embed" value="1">
-  <p class="newsletter-error" id="newsletter-first-name-error" hidden></p>
-  <p class="newsletter-error" id="newsletter-email-error" hidden></p>
+  <button type="submit" class="newsletter-button">Send me the newsletter</button>
   <p class="newsletter-status" role="status"></p>
 </form>
 <script src="{{ '/assets/js/newsletter.js' | relative_url }}" defer></script>
