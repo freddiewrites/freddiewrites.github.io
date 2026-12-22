@@ -28,6 +28,8 @@ I graduated from the renowned Multi-Media Journalism degree at [Bournemouth Univ
 
 My work has won awards from Computer Arts, the Chartered Institute of Marketing and HEIST, among others.
 
+You can also find me on [X](https://twitter.com/freddiewrites) and [LinkedIn](https://www.linkedin.com/in/fharrison/).
+
 ## Selected clients
 Arts University Bournemouth, Bond & Coyne, Brunel University London, BT, Direct Line, EE, Experian, Future Publishing, Harper Adams University, HSBC, Investec Asset Management, Sketch, Kingston University, Visa.
 
