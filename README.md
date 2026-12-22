@@ -97,12 +97,14 @@ For a hero image, the post template finds the `-960` copy automatically. For ima
 
 ## Preview cards
 
-When a post is shared on X, LinkedIn, Slack and elsewhere, the preview image is a plum card with the post title in the serif. Nothing needs doing when you write a post. The cards are made automatically when the site is published:
+When a post is shared on X, LinkedIn, Slack and elsewhere, the preview image is the site’s yellow card, with the fh mark above the post title. Nothing needs doing when you write a post. The cards are made automatically when the site is published:
 
 1. `_plugins/og_cards.rb` gives each post and page a card, unless it has its own `image`, and lists the cards to draw.
 2. After the build, `scripts/og_cards.py` draws them into `_site/assets/og/`. The GitHub workflow runs this step before publishing.
 
-The homepage and Now updates keep the fh image. The bottom of each card is left empty on purpose, because X puts the site’s domain over the bottom-left corner.
+The homepage has its own image, `assets/images/social-image.png`, which reads like the business card. It’s saved in the repo rather than drawn on each build. To change its wording, edit `HOMEPAGE_LINES` in `scripts/og_cards.py`, then run `python3 scripts/og_cards.py --homepage`.
+
+The bottom of each card is left empty on purpose, because X puts the site’s domain over the bottom-left corner.
 
 To see the cards locally, build the site, then run the script. It needs Python 3 and Pillow (`pip3 install -r scripts/requirements.txt`):
 

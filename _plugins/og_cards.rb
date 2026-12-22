@@ -4,7 +4,7 @@
 #
 # - Posts with their own `image:` keep it as their preview (and hero, see
 #   hero_images.rb).
-# - The homepage keeps the default fh image set in _config.yml.
+# - The homepage keeps the default image set in _config.yml.
 # - Everything else with a title gets a card: posts, pages and tag pages.
 #   Now updates are skipped, since they only appear on /now/.
 
