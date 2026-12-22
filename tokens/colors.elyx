@@ -7,6 +7,7 @@ export colors = tokens {
   // The card: every page’s background, and the text printed on it.
   card-color: rgb(96.0784%, 79.6078%, 20.7843%),
   card-text: rgb(11.3725%, 10.1961%, 6.2745%),
+  card-border: rgb(11.3725%, 10.1961%, 6.2745%, 25%),
   card-error: rgb(47.8431%, 10.1961%, 6.2745%),
   card-emboss: rgb(100%, 100%, 100%, 38%),
   mark-emboss: rgb(100%, 100%, 100%, 45%),

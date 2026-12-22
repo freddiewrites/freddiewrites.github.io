@@ -7,6 +7,7 @@ file {}
 export darkColors = tokens : base.colors {
   card-color: rgb(8.6275%, 8.2353%, 7.451%),
   card-text: rgb(90.1961%, 88.2353%, 83.5294%),
+  card-border: rgb(90.1961%, 88.2353%, 83.5294%, 25%),
   card-error: rgb(94.1176%, 58.4314%, 54.1176%),
   card-emboss: rgb(100%, 100%, 100%, 0%),
   mark-emboss: rgb(100%, 100%, 100%, 12%),

@@ -38,14 +38,16 @@ main {
   line-height: 1.46;
   letter-spacing: -0.008em;
   text-align: center;
-  text-wrap: pretty;
+  text-wrap: balance;
   color: inherit;
 }
 
-.closing, .years {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(24px, 3vw, 38px);
+/* The homepage sentence fills its lines instead of evening them out */
+.mark-home + .sentence {
+  text-wrap: pretty;
+}
+
+.closing {
   max-width: 24em;
   font-size: var(--text-closing);
   font-weight: 500;
@@ -54,25 +56,64 @@ main {
 
   p {
     margin: 0;
+    text-wrap: balance;
+  }
+
+  /* Keep short links in one piece. Post titles can be long, so they can wrap */
+  a:not(.post-title) {
+    white-space: nowrap;
   }
 }
 
-.years {
-  margin-top: clamp(12px, 2vw, 24px);
+/* Lists of posts: years down the side, titles beside them */
+.archive {
+  width: 100%;
+  max-width: 820px;
+  font-size: var(--text-archive);
+  font-weight: 500;
+  line-height: 1.35;
+  border-bottom: 1px solid var(--card-border);
+}
 
-  p:last-child::before {
-    margin-bottom: var(--divider-gap);
+.archive-year {
+  display: flex;
+  gap: clamp(14px, 2.2vw, 28px);
+  padding: 0.85em 0;
+  border-top: 1px solid var(--card-border);
+
+  h2 {
+    flex: 0 0 2.9em;
+    margin: 0;
+    padding: 0.2em 0;
+    font: inherit;
+    font-variant-numeric: lining-nums;
+    letter-spacing: 0;
+    color: inherit;
+    opacity: 0.72;
+  }
+
+  ul {
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    margin: 0;
+    padding: 0.2em 0;
+  }
+
+  a:not(:hover) {
+    text-decoration-thickness: 1px;
   }
 }
 
 /* Short dividers. They set a centered opening apart from what follows it:
-   a post's title and byline, the sentence on About and Now, and the first
-   and last lines of the lists of posts */
+   a post's title and byline, and the sentence on About, Now and Newsletter */
 .sheet-title::after,
 .post-header:not(:has(.post-hero))::after,
-.page > .sentence::after,
-main > .sentence:has(+ .years)::after,
-.years p:last-child::before {
+.page > .sentence::after {
   content: "";
   display: block;
   flex: none;
@@ -83,8 +124,7 @@ main > .sentence:has(+ .years)::after,
   opacity: 0.32;
 }
 
-.page > .sentence::after,
-main > .sentence:has(+ .years)::after {
+.page > .sentence::after {
   margin-top: var(--divider-gap);
 }
 
@@ -174,6 +214,12 @@ body:has(.sheet) {
 .post-content > p:first-child {
   font-size: 1.25em;
   line-height: 1.5;
+
+  /* Phones have short lines, so a long opening would fill the screen */
+  @media (max-width: 640px) {
+    font-size: 1.11em;
+    line-height: 1.55;
+  }
 }
 
 /* Images can be wider than the text. Figures shrink to fit theirs, so

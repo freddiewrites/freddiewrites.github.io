@@ -10,6 +10,8 @@ export mobileSizes = tokens : base.sizes {
   // Images and list details fill the sheet's text column.
   image-max: 304,
   details-width: 304,
+  archive-width: 344,
+  archive-titles-width: 272,
   divider-width: 88,
   home-mark-size: 60
 }
@@ -18,7 +20,7 @@ export mobileInsets = tokens : base.insets {
   card-padding-x: 23,
   card-padding-y: 36,
   card-gap: 24,
-  years-gap: 24,
+  archive-gap: 14,
   sheet-margin: 20,
   sheet-padding-x: 23,
   sheet-padding-y: 40,

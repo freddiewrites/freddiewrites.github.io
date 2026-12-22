@@ -1,0 +1,65 @@
+import "tokens/colors.elyx" as colorTokens
+import "tokens/lengths.elyx" as lengthTokens
+import "tokens/typography.elyx" as typeTokens
+
+// A post title in a list of posts. It's a link, with a thinner underline on the
+// site than links in sentences.
+export archiveTitle = text {
+  left: 0px,
+  top: 120px,
+  fill: colorTokens.colors.card-text,
+  shadow: {
+    drop-shadow: {
+      color: colorTokens.colors.card-emboss,
+      offset: point(0px, 1px)
+    }
+  },
+  contents: "Invisible Shopfronts",
+  font-size: typeTokens.fontSizes.archive,
+  font-family: typeTokens.fonts.font-body,
+  font-style: "Bold Italic",
+  line-height: typeTokens.lineHeights.archive,
+  underline: .single
+}
+
+// A year in a list of posts (_includes/post-archive.html): the year, then its
+// titles, one per line, with a rule above.
+export archiveYear = frame {
+  left: 0px,
+  top: 0px,
+  width: lengthTokens.sizes.archive-width,
+  height: .auto,
+  layout: {stack: {item-gap: lengthTokens.insets.archive-gap}},
+  border: {color: colorTokens.colors.card-border, sides: .top},
+  padding: [21px, 0px],
+  children: [year, titles],
+
+  year = text {
+    width: lengthTokens.sizes.archive-year-width,
+    fill: colorTokens.colors.card-text,
+    shadow: {
+      drop-shadow: {
+        color: colorTokens.colors.card-emboss,
+        offset: point(0px, 1px)
+      }
+    },
+    opacity: 72%,
+    contents: "2026",
+    font-size: typeTokens.fontSizes.archive,
+    font-family: typeTokens.fonts.font-body,
+    font-style: "Medium",
+    line-height: typeTokens.lineHeights.archive,
+    font-features: .lining-figures
+  }
+
+  titles = frame {
+    width: lengthTokens.sizes.archive-titles-width,
+    height: .auto,
+    layout: {stack: {direction: .column, item-gap: 8px}},
+    children: title,
+
+    title = text : archiveTitle {
+      width: 100%
+    }
+  }
+}

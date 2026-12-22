@@ -2,9 +2,9 @@ import "tokens/colors.elyx" as colorTokens
 import "tokens/lengths.elyx" as lengthTokens
 import "tokens/typography.elyx" as typeTokens
 import "blocks/page-layout.elyx" as layouts
-import "controls/divider.elyx" as dividers
+import "controls/archive-year.elyx" as archives
 
-// The Thoughts tag page (/tags/thoughts/, _layouts/tag.html), one sentence per year.
+// The Thoughts tag page (/tags/thoughts/, _layouts/tag.html), listing posts by year.
 // Four boards: desktop light, desktop dark, mobile light and mobile dark.
 @variants(thoughtsTagDark, thoughtsTagMobile)
 export thoughtsTag = frame : layouts.cardLayout {
@@ -14,8 +14,8 @@ export thoughtsTag = frame : layouts.cardLayout {
   main {
     overrides: [
       insert(sentence, after = .nil),
-      insert(openingDivider, after = sentence),
-      insert(years, after = openingDivider)
+      insert(archive, after = sentence),
+      insert(wayBack, after = archive)
     ]
   }
 
@@ -38,163 +38,183 @@ export thoughtsTag = frame : layouts.cardLayout {
     align: .center
   }
 
-  openingDivider = frame : dividers.divider {}
-
-  years = frame {
+  archive = frame {
     width: 100%,
     height: .auto,
-    max-width: lengthTokens.sizes.closing-width,
-    layout: {
-      stack: {direction: .column, item-gap: lengthTokens.insets.years-gap}
-    },
-    padding-top: lengthTokens.spacing.space-sm,
-    children: [year2026, year2019, year2018, year2016, year2015, ending],
+    max-width: lengthTokens.sizes.archive-width,
+    layout: {stack: {direction: .column}},
+    border: {color: colorTokens.colors.card-border, sides: .bottom},
+    children: [year2026, year2019, year2018, year2016, year2015],
 
-    year2026 = text {
+    year2026 = frame : archives.archiveYear {
       width: 100%,
-      fill: colorTokens.colors.card-text,
-      shadow: {
-        drop-shadow: {
-          color: colorTokens.colors.card-emboss,
-          offset: point(0px, 1px)
-        }
-      },
-      subrange: [
-        {range: [17, 37], font-style: "Bold Italic", underline: .single},
-        {range: [42, 65], font-style: "Bold Italic", underline: .single}
-      ],
-      contents: "In 2026, I wrote Invisible Shopfronts and The Inattention Economy.",
-      font-size: typeTokens.fontSizes.closing,
-      font-family: typeTokens.fonts.font-body,
-      font-style: "Medium",
-      line-height: typeTokens.lineHeights.closing,
-      align: .center
-    }
 
-    year2019 = text {
-      width: 100%,
-      fill: colorTokens.colors.card-text,
-      shadow: {
-        drop-shadow: {
-          color: colorTokens.colors.card-emboss,
-          offset: point(0px, 1px)
-        }
-      },
-      subrange: [
-        {range: [17, 40], font-style: "Bold Italic", underline: .single},
-        {range: [42, 86], font-style: "Bold Italic", underline: .single},
-        {range: [92, 114], font-style: "Bold Italic", underline: .single}
-      ],
-      contents: "In 2019, I wrote Write shorter sentences, A pricing model for freelancers and agencies, and The everything machine.",
-      font-size: typeTokens.fontSizes.closing,
-      font-family: typeTokens.fonts.font-body,
-      font-style: "Medium",
-      line-height: typeTokens.lineHeights.closing,
-      align: .center
-    }
+      year {
+        contents: "2026"
+      }
 
-    year2018 = text {
-      width: 100%,
-      fill: colorTokens.colors.card-text,
-      shadow: {
-        drop-shadow: {
-          color: colorTokens.colors.card-emboss,
-          offset: point(0px, 1px)
-        }
-      },
-      subrange: [
-        {range: [17, 48], font-style: "Bold Italic", underline: .single},
-        {range: [50, 70], font-style: "Bold Italic", underline: .single},
-        {range: [72, 100], font-style: "Bold Italic", underline: .single},
-        {range: [106, 135], font-style: "Bold Italic", underline: .single}
-      ],
-      contents: "In 2018, I wrote Apps that make my iPhone better, The big green button, Apps that make my Mac better, and How to spot the passive voice.",
-      font-size: typeTokens.fontSizes.closing,
-      font-family: typeTokens.fonts.font-body,
-      font-style: "Medium",
-      line-height: typeTokens.lineHeights.closing,
-      align: .center
-    }
+      titles {
+        overrides: [
+          insert(title2026a, after = .nil),
+          insert(title2026b, after = title2026a),
+          remove(archives.archiveYear.titles.title)
+        ]
+      }
 
-    year2016 = text {
-      width: 100%,
-      fill: colorTokens.colors.card-text,
-      shadow: {
-        drop-shadow: {
-          color: colorTokens.colors.card-emboss,
-          offset: point(0px, 1px)
-        }
-      },
-      subrange: [
-        {range: [17, 58], font-style: "Bold Italic", underline: .single},
-        {range: [63, 100], font-style: "Bold Italic", underline: .single}
-      ],
-      contents: "In 2016, I wrote Seven freelancing tips that worked for me and Writing great app store release notes.",
-      font-size: typeTokens.fontSizes.closing,
-      font-family: typeTokens.fonts.font-body,
-      font-style: "Medium",
-      line-height: typeTokens.lineHeights.closing,
-      align: .center
-    }
-
-    year2015 = text {
-      width: 100%,
-      fill: colorTokens.colors.card-text,
-      shadow: {
-        drop-shadow: {
-          color: colorTokens.colors.card-emboss,
-          offset: point(0px, 1px)
-        }
-      },
-      subrange: [
-        {range: [17, 39], font-style: "Bold Italic", underline: .single},
-        {range: [44, 101], font-style: "Bold Italic", underline: .single}
-      ],
-      contents: "In 2015, I wrote The ad that ate itself and App is performing a database migration, please be patient.",
-      font-size: typeTokens.fontSizes.closing,
-      font-family: typeTokens.fonts.font-body,
-      font-style: "Medium",
-      line-height: typeTokens.lineHeights.closing,
-      align: .center
-    }
-
-    // The last line has a divider and 1em more space above it.
-    ending = frame {
-      width: 100%,
-      height: .auto,
-      layout: {
-        stack: {
-          direction: .column,
-          align-items: .center,
-          item-gap: lengthTokens.insets.divider-gap
-        }
-      },
-      padding-top: typeTokens.fontSizes.closing,
-      children: [endingDivider, wayBack],
-
-      endingDivider = frame : dividers.divider {}
-
-      wayBack = text {
+      title2026a = text : archives.archiveTitle {
         width: 100%,
-        fill: colorTokens.colors.card-text,
-        shadow: {
-          drop-shadow: {
-            color: colorTokens.colors.card-emboss,
-            offset: point(0px, 1px)
-          }
-        },
-        subrange: [
-          {range: [34, 44], font-style: "Bold Italic", underline: .single},
-          {range: [52, 69], font-style: "Bold Italic", underline: .single}
-        ],
-        contents: "That’s all of them. You could see every post, or go back to the start.",
-        font-size: typeTokens.fontSizes.closing,
-        font-family: typeTokens.fonts.font-body,
-        font-style: "Medium",
-        line-height: typeTokens.lineHeights.closing,
-        align: .center
+        contents: "Invisible Shopfronts"
+      }
+
+      title2026b = text : archives.archiveTitle {
+        width: 100%,
+        contents: "The Inattention Economy"
       }
     }
+
+    year2019 = frame : archives.archiveYear {
+      width: 100%,
+
+      year {
+        contents: "2019"
+      }
+
+      titles {
+        overrides: [
+          insert(title2019a, after = .nil),
+          insert(title2019b, after = title2019a),
+          insert(title2019c, after = title2019b),
+          remove(archives.archiveYear.titles.title)
+        ]
+      }
+
+      title2019a = text : archives.archiveTitle {
+        width: 100%,
+        contents: "Write shorter sentences"
+      }
+
+      title2019b = text : archives.archiveTitle {
+        width: 100%,
+        contents: "A pricing model for freelancers and agencies"
+      }
+
+      title2019c = text : archives.archiveTitle {
+        width: 100%,
+        contents: "The everything machine"
+      }
+    }
+
+    year2018 = frame : archives.archiveYear {
+      width: 100%,
+
+      year {
+        contents: "2018"
+      }
+
+      titles {
+        overrides: [
+          insert(title2018a, after = .nil),
+          insert(title2018b, after = title2018a),
+          insert(title2018c, after = title2018b),
+          insert(title2018d, after = title2018c),
+          remove(archives.archiveYear.titles.title)
+        ]
+      }
+
+      title2018a = text : archives.archiveTitle {
+        width: 100%,
+        contents: "Apps that make my iPhone better"
+      }
+
+      title2018b = text : archives.archiveTitle {
+        width: 100%,
+        contents: "The big green button"
+      }
+
+      title2018c = text : archives.archiveTitle {
+        width: 100%,
+        contents: "Apps that make my Mac better"
+      }
+
+      title2018d = text : archives.archiveTitle {
+        width: 100%,
+        contents: "How to spot the passive voice"
+      }
+    }
+
+    year2016 = frame : archives.archiveYear {
+      width: 100%,
+
+      year {
+        contents: "2016"
+      }
+
+      titles {
+        overrides: [
+          insert(title2016a, after = .nil),
+          insert(title2016b, after = title2016a),
+          remove(archives.archiveYear.titles.title)
+        ]
+      }
+
+      title2016a = text : archives.archiveTitle {
+        width: 100%,
+        contents: "Seven freelancing tips that worked for me"
+      }
+
+      title2016b = text : archives.archiveTitle {
+        width: 100%,
+        contents: "Writing great app store release notes"
+      }
+    }
+
+    year2015 = frame : archives.archiveYear {
+      width: 100%,
+
+      year {
+        contents: "2015"
+      }
+
+      titles {
+        overrides: [
+          insert(title2015a, after = .nil),
+          insert(title2015b, after = title2015a),
+          remove(archives.archiveYear.titles.title)
+        ]
+      }
+
+      title2015a = text : archives.archiveTitle {
+        width: 100%,
+        contents: "The ad that ate itself"
+      }
+
+      title2015b = text : archives.archiveTitle {
+        width: 100%,
+        contents: "App is performing a database migration, please be patient"
+      }
+    }
+  }
+
+  wayBack = text {
+    width: 100%,
+    max-width: lengthTokens.sizes.closing-width,
+    fill: colorTokens.colors.card-text,
+    shadow: {
+      drop-shadow: {
+        color: colorTokens.colors.card-emboss,
+        offset: point(0px, 1px)
+      }
+    },
+    subrange: [
+      {range: [34, 44], font-style: "Bold Italic", underline: .single},
+      {range: [52, 69], font-style: "Bold Italic", underline: .single}
+    ],
+    contents: "That’s all of them. You could see every post, or go back to the start.",
+    font-size: typeTokens.fontSizes.closing,
+    font-family: typeTokens.fonts.font-body,
+    font-style: "Medium",
+    line-height: typeTokens.lineHeights.closing,
+    align: .center
   }
 }
 

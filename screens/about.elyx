@@ -77,62 +77,16 @@ export about = frame : layouts.sheetLayout {
             item-gap: lengthTokens.textGaps.paragraph-gap
           }
         },
-        children: [
-          background,
-          currentWork,
-          homeLife,
-          previousRoles,
-          firstJob,
-          education,
-          awardsSummary,
-          findMe
-        ],
+        children: [background, education, homeLife, findMe],
 
-        background = text : textStyles.paragraph {
-          width: 100%,
-          contents: "I’ve spent over a decade creating content, comms, and copy for universities, non-profits, SaaS products, and two of the UK’s most valuable brands."
-        }
-
-        currentWork = text {
+        background = text {
           width: 100%,
           fill: colorTokens.colors.text-color,
           subrange: [
-            {range: [26, 30], font-style: "Bold Italic", underline: .single},
-            {range: [35, 41], font-style: "Bold Italic", underline: .single}
+            {range: [147, 151], font-style: "Bold Italic", underline: .single},
+            {range: [156, 162], font-style: "Bold Italic", underline: .single}
           ],
-          contents: "Right now, I’m working on Elyx and Sketch.",
-          font-size: typeTokens.fontSizes.body,
-          font-family: typeTokens.fonts.font-body,
-          line-height: typeTokens.lineHeights.body
-        }
-
-        homeLife = text : textStyles.paragraph {
-          width: 100%,
-          contents: "I work remotely and live in Buckinghamshire (UK) with my lovely wife and son. Outside of work, I’m usually reading, walking, lifting weights, or nerding out about making coffee."
-        }
-
-        previousRoles = text {
-          width: 100%,
-          fill: colorTokens.colors.text-color,
-          subrange: [
-            {range: [51, 55], font-style: "Bold Italic", underline: .single},
-            {range: [131, 152], font-style: "Bold Italic", underline: .single}
-          ],
-          contents: "Previously, I was a senior writer at Sideshow (now Gain), a freelance copywriter, and web editor for Arts University Bournemouth’s award-winning website.",
-          font-size: typeTokens.fontSizes.body,
-          font-family: typeTokens.fonts.font-body,
-          line-height: typeTokens.lineHeights.body
-        }
-
-        firstJob = text {
-          width: 100%,
-          fill: colorTokens.colors.text-color,
-          subrange: {
-            range: [78, 98],
-            font-style: "Bold Italic",
-            underline: .single
-          },
-          contents: "I got my start at iCreate Magazine, where I co-authored the iTunes bestseller iCloud for Beginners and worked my way up to Features Editor.",
+          contents: "I’ve spent over a decade writing for universities, non-profits, SaaS products, and two of the UK’s most valuable brands. Right now, I’m working on Elyx and Sketch.",
           font-size: typeTokens.fontSizes.body,
           font-family: typeTokens.fonts.font-body,
           line-height: typeTokens.lineHeights.body
@@ -142,19 +96,19 @@ export about = frame : layouts.sheetLayout {
           width: 100%,
           fill: colorTokens.colors.text-color,
           subrange: {
-            range: [63, 85],
+            range: [36, 58],
             font-style: "Bold Italic",
             underline: .single
           },
-          contents: "I graduated from the renowned Multi-Media Journalism degree at Bournemouth University.",
+          contents: "I studied Multi-Media Journalism at Bournemouth University and got my start as a writer on iCreate Magazine.",
           font-size: typeTokens.fontSizes.body,
           font-family: typeTokens.fonts.font-body,
           line-height: typeTokens.lineHeights.body
         }
 
-        awardsSummary = text : textStyles.paragraph {
+        homeLife = text : textStyles.paragraph {
           width: 100%,
-          contents: "My work has won awards from Computer Arts, the Chartered Institute of Marketing and HEIST, among others."
+          contents: "These days I work remotely from Buckinghamshire (UK), where I live with my lovely wife and son. Outside of work, I’m usually reading, walking, lifting weights, or nerding out about making coffee."
         }
 
         findMe = text {
@@ -232,7 +186,7 @@ export about = frame : layouts.sheetLayout {
               }
 
               summary {
-                contents: "Defining Elyx’s early voice and communications. Bringing the product out of stealth and into private beta."
+                contents: "Shaping Elyx’s early voice, and taking it from stealth to private beta."
               }
             }
           }
@@ -263,13 +217,29 @@ export about = frame : layouts.sheetLayout {
             }
 
             details {
-              role {
-                contents: "Senior Writer, Sideshow"
-              }
+              overrides: [
+                insert(sideshowTitle, after = .nil),
+                remove(experience.experienceItem.details.role)
+              ],
 
               summary {
-                contents: "Wrote for Sideshow’s roster of clients across tech, telecoms, and finance."
+                contents: "Wrote for clients across tech, telecoms, and finance."
               }
+            }
+
+            sideshowTitle = text {
+              width: 100%,
+              fill: colorTokens.colors.text-color,
+              subrange: {
+                range: [29, 33],
+                font-style: "Bold Italic",
+                underline: .single
+              },
+              contents: "Senior Writer, Sideshow (now Gain)",
+              font-size: typeTokens.fontSizes.body,
+              font-family: typeTokens.fonts.font-body,
+              font-style: "Bold",
+              line-height: typeTokens.lineHeights.body
             }
           }
 
@@ -286,7 +256,7 @@ export about = frame : layouts.sheetLayout {
               }
 
               summary {
-                contents: "Independent work for universities, charities, and creative agencies."
+                contents: "Worked with universities, charities, and creative agencies."
               }
             }
           }
@@ -299,13 +269,31 @@ export about = frame : layouts.sheetLayout {
             }
 
             details {
+              overrides: [
+                insert(
+                  aubSummary,
+                  after = experience.experienceItem.details.role
+                ),
+                remove(experience.experienceItem.details.summary)
+              ],
+
               role {
                 contents: "Web Editor, Arts University Bournemouth"
               }
+            }
 
-              summary {
-                contents: "Led content strategy and copy for an award-winning website and app launch."
-              }
+            aubSummary = text {
+              width: 100%,
+              fill: colorTokens.colors.text-color,
+              subrange: {
+                range: [51, 58],
+                font-style: "Bold Italic",
+                underline: .single
+              },
+              contents: "Led content strategy and copy for an award-winning website and app launch.",
+              font-size: typeTokens.fontSizes.body,
+              font-family: typeTokens.fonts.font-body,
+              line-height: typeTokens.lineHeights.body
             }
           }
 
@@ -317,13 +305,31 @@ export about = frame : layouts.sheetLayout {
             }
 
             details {
+              overrides: [
+                insert(
+                  icreateSummary,
+                  after = experience.experienceItem.details.role
+                ),
+                remove(experience.experienceItem.details.summary)
+              ],
+
               role {
                 contents: "Features Editor, iCreate Magazine"
               }
+            }
 
-              summary {
-                contents: "Started as a staff writer, promoted to features editor. Co-authored the iTunes bestseller iCloud for Beginners."
-              }
+            icreateSummary = text {
+              width: 100%,
+              fill: colorTokens.colors.text-color,
+              subrange: {
+                range: [61, 81],
+                font-style: "Bold Italic",
+                underline: .single
+              },
+              contents: "Started as a staff writer. Co-authored the iTunes bestseller iCloud for Beginners.",
+              font-size: typeTokens.fontSizes.body,
+              font-family: typeTokens.fonts.font-body,
+              line-height: typeTokens.lineHeights.body
             }
           }
         }
@@ -348,109 +354,102 @@ export about = frame : layouts.sheetLayout {
           height: .auto,
           layout: {stack: {direction: .column}},
           border: {color: colorTokens.colors.border-color, sides: .bottom},
-          children: [
-            heistInnovation,
-            brandImpactEducation,
-            heistEmployer,
-            cimGrandPrix,
-            cimInnovation,
-            brandImpactCampaign,
-            heistCreativity,
-            heistWebsite
-          ],
+          children: [awards2017, awards2016, awards2015, awards2014],
 
-          heistInnovation = frame : awards.awardItem {
+          awards2017 = frame : awards.awardItem {
             width: 100%,
 
             awardYear {
               contents: "2017"
             }
 
-            awardName {
-              contents: "HEIST Awards — Best Use of Innovation"
+            awardNames {
+              awardName {
+                contents: "HEIST Awards — Best Use of Innovation"
+              }
             }
           }
 
-          brandImpactEducation = frame : awards.awardItem {
+          awards2016 = frame : awards.awardItem {
             width: 100%,
 
             awardYear {
               contents: "2016"
             }
 
-            awardName {
-              contents: "Brand Impact Awards — Education"
+            awardNames {
+              overrides: [
+                insert(
+                  award2016b,
+                  after = awards.awardItem.awardNames.awardName
+                )
+              ],
+
+              awardName {
+                contents: "Brand Impact Awards — Education"
+              }
             }
-          }
 
-          heistEmployer = frame : awards.awardItem {
-            width: 100%,
-
-            awardYear {
-              contents: "2016"
-            }
-
-            awardName {
+            award2016b = text : textStyles.paragraph {
+              width: 100%,
               contents: "HEIST Awards — Employer Marketing Initiative"
             }
           }
 
-          cimGrandPrix = frame : awards.awardItem {
+          awards2015 = frame : awards.awardItem {
             width: 100%,
 
             awardYear {
               contents: "2015"
             }
 
-            awardName {
-              contents: "CIM Excellence Awards — Chair’s Grand Prix"
+            awardNames {
+              overrides: [
+                insert(
+                  award2015b,
+                  after = awards.awardItem.awardNames.awardName
+                )
+              ],
+
+              awardName {
+                contents: "CIM Excellence Awards — Chair’s Grand Prix"
+              }
             }
-          }
 
-          cimInnovation = frame : awards.awardItem {
-            width: 100%,
-
-            awardYear {
-              contents: "2015"
-            }
-
-            awardName {
+            award2015b = text : textStyles.paragraph {
+              width: 100%,
               contents: "CIM Excellence Awards — Innovation"
             }
           }
 
-          brandImpactCampaign = frame : awards.awardItem {
+          awards2014 = frame : awards.awardItem {
             width: 100%,
 
             awardYear {
               contents: "2014"
             }
 
-            awardName {
-              contents: "Brand Impact Awards — Best Education Campaign"
+            awardNames {
+              overrides: [
+                insert(
+                  award2014b,
+                  after = awards.awardItem.awardNames.awardName
+                ),
+                insert(award2014c, after = award2014b)
+              ],
+
+              awardName {
+                contents: "Brand Impact Awards — Best Education Campaign"
+              }
             }
-          }
 
-          heistCreativity = frame : awards.awardItem {
-            width: 100%,
-
-            awardYear {
-              contents: "2014"
-            }
-
-            awardName {
+            award2014b = text : textStyles.paragraph {
+              width: 100%,
               contents: "Heist Awards — Creativity and Innovation"
             }
-          }
 
-          heistWebsite = frame : awards.awardItem {
-            width: 100%,
-
-            awardYear {
-              contents: "2014"
-            }
-
-            awardName {
+            award2014c = text : textStyles.paragraph {
+              width: 100%,
               contents: "Heist Awards — Best Website"
             }
           }

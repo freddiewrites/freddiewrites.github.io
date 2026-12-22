@@ -8,5 +8,6 @@ export mobileFontSizes = tokens : base.fontSizes {
   title: 46,
   sentence: 26,
   sheet-sentence: 25,
-  closing: 22
+  closing: 22,
+  lede: 20
 }

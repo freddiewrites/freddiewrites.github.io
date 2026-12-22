@@ -37,6 +37,7 @@ export colorPanel = frame {
     children: [
       cardColorSwatch,
       cardTextSwatch,
+      cardBorderSwatch,
       cardErrorSwatch,
       cardEmbossSwatch,
       markEmbossSwatch,
@@ -70,6 +71,20 @@ export colorPanel = frame {
 
     tokenValue {
       contents: "#1D1A10"
+    }
+  }
+
+  cardBorderSwatch = frame : swatches.swatch {
+    chip {
+      fill[0].color: colorTokens.colors.card-border
+    }
+
+    tokenName {
+      contents: "card-border"
+    }
+
+    tokenValue {
+      contents: "card-text, 25%"
     }
   }
 
