@@ -1,9 +1,11 @@
 ---
 layout: post
 title: "Style Guide"
-categories: reference
 excerpt: A comprehensive guide to all styled elements available in posts.
-# This post is hidden in production but visible locally
+# On the live site this post is only reachable by its direct link.
+# It has no category on purpose: adding one creates a public tag page listing it.
+sitemap: false
+noindex: true
 ---
 
 This post demonstrates all the typographic and structural elements available for writing. Use it as a reference when composing new posts.

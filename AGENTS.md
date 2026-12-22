@@ -44,7 +44,7 @@ JEKYLL_ENV=production bundle exec ruby -e 'load Gem.bin_path("jekyll","jekyll")'
 
 ## Rules that aren’t obvious from one file
 
-- **Hidden posts.** Now updates (`tags: [now]`) never appear in lists or feeds. The “Style Guide” post is hidden in production only. This filter is repeated in `_includes/visible-posts.html`, `feed.xml` and `feed.json`, and `_layouts/tag.html`, `_layouts/now.html` and `_plugins/og_cards.rb` check for `now` too. Change them together. Use `{% include visible-posts.html %}` for any new post list.
+- **Hidden posts.** Now updates (`tags: [now]`) never appear in lists or feeds. The “Style Guide” post is hidden in production only. It has no category (so no tag page lists it), and `sitemap: false` and `noindex: true` in its front matter keep it out of search engines. This filter is repeated in `_includes/visible-posts.html`, `feed.xml` and `feed.json`, and `_layouts/tag.html`, `_layouts/now.html` and `_plugins/og_cards.rb` check for `now` too. Change them together. Use `{% include visible-posts.html %}` for any new post list.
 - **Categories are tags.** `categories:` in front matter drives the “in Thoughts” links and the `/tags/name/` pages (jekyll-archives). Existing ones: `thoughts`, `work`, `personal`. `tags:` is only used for `now`.
 - **Every post needs `excerpt`.** It shows on the homepage, in feeds and in link previews.
 - **Images.** `image:` in front matter becomes the hero and the share image. Without one, `og_cards.rb` assigns a generated card. Always write `alt` text for body images.
