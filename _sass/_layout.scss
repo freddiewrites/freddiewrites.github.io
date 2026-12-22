@@ -145,6 +145,7 @@ main {
 /* The fh mark, pressed into the card like the type */
 .mark {
   display: block;
+  color: var(--logo-color);
   width: clamp(48px, 4.4vw, 56px);
   border-radius: 50%;
 

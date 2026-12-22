@@ -38,7 +38,7 @@ export fhMark = frame {
       top: 0px,
       width: lengthTokens.sizes.mark-size,
       height: lengthTokens.sizes.mark-size,
-      fill: colorTokens.colors.card-text,
+      fill: colorTokens.colors.logo-color,
       contents: fhLogo
     }
   }

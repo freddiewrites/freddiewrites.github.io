@@ -34,7 +34,7 @@ The site is based on Freddie’s business card. Every page is the card: yellow p
 
 - **Short pages** (home, posts, tags, 404) are written straight onto the card.
 - **Longer pages** (posts, About, Now, newsletter) sit on an off-white sheet, with the card as a frame.
-- **Dark mode** swaps the card for near-black and the sheet for charcoal. Yellow only shows up in the underlines.
+- **Dark mode** swaps the card for near-black and the sheet for charcoal. Yellow only shows up in the fh mark and the underlines.
 
 The homepage sentence is in `index.markdown`. The latest two posts and the number of older ones fill themselves in. The line under the About sheet is `closing` in `about.markdown`.
 
