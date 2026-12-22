@@ -1,342 +1,120 @@
-/* Header and Navigation */
-.site-header {
-  padding: var(--space-md) 0;
-}
-
-.site-nav {
-  max-width: var(--frame-width);
-  margin: 0 auto;
-  padding: 0 var(--space-md);
+/* Post header */
+.post-header {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
   align-items: center;
-  flex-wrap: wrap;
-  gap: var(--space-md);
-  font-family: var(--font-ui);
+  gap: clamp(20px, 2.4vw, 32px);
+  margin-bottom: var(--sheet-gap);
 }
 
-.site-title {
-  display: block;
-  color: var(--text-color);
-  transition: color var(--transition-fast);
-
-  &:hover {
-    color: var(--link-color);
-  }
-}
-
-.nav-links {
-  display: flex;
-  gap: var(--space-md);
-
-  a {
-    color: var(--text-color);
-    font-size: 1em;
-    transition: color var(--transition-fast);
-
-    &:hover {
-      color: var(--link-color);
-    }
-
-    &.is-active {
-      text-decoration: underline;
-      text-decoration-color: var(--link-color);
-      text-decoration-thickness: 2px;
-      text-underline-offset: 0.4em;
-    }
-  }
-}
-
-/* The fh marque stands in for the site name */
-.site-logo {
-  display: block;
-  width: 40px;
-  height: 40px;
-}
-
-/* Footer */
-.site-footer {
-  max-width: var(--frame-width);
-  margin: var(--space-xl) auto 0;
-  padding: var(--space-lg) var(--space-md);
-  font-family: var(--font-ui);
-  font-size: 0.85em;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: relative;
-
-  &::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: var(--space-md);
-    right: var(--space-md);
-    border-top: 1px solid var(--border-color);
-  }
-}
-
-.footer-copyright {
+.byline {
+  max-width: 27em;
   margin: 0;
+  font-size: var(--text-byline);
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.post-hero {
+  margin: var(--space-sm) 0 0;
+}
+
+/* About page */
+.page > .portrait {
+  width: 210px;
+  margin-block: 0 var(--sheet-gap);
+  text-align: center;
+}
+
+.experience-list,
+.awards-list {
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.experience-item,
+.award-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 28px;
+  margin: 0;
+  padding: 0.85em 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.experience-years,
+.award-year {
+  flex: 0 0 5.6em;
   color: var(--text-muted);
   font-variant-numeric: lining-nums;
 }
 
-.footer-links {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 6px;
-
-  a {
-    color: var(--text-muted);
-    transition: color var(--transition-fast);
-
-    &:hover {
-      color: var(--link-color);
-    }
-  }
+.experience-details,
+.award-name {
+  flex: 1 1 260px;
 }
 
-.footer-sep {
-  color: var(--text-muted);
+.experience-role {
+  font-weight: 700;
 }
 
-/* Post cards (for lists) */
-.post-card {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-sm);
-  margin-bottom: var(--space-xs);
-  position: relative;
-
-  &:hover .post-title a {
-    color: var(--link-color);
-  }
-
-  time {
-    font-size: 0.9em;
-    color: var(--text-muted);
-    flex-shrink: 0;
-    min-width: 3.5em;
-    font-family: var(--font-ui);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .post-title {
-    margin: 0;
-    font-size: 1em;
-    text-wrap: pretty;
-    font-family: var(--font-body);
-    font-weight: 400;
-
-    a {
-      color: var(--text-color);
-      transition: color var(--transition-fast);
-
-      &::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-      }
-    }
-  }
-}
-
-/* Dates with a year (404 page) need a wider column */
-.posts .post-card time {
-  min-width: 6em;
-}
-
-/* Year-grouped archive (Posts and tag pages) */
-.archive-year {
-  margin-bottom: var(--space-lg);
-
-  &:last-child {
-    margin-bottom: 0;
-  }
-
-  h2 {
-    font-family: var(--font-ui);
-    font-size: 1em;
-    font-weight: 600;
-    font-variant-numeric: lining-nums tabular-nums;
-    letter-spacing: 0;
-    color: var(--text-muted);
-    margin: 0 0 var(--space-xs);
-  }
-}
-
-@media (min-width: 640px) {
-  .archive-year {
-    display: grid;
-    grid-template-columns: 4em 1fr;
-    align-items: baseline;
-
-    h2 {
-      margin: 0;
-    }
-  }
-}
-
-/* Small-caps label for page sections */
-.section-label {
-  font-size: 1em;
-  font-weight: 600;
-  font-variant-caps: all-small-caps;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
-  margin: 0 0 var(--space-md);
-}
-
-/* Latest posts on the home page */
-.latest-post {
-  margin-bottom: var(--space-lg);
-  position: relative;
-
-  &:hover .latest-post-title a {
-    color: var(--link-color);
-  }
-
-  time {
-    display: block;
-    font-family: var(--font-ui);
-    font-size: 0.9em;
-    color: var(--text-muted);
-  }
-}
-
-.latest-post-title {
-  font-size: 1.4em;
-  margin: 0 0 4px;
-
-  a {
-    color: var(--text-color);
-
-    &::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-    }
-  }
-}
-
-.latest-post-excerpt {
-  margin: var(--space-xs) 0 0;
-  color: var(--text-muted);
-}
-
-/* Earlier posts under the latest one on the home page */
-.recent-posts {
-  margin-bottom: var(--space-md);
-
-  .post-card time {
-    min-width: 5.5em;
-  }
-}
-
-/* All posts link */
-.all-posts-link {
-  display: inline-block;
-  margin-top: var(--space-xs);
-  font-family: var(--font-ui);
-  font-size: 0.95em;
-}
-
-/* Newsletter signup on the home page */
-.newsletter-title {
-  font-size: 1.4em;
-  margin: 0 0 var(--space-xs);
-}
-
-.newsletter-blurb {
-  margin: 0 0 var(--space-md);
-  color: var(--text-muted);
-}
-
+/* Newsletter signup: a sentence with form fields in it */
 .newsletter-form {
-  display: grid;
-  gap: var(--space-sm);
-  align-items: start;
-  font-family: var(--font-ui);
-  font-size: 0.95em;
+  width: 100%;
 
-  /* Fields and button share a row on wider screens */
-  @media (min-width: 600px) {
-    grid-template-columns: 1fr 1.4fr auto;
-
-    /* Line the button up with the fields, not their labels */
-    .newsletter-button {
-      margin-top: calc(0.9em * 1.7 + 4px);
-    }
+  .sentence {
+    margin-inline: auto;
+    line-height: 1.75;
   }
 }
 
-.newsletter-field {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  /* Let fields shrink below the browser's default input width */
-  min-width: 0;
+.newsletter-field,
+.newsletter-send {
+  white-space: nowrap;
+}
 
-  label {
-    color: var(--text-muted);
-    font-size: 0.9em;
+.newsletter-field input {
+  width: 6.4em;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 0 0.1em;
+  font: italic 700 1em/1.2 var(--font-body);
+  text-align: center;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid currentColor;
+  border-radius: 0;
+
+  &:focus-visible {
+    outline-offset: 0;
   }
 
-  input {
-    min-width: 0;
-    font: inherit;
-    color: var(--text-color);
-    background-color: var(--bg-color);
-    border: 1px solid var(--input-border);
-    border-radius: 4px;
-    padding: 10px 12px;
-    transition: border-color var(--transition-fast);
+  &::placeholder {
+    color: currentColor;
+    opacity: 0.72;
+  }
 
-    &:hover {
-      border-color: var(--text-muted);
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--link-color);
-      outline-offset: 1px;
-      border-color: var(--link-color);
-    }
-
-    &[aria-invalid="true"] {
-      border-color: var(--error-color);
-      box-shadow: inset 0 0 0 1px var(--error-color);
-    }
+  &[aria-invalid="true"] {
+    border-bottom-color: var(--card-error);
   }
 }
 
-.newsletter-error {
-  margin: 0;
-  font-size: 0.85em;
-  color: var(--error-color);
+.newsletter-field-email input {
+  width: 9.6em;
 }
 
 .newsletter-button {
-  justify-self: start;
-  font: inherit;
-  font-weight: 600;
-  color: var(--bg-color);
-  background-color: var(--link-color);
-  border: none;
-  border-radius: 4px;
-  padding: 11px 20px;
+  min-height: 44px;
+  font: italic 700 1em var(--font-body);
+  letter-spacing: inherit;
+  text-shadow: inherit;
+  background: none;
+  border: 0;
   cursor: pointer;
-  transition: background-color var(--transition-fast);
-
-  &:hover {
-    background-color: var(--link-hover);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--link-color);
-    outline-offset: 2px;
-  }
 
   &:disabled {
     opacity: 0.7;
@@ -344,286 +122,57 @@
   }
 }
 
+.newsletter-error,
 .newsletter-status {
-  grid-column: 1 / -1;
-  margin: 0;
-  color: var(--text-muted);
+  margin: var(--space-sm) 0 0;
+  font-size: var(--text-note);
+  font-weight: 600;
+  text-align: center;
 
   &:empty {
     display: none;
   }
 }
 
-/* A soft panel around the form on the home page */
-.newsletter {
-  --newsletter-padding: var(--space-lg);
-  padding: var(--newsletter-padding);
-  background-color: var(--code-bg);
-  border: 1px solid var(--border-color);
-  border-radius: 10px;
-
-  /* Plum bar on the panel's edge, as tall as the heading however it wraps */
-  .newsletter-title {
-    position: relative;
-
-    &::before {
-      content: "";
-      position: absolute;
-      top: 0.1em;
-      bottom: 0.1em;
-      /* The extra 1px pulls it over the panel border to the outer edge */
-      left: calc(-1 * var(--newsletter-padding) - 1px);
-      width: 5px;
-      background-color: var(--link-color);
-    }
-  }
-
-  @media (max-width: 599px) {
-    --newsletter-padding: var(--space-md);
-  }
+.newsletter-error {
+  color: var(--card-error);
 }
 
-/* Tags */
-.tags {
-  display: inline;
-}
-
-.tag {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-color: var(--border-color);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-  transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
-
-  &:hover {
-    color: var(--link-color);
-    text-decoration-color: currentColor;
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--link-color);
-    outline-offset: 2px;
-  }
-}
-
-/* Awards list */
-.awards-list {
-  list-style: none;
-  padding-left: 0;
-}
-
-.award-item {
+.notes {
   display: flex;
-  align-items: baseline;
-  gap: var(--space-md);
-  margin-bottom: var(--space-xs);
-}
+  flex-direction: column;
+  gap: var(--card-gap);
+  max-width: 33em;
+  font-size: var(--text-note);
+  font-weight: 500;
+  line-height: 1.6;
+  text-align: center;
 
-.award-year {
-  font-size: 0.9em;
-  color: var(--text-muted);
-  flex-shrink: 0;
-  min-width: 3em;
-  font-family: var(--font-ui);
-  font-variant-numeric: tabular-nums;
-}
-
-/* Experience list */
-.experience-list {
-  list-style: none;
-  padding-left: 0;
-}
-
-.experience-item {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-md);
-  margin-bottom: var(--space-md);
-}
-
-.experience-years {
-  font-size: 0.9em;
-  color: var(--text-muted);
-  flex-shrink: 0;
-  min-width: 5.5em;
-  font-family: var(--font-ui);
-  font-variant-numeric: tabular-nums;
-}
-
-.experience-details {
-  .experience-role {
-    font-weight: 600;
-    font-family: var(--font-ui);
-  }
-
-  .experience-summary {
-    color: var(--text-muted);
-    font-size: 0.95em;
-    margin-top: 2px;
-  }
-}
-
-/* Post header */
-.post-header {
-  margin-bottom: var(--space-xl);
-
-  h1 {
-    margin-bottom: var(--space-sm);
-  }
-}
-
-/* Post hero image */
-.post-hero {
-  margin: var(--space-md) 0;
-
-  img {
+  p {
     margin: 0;
   }
 }
 
-/* Post meta */
-.post-meta {
-  font-variant-numeric: lining-nums;
-  color: var(--text-muted);
-  font-family: var(--font-ui);
-  font-size: 0.95em;
-}
-
-.meta-sep {
-  margin: 0 0.1em;
-}
-
-/* Tag page header */
-.tag-header {
-  margin-bottom: var(--space-lg);
-
-  .section-label {
-    margin-bottom: 0;
+/* On phones, each part of the sentence gets its own line and full-width field */
+@media (max-width: 640px) {
+  .newsletter-form .sentence {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    max-width: 21em;
+    line-height: 1.4;
   }
 
-  h1 {
-    margin: 0 0 var(--space-xs);
-  }
-}
+  .newsletter-field {
+    display: block;
+    margin-top: 2px;
 
-/* End of post mark */
-.post-end {
-  width: 8px;
-  height: 8px;
-  margin: var(--space-xl) auto;
-  background-color: var(--link-color);
-}
-
-/* Older / newer post links */
-.post-nav {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-md);
-  font-family: var(--font-ui);
-}
-
-.post-nav-link {
-  display: block;
-  color: var(--text-color);
-
-  &:hover .post-nav-title {
-    color: var(--link-color);
-  }
-}
-
-.post-nav-newer {
-  grid-column: 2;
-  text-align: right;
-}
-
-.post-nav-label {
-  display: block;
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-variant-caps: all-small-caps;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
-  margin-bottom: 4px;
-}
-
-.post-nav-title {
-  font-family: var(--font-body);
-  font-weight: 600;
-  line-height: 1.35;
-  transition: color var(--transition-fast);
-}
-
-/* Responsive navigation and footer */
-@media (max-width: 768px) {
-  .site-nav {
-    padding: 0 var(--space-sm);
-  }
-
-  .site-footer {
-    padding: var(--space-lg) var(--space-sm);
-
-    &::before {
-      left: var(--space-sm);
-      right: var(--space-sm);
+    input {
+      width: 100%;
     }
   }
-}
 
-@media (max-width: 480px) {
-  .site-nav {
-    gap: 12px;
+  .newsletter-stop {
+    display: none;
   }
-
-  .nav-links {
-    gap: 12px;
-  }
-
-  .site-logo {
-    width: 34px;
-    height: 34px;
-  }
-
-  .post-nav {
-    grid-template-columns: 1fr;
-  }
-
-  .post-nav-newer {
-    grid-column: 1;
-    grid-row: 1;
-    text-align: left;
-  }
-
-  .site-footer {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-xs);
-  }
-
-  .footer-links {
-    justify-content: flex-start;
-  }
-}
-
-/* Newsletter page */
-.signup-title {
-  margin: var(--space-md) 0 var(--space-md);
-  font-size: clamp(2.2em, 1.6em + 2.4vw, 3em);
-  line-height: 1.1;
-}
-
-.signup-blurb {
-  margin-bottom: var(--space-xl);
-  font-size: 1.25em;
-  line-height: 1.5;
-  color: var(--text-muted);
-}
-
-.signup-note {
-  margin: var(--space-2xl) 0 0;
-  padding-top: var(--space-lg);
-  border-top: 1px solid var(--border-color);
-  font-family: var(--font-ui);
-  font-size: 0.95em;
-  color: var(--text-muted);
 }

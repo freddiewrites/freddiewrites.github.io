@@ -1,34 +1,6 @@
 ---
 layout: default
 ---
-<div class="home">
-  <section class="intro">
-    {{ content }}
-  </section>
-
-  <hr class="home-divider">
-
-  <section class="latest" aria-labelledby="latest-heading">
-    <h2 id="latest-heading" class="section-label">Latest posts</h2>
-    {% include visible-posts.html %}
-    {% for post in visible_posts limit: 1 %}
-      <article class="latest-post">
-        <h3 class="latest-post-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %B %Y" }}</time>
-        {% if post.excerpt %}<p class="latest-post-excerpt">{{ post.excerpt | strip_html | strip }}</p>{% endif %}
-      </article>
-    {% endfor %}
-
-    <div class="recent-posts">
-      {% for post in visible_posts offset: 1 limit: 4 %}
-        {% include post-card.html date_format="%-d %b %Y" %}
-      {% endfor %}
-    </div>
-
-    <a href="/posts/" class="all-posts-link">All posts &rarr;</a>
-  </section>
-
-  <hr class="home-divider">
-
-  {% include newsletter-form.html %}
-</div>
+{% comment %}The page's text is one sentence, so it becomes the heading: strip the paragraph Markdown puts around it.{% endcomment %}
+<div class="mark mark-home">{% include fh-logo.svg %}</div>
+<h1 class="sentence">{{ content | remove: "<p>" | remove: "</p>" | strip }}</h1>

@@ -1,4 +1,4 @@
-// Newsletter signup on the home page.
+// Newsletter signup on /newsletter/.
 //
 // Shows our own error messages in place of the browser's tooltips. Without
 // this script, the browser's built-in checks still stop empty or invalid
@@ -9,7 +9,6 @@
 
   var button = form.querySelector(".newsletter-button");
   var status = form.querySelector(".newsletter-status");
-  var buttonLabel = button.textContent;
   var fields = Array.prototype.slice.call(form.querySelectorAll("input[required]"));
 
   // We show the messages ourselves, so turn off the browser's tooltips
@@ -84,11 +83,10 @@
 
     // The form opens in a new tab. Show progress briefly, then reset here
     button.disabled = true;
-    button.textContent = "Subscribing…";
+    status.textContent = "Opening Buttondown in a new tab…";
     setTimeout(function () {
       form.reset();
       button.disabled = false;
-      button.textContent = buttonLabel;
       status.textContent = "Almost there. Finish up in the new tab, then check your inbox to confirm.";
     }, 1500);
   });

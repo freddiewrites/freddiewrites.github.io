@@ -1,25 +1,11 @@
 ---
 layout: default
 ---
-<article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+<article class="sheet post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
   <header class="post-header">
-    <h1 itemprop="name headline">{{ page.title }}</h1>
-    <div class="post-meta">
-      <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
-        {{ page.date | date: "%-d %B %Y" }}
-      </time>
-      <span class="meta-sep" aria-hidden="true">·</span>
-      <span>{% include reading-time.html %}</span>
-      {% assign visible_categories = page.categories | where_exp: "cat", "cat != 'now'" %}
-      {% if visible_categories.size > 0 %}
-        <span class="meta-sep" aria-hidden="true">·</span>
-        <span class="tags">in
-          {% for category in visible_categories %}
-            <a href="/tags/{{ category }}/" class="tag">{{ category | capitalize }}</a>{% unless forloop.last %},{% endunless %}
-          {% endfor %}
-        </span>
-      {% endif %}
-    </div>
+    <h1 class="sheet-title" itemprop="name headline">{{ page.title }}</h1>
+    {% assign visible_categories = page.categories | where_exp: "cat", "cat != 'now'" %}
+    <p class="byline"><a href="/">Freddie Harrison</a> wrote this on <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%-d&nbsp;%B %Y" }}</time>. It takes about {% include reading-time.html %} to read{% if visible_categories.size > 0 %}, and it’s filed under {% for category in visible_categories %}<a href="/tags/{{ category }}/">{{ category | capitalize }}</a>{% unless forloop.last %} and {% endunless %}{% endfor %}{% endif %}.</p>
     {% comment %}page.hero is the post's own image with its real size, set by _plugins/hero_images.rb. page.image may be a generated preview card.{% endcomment %}
     {% assign hero = page.hero %}
     {% if hero %}
@@ -29,40 +15,22 @@ layout: default
       {% assign hero_small = hero_parts | pop | join: "." | append: "-960." | append: hero_ext %}
       {% assign hero_small_file = site.static_files | where: "path", hero_small | first %}
       <figure class="post-hero">
-        <img src="{{ hero.path }}" alt="{{ page.title }}"{% if hero.width %} width="{{ hero.width }}" height="{{ hero.height }}"{% endif %}{% if hero_small_file and hero.width %} srcset="{{ hero_small }} 960w, {{ hero.path }} {{ hero.width }}w" sizes="(min-width: 1056px) 960px, 100vw"{% endif %} fetchpriority="high">
+        <img src="{{ hero.path }}" alt="{{ page.title }}"{% if hero.width %} width="{{ hero.width }}" height="{{ hero.height }}"{% endif %}{% if hero_small_file and hero.width %} srcset="{{ hero_small }} 960w, {{ hero.path }} {{ hero.width }}w" sizes="(min-width: 1280px) 960px, 88vw"{% endif %} fetchpriority="high">
       </figure>
     {% endif %}
   </header>
   <div class="post-content" itemprop="articleBody">
     {{ content }}
   </div>
-  <div class="post-end" aria-hidden="true"></div>
-
-  {% include visible-posts.html %}
-  {% assign newer_post = nil %}
-  {% assign older_post = nil %}
-  {% for post in visible_posts %}
-    {% if post.url == page.url %}
-      {% assign newer_index = forloop.index0 | minus: 1 %}
-      {% unless forloop.first %}{% assign newer_post = visible_posts[newer_index] %}{% endunless %}
-      {% unless forloop.last %}{% assign older_post = visible_posts[forloop.index] %}{% endunless %}
-      {% break %}
-    {% endif %}
-  {% endfor %}
-  {% if newer_post or older_post %}
-    <nav class="post-nav" aria-label="More posts">
-      {% if older_post %}
-        <a href="{{ older_post.url | relative_url }}" class="post-nav-link post-nav-older" rel="prev">
-          <span class="post-nav-label">Older</span>
-          <span class="post-nav-title">{{ older_post.title }}</span>
-        </a>
-      {% endif %}
-      {% if newer_post %}
-        <a href="{{ newer_post.url | relative_url }}" class="post-nav-link post-nav-newer" rel="next">
-          <span class="post-nav-label">Newer</span>
-          <span class="post-nav-title">{{ newer_post.title }}</span>
-        </a>
-      {% endif %}
-    </nav>
-  {% endif %}
 </article>
+
+{% comment %}Suggest the next older post. The oldest post, and any that aren't in the list, point to the full list instead.{% endcomment %}
+{% include visible-posts.html %}
+{% assign older_post = nil %}
+{% for post in visible_posts %}
+  {% if post.url == page.url %}
+    {% unless forloop.last %}{% assign older_post = visible_posts[forloop.index] %}{% endunless %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+<div class="closing"><p>That’s the end. You could read {% if older_post %}<a href="{{ older_post.url | relative_url }}" rel="prev">{{ older_post.title }}</a> next{% else %}<a href="/posts/">something else</a>{% endif %}, or go <a href="/">back to the start</a>.</p></div>

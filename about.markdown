@@ -3,6 +3,7 @@ layout: page
 title: About
 description: "I’m a writer turned full-stack marketer who cares about making things simple, accessible and human."
 permalink: /about/
+closing: "That’s me. You could see [what I’m doing now](/now/), read [something I wrote](/posts/), or go [back to the start](/)."
 ---
 
 <figure class="portrait">
@@ -10,16 +11,14 @@ permalink: /about/
   <figcaption>Photo: <a href="https://www.naomijanephotography.com">Naomi Jane</a></figcaption>
 </figure>
 
-**I'm a writer turned full-stack marketer who cares about making things simple, accessible and human.**
-{: .lede}
+# I’m [Freddie Harrison](/), a writer turned full-stack marketer who cares about making things simple, accessible and human.
+{: .sentence}
 
 I’ve spent over a decade creating content, comms, and copy for universities, non-profits, SaaS products, and two of the UK’s most valuable brands.
 
 Right now, I’m working on [Elyx](https://www.elyx.design) and [Sketch](https://www.sketch.com).
 
 I work remotely and live in Buckinghamshire (UK) with my lovely wife and son. Outside of work, I'm usually reading, walking, lifting weights, or nerding out about making coffee.
-
----------------
 
 Previously, I was a senior writer at Sideshow (now [Gain](https://www.thisisgain.com)), a freelance copywriter, and web editor for Arts University Bournemouth’s [award-winning website](https://aub.ac.uk/).
 
@@ -29,14 +28,12 @@ I graduated from the renowned Multi-Media Journalism degree at [Bournemouth Univ
 
 My work has won awards from Computer Arts, the Chartered Institute of Marketing and HEIST, among others.
 
----------------
+You can also find me on [X](https://twitter.com/freddiewrites) and [LinkedIn](https://www.linkedin.com/in/fharrison/).
 
-### Selected clients
+## Selected clients
 Arts University Bournemouth, Bond & Coyne, Brunel University London, BT, Direct Line, EE, Experian, Future Publishing, Harper Adams University, HSBC, Investec Asset Management, Sketch, Kingston University, Visa.
 
----------------
-
-### Experience
+## Experience
 
 <ul class="experience-list">
   <li class="experience-item">
@@ -83,23 +80,19 @@ Arts University Bournemouth, Bond & Coyne, Brunel University London, BT, Direct 
   </li>
 </ul>
 
----------------
-
-### Awards
+## Awards
 
 <ul class="awards-list">
-  <li class="award-item"><span class="award-year">2017</span> HEIST Awards — Best Use of Innovation</li>
-  <li class="award-item"><span class="award-year">2016</span> Brand Impact Awards — Education</li>
-  <li class="award-item"><span class="award-year">2016</span> HEIST Awards — Employer Marketing Initiative</li>
-  <li class="award-item"><span class="award-year">2015</span> CIM Excellence Awards — Chair's Grand Prix</li>
-  <li class="award-item"><span class="award-year">2015</span> CIM Excellence Awards — Innovation</li>
-  <li class="award-item"><span class="award-year">2014</span> Brand Impact Awards — Best Education Campaign</li>
-  <li class="award-item"><span class="award-year">2014</span> Heist Awards — Creativity and Innovation</li>
-  <li class="award-item"><span class="award-year">2014</span> Heist Awards — Best Website</li>
+  <li class="award-item"><span class="award-year">2017</span> <span class="award-name">HEIST Awards — Best Use of Innovation</span></li>
+  <li class="award-item"><span class="award-year">2016</span> <span class="award-name">Brand Impact Awards — Education</span></li>
+  <li class="award-item"><span class="award-year">2016</span> <span class="award-name">HEIST Awards — Employer Marketing Initiative</span></li>
+  <li class="award-item"><span class="award-year">2015</span> <span class="award-name">CIM Excellence Awards — Chair's Grand Prix</span></li>
+  <li class="award-item"><span class="award-year">2015</span> <span class="award-name">CIM Excellence Awards — Innovation</span></li>
+  <li class="award-item"><span class="award-year">2014</span> <span class="award-name">Brand Impact Awards — Best Education Campaign</span></li>
+  <li class="award-item"><span class="award-year">2014</span> <span class="award-name">Heist Awards — Creativity and Innovation</span></li>
+  <li class="award-item"><span class="award-year">2014</span> <span class="award-name">Heist Awards — Best Website</span></li>
 </ul>
 
----------------
-
-### Colophon
+## Colophon
 
 This website runs on [Jekyll](https://www.jekyllrb.com) and is hosted on [GitHub Pages](https://pages.github.com). I built it with a lot of help from [Claude Code](https://claude.com/product/claude-code). There are no trackers or analytics.
