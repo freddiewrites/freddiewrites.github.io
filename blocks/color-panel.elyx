@@ -366,7 +366,7 @@ export darkColorPanel = frame : colorPanel {
 
     logoColorSwatch {
       tokenValue {
-        contents: "#F5CB35"
+        contents: "#DFB836"
       }
     }
 
