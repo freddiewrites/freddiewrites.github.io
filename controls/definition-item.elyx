@@ -5,7 +5,7 @@ import "controls/text-styles.elyx" as textStyles
 export definitionItem = frame {
   left: 0px,
   top: 0px,
-  width: 636px,
+  width: 612px,
   height: .auto,
   layout: {direction: .column},
   children: [term, definition],

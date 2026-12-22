@@ -2,19 +2,24 @@ import "tokens/colors.elyx" as base
 
 // Dark-mode colors, from the prefers-color-scheme: dark block in _sass/_variables.scss.
 @context(theme="dark")
-__file__
+file {}
 
 export darkColors = tokens : base.colors {
-  bg-color: rgb(10.98%, 10.98%, 10.1961%),
-  text-color: rgb(90.98%, 90.1961%, 89.0196%),
-  text-muted: rgb(60.39%, 58.43%, 56.47%),
-  link-color: rgb(81.1765%, 52.549%, 70.5882%),
-  link-hover: rgb(89.41%, 69.0196%, 81.5686%),
-  border-color: rgb(22.7451%, 21.96%, 20.78%),
-  code-bg: rgb(16.47%, 16.0784%, 14.9%),
+  card-color: rgb(8.6275%, 8.2353%, 7.451%),
+  card-text: rgb(90.1961%, 88.2353%, 83.5294%),
+  card-placeholder: rgb(90.1961%, 88.2353%, 83.5294%, 72%),
+  card-error: rgb(94.1176%, 58.4314%, 54.1176%),
+  card-emboss: rgb(100%, 100%, 100%, 0%),
+  mark-emboss: rgb(100%, 100%, 100%, 12%),
+  sheet-color: rgb(13.7255%, 13.3333%, 11.7647%),
+  text-color: rgb(85.8824%, 84.3137%, 80%),
+  heading-color: rgb(94.1176%, 92.549%, 88.2353%),
+  text-muted: rgb(64.7059%, 62.7451%, 58.8235%),
+  border-color: rgb(93.7255%, 91.7647%, 85.8824%, 25%),
+  code-bg: rgb(18.8235%, 18.0392%, 16.0784%),
   mark-bg: rgb(36.0784%, 29.0196%, 12.1569%),
-  underline-color: rgb(81.1765%, 52.549%, 70.5882%, 45.098%),
-  selection-bg: rgb(81.1765%, 52.549%, 70.5882%, 30.1961%),
-  input-border: rgb(35.29%, 33.7255%, 32.1569%),
-  error-color: rgb(94.1176%, 58.43%, 54.1176%)
+  // Muted card yellow, only ever used for lines, never text.
+  underline-color: rgb(78.8235%, 64.7059%, 21.5686%),
+  selection-bg: rgb(78.8235%, 64.7059%, 21.5686%, 35%),
+  divider-color: rgb(90.1961%, 88.2353%, 83.5294%, 32%)
 }

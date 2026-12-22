@@ -3,8 +3,8 @@ import "tokens/lengths.elyx" as lengthTokens
 import "tokens/typography.elyx" as typeTokens
 import "assets/images/freddie-portrait.jpg" as portraitPhoto
 
-// The About page portrait (figure.portrait) with its photo credit.
-// 220px wide and floated right on wide screens; up to 280px on phones.
+// The About page portrait (figure.portrait) with its photo credit, centered
+// above the opening sentence.
 export portrait = frame {
   left: 0px,
   top: 0px,
@@ -16,23 +16,18 @@ export portrait = frame {
   portraitImage = frame {
     width: lengthTokens.sizes.portrait-width,
     height: lengthTokens.sizes.portrait-width,
-    fill: {image: {ref: portraitPhoto}},
-    corner-radius: lengthTokens.radii.radius-sm
+    fill: {image: {ref: portraitPhoto}}
   }
 
   // A plain text layer, so the credit link can be underlined.
   portraitCredit = text {
     width: 100%,
     fill: colorTokens.colors.text-muted,
-    subrange: {
-      range: [7, 17],
-      underline: .single,
-      fill: colorTokens.colors.link-color
-    },
+    subrange: {range: [7, 17], font-style: "Bold Italic", underline: .single},
     contents: "Photo: Naomi Jane",
     font-size: typeTokens.fontSizes.meta,
-    font-family: typeTokens.fonts.font-ui,
+    font-family: typeTokens.fonts.font-body,
     line-height: typeTokens.lineHeights.body,
-    align: .right
+    align: .center
   }
 }

@@ -1,51 +1,61 @@
+import "tokens/colors.elyx" as colorTokens
 import "tokens/lengths.elyx" as lengthTokens
+import "tokens/typography.elyx" as typeTokens
 import "blocks/page-layout.elyx" as layouts
-import "controls/nav-link.elyx" as navLinks
-import "blocks/site-footer.elyx" as footer
 import "controls/text-styles.elyx" as textStyles
 import "blocks/prose-section.elyx" as sections
+import "controls/divider.elyx" as dividers
 
 // The Now page (now.md, _layouts/now.html), showing the latest Now update
 // (_posts/2026-10-03-october-2026.md).
 // Four boards: desktop light, desktop dark, mobile light and mobile dark.
 @variants(nowDark, nowMobile)
-export now = frame : layouts.pageLayout {
+export now = frame : layouts.sheetLayout {
   left: 0px,
   top: 0px,
 
   main {
-    overrides: [insert(pageContent, after = .nil)]
-  }
+    sheet {
+      layout.stack.item-gap: lengthTokens.insets.divider-gap,
+      overrides: [
+        insert(sentence, after = .nil),
+        insert(openingDivider, after = sentence),
+        insert(column, after = openingDivider)
+      ]
+    }
 
-  siteHeader {
-    navGroup {
-      @with-variant(navLinks.activeNavLink)
-      nowLink {
-        left: .nil,
-        top: .nil
-      }
+    closing {
+      overrides: [insert(closingText, after = .nil)]
     }
   }
 
-  pageContent = frame {
+  sentence = text {
+    width: 100%,
+    fill: colorTokens.colors.heading-color,
+    subrange: {range: [4, 20], font-style: "Bold Italic", underline: .single},
+    contents: "I’m Freddie Harrison, and this is what I’m doing now. I last updated it on 3 October 2026.",
+    font-size: typeTokens.fontSizes.sheet-sentence,
+    font-family: typeTokens.fonts.font-body,
+    font-style: "Medium",
+    line-height: typeTokens.lineHeights.sentence,
+    letter-spacing: -0.8%,
+    align: .center
+  }
+
+  openingDivider = frame : dividers.divider {}
+
+  column = frame {
     width: 100%,
     height: .auto,
+    max-width: lengthTokens.sizes.content-width,
     layout: {
-      stack: {direction: .column, item-gap: lengthTokens.spacing.space-md}
+      stack: {direction: .column, item-gap: lengthTokens.textGaps.paragraph-gap}
     },
-    children: [pageTitle, lastUpdated, fatherhood, reading, rest],
-
-    pageTitle = text : textStyles.heading1 {
-      width: 100%,
-      contents: "What I’m doing now"
-    }
-
-    lastUpdated = text : textStyles.postMeta {
-      contents: "Last updated: 3 October 2026"
-    }
+    children: [fatherhood, reading, rest],
 
     fatherhood = frame : sections.proseSubsection {
       width: 100%,
+      padding-top: 0px,
 
       subsectionBody {
         overrides: [
@@ -122,6 +132,27 @@ export now = frame : layouts.pageLayout {
       }
     }
   }
+
+  closingText = text {
+    width: 100%,
+    fill: colorTokens.colors.card-text,
+    shadow: {
+      drop-shadow: {
+        color: colorTokens.colors.card-emboss,
+        offset: point(0px, 1px)
+      }
+    },
+    subrange: [
+      {range: [35, 48], font-style: "Bold Italic", underline: .single},
+      {range: [56, 73], font-style: "Bold Italic", underline: .single}
+    ],
+    contents: "That’s all for now. You could read more about me, or go back to the start.",
+    font-size: typeTokens.fontSizes.closing,
+    font-family: typeTokens.fonts.font-body,
+    font-style: "Medium",
+    line-height: typeTokens.lineHeights.closing,
+    align: .center
+  }
 }
 
 @context(theme="dark")
@@ -135,13 +166,7 @@ nowDark = frame : now {
 nowMobile = frame : now {
   left: 2248px,
   top: 0px,
-  width: 390px,
-
-  @with-variant(footer.mobileSiteFooter)
-  siteFooter {
-    left: .nil,
-    top: .nil
-  }
+  width: 390px
 }
 
 @context(media="mobile", theme="dark")

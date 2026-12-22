@@ -1,109 +1,60 @@
+import "tokens/colors.elyx" as colorTokens
 import "tokens/lengths.elyx" as lengthTokens
 import "tokens/typography.elyx" as typeTokens
-import "tokens/colors.elyx" as colorTokens
 import "blocks/page-layout.elyx" as layouts
-import "blocks/site-footer.elyx" as footer
-import "blocks/latest-posts.elyx" as latest
-import "blocks/newsletter.elyx" as newsletter
-import "controls/divider.elyx" as dividers
+import "controls/fh-mark.elyx" as marks
 
 @with-context()
 file {}
 
-// The homepage (_layouts/home.html and index.markdown).
+// The homepage (_layouts/home.html and index.markdown): the fh mark and one
+// sentence, like the business card. The post titles and count fill in when the site builds.
 // Four boards: desktop light, desktop dark, mobile light and mobile dark.
 @variants(homeDark, homeMobile)
-export home = frame : layouts.pageLayout {
+export home = frame : layouts.cardLayout {
   left: 0px,
   top: 0px,
+  height: lengthTokens.sizes.screen-height,
+  overrides: [remove(layouts.cardLayout.footerMark)],
 
   main {
     overrides: [
-      insert(intro, after = .nil),
-      insert(topDivider, after = intro),
-      insert(latestSection, after = topDivider),
-      insert(bottomDivider, after = latestSection),
-      insert(newsletterPanel, after = bottomDivider)
+      insert(homeMark, after = .nil),
+      insert(sentence, after = homeMark)
     ]
   }
 
-  intro = frame {
+  homeMark = frame : marks.homeMark {}
+
+  // Inline link styles need a plain text layer; subranges don't apply on text instances.
+  sentence = text {
     width: 100%,
-    height: .auto,
-    layout: {
-      stack: {direction: .column, item-gap: lengthTokens.spacing.space-md}
-    },
-    padding-top: lengthTokens.spacing.space-md,
-    children: [masthead, introText],
-
-    // Inline link styles need a plain text layer; subranges don't apply on text instances.
-    masthead = text {
-      width: 100%,
-      fill: colorTokens.colors.text-color,
-      subrange: [
-        {range: [6, 8], font-family: "Apple Color Emoji"},
-        {
-          range: [90, 94],
-          underline: .single,
-          fill: colorTokens.colors.link-color
-        },
-        {
-          range: [99, 105],
-          underline: .single,
-          fill: colorTokens.colors.link-color
-        }
-      ],
-      contents: "Hello 👋 I’m Freddie Harrison. I’m a writer and accidental marketer, currently working on Elyx and Sketch.",
-      font-size: typeTokens.fontSizes.masthead,
-      font-family: typeTokens.fonts.font-body,
-      line-height: typeTokens.lineHeights.masthead,
-      letter-spacing: -1.2%
-    }
-
-    introText = text {
-      width: 100%,
-      fill: colorTokens.colors.text-color,
-      subrange: [
-        {
-          range: [78, 96],
-          underline: .single,
-          fill: colorTokens.colors.link-color
-        },
-        {
-          range: [110, 128],
-          underline: .single,
-          fill: colorTokens.colors.link-color
-        }
-      ],
-      contents: "Here, I write about what I’ve been thinking, seeing and reading. You can also read more about me and find out what I’m doing now, if that’s your thing.",
-      font-size: typeTokens.fontSizes.intro,
-      font-family: typeTokens.fonts.font-body,
-      line-height: typeTokens.lineHeights.body,
-      font-features: .oldstyle-figures
-    }
-  }
-
-  topDivider = frame : dividers.divider {
-    width: 100%
-  }
-
-  latestSection = frame : latest.latestPosts {
-    width: 100%
-  }
-
-  bottomDivider = frame : dividers.divider {
-    width: 100%
-  }
-
-  newsletterPanel = frame : newsletter.newsletterPanel {
-    width: 100%,
-
-    titleWrap {
-      accentBar {
-        left: -31px,
-        width: 3px
+    fill: colorTokens.colors.card-text,
+    shadow: {
+      drop-shadow: {
+        color: colorTokens.colors.card-emboss,
+        offset: point(0px, 1px)
       }
-    }
+    },
+    subrange: [
+      {range: [18, 34], font-style: "Bold Italic", underline: .single},
+      {range: [42, 61], font-style: "Bold Italic", underline: .single},
+      {range: [84, 88], font-style: "Bold Italic", underline: .single},
+      {range: [93, 99], font-style: "Bold Italic", underline: .single},
+      {range: [128, 148], font-style: "Bold Italic", underline: .single},
+      {range: [170, 193], font-style: "Bold Italic", underline: .single},
+      {range: [209, 216], font-style: "Bold Italic", underline: .single},
+      {range: [257, 275], font-style: "Bold Italic", underline: .single},
+      {range: [289, 309], font-style: "Bold Italic", underline: .single},
+      {range: [321, 342], font-style: "Bold Italic", underline: .single}
+    ],
+    contents: "Hello, my name is Freddie Harrison. I’m a writer and marketer, currently working on Elyx and Sketch. The last thing I wrote was Invisible Shopfronts. Before that, it was The Inattention Economy, and there are 22 more where those came from. You can find out what I’m doing now, email me at hello@freddiewrit.es, or get my occasional newsletter.",
+    font-size: typeTokens.fontSizes.sentence,
+    font-family: typeTokens.fonts.font-body,
+    font-style: "Medium",
+    line-height: typeTokens.lineHeights.sentence,
+    letter-spacing: -0.8%,
+    align: .center
   }
 }
 
@@ -118,18 +69,7 @@ homeDark = frame : home {
 homeMobile = frame : home {
   left: 2248px,
   top: 0px,
-  width: 390px,
-
-  @with-variant(footer.mobileSiteFooter)
-  siteFooter {
-    left: .nil,
-    top: .nil
-  }
-
-  main {
-    @with-variant(newsletter.mobileNewsletterPanel)
-    newsletterPanel {}
-  }
+  width: 390px
 }
 
 @context(media="mobile", theme="dark")

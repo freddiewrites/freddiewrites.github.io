@@ -60,9 +60,37 @@ main {
 .years {
   margin-top: clamp(12px, 2vw, 24px);
 
-  p:last-child {
-    margin-top: 1em;
+  p:last-child::before {
+    margin-bottom: var(--divider-gap);
   }
+}
+
+/* Short dividers. They set a centered opening apart from what follows it:
+   a post's title and byline, the sentence on About and Now, and the first
+   and last lines of the lists of posts */
+.sheet-title::after,
+.post-header:not(:has(.post-hero))::after,
+.page > .sentence::after,
+main > .sentence:has(+ .years)::after,
+.years p:last-child::before {
+  content: "";
+  display: block;
+  flex: none;
+  width: clamp(88px, 9vw, 120px);
+  height: 1px;
+  margin-inline: auto;
+  background-color: currentColor;
+  opacity: 0.32;
+}
+
+.page > .sentence::after,
+main > .sentence:has(+ .years)::after {
+  margin-top: var(--divider-gap);
+}
+
+/* Title lines are tight, so leave room for letters that hang below them */
+.sheet-title::after {
+  margin-top: calc(var(--divider-gap) + 0.08em);
 }
 
 /* The fh mark, pressed into the card like the type */
@@ -108,7 +136,7 @@ body:has(.sheet) {
 
   .sentence {
     max-width: 23em;
-    margin: 0 auto var(--sheet-gap);
+    margin: 0 auto var(--divider-gap);
     font-size: var(--text-sheet-sentence);
     color: var(--heading-color);
   }
@@ -131,7 +159,7 @@ body:has(.sheet) {
 
 .page > .sheet-title {
   max-width: none;
-  margin-bottom: var(--sheet-gap);
+  margin-bottom: var(--divider-gap);
 }
 
 .sentence + h3, .post-content > :first-child {

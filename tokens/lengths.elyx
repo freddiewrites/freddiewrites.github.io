@@ -6,46 +6,68 @@ export spacing = tokens {
   space-sm: 16,
   space-md: 24,
   space-lg: 32,
-  space-xl: 48,
-  space-2xl: 64,
-  space-3xl: 96
+  space-xl: 48
 }
 
-// Layout widths at the 18px base size. content-width is 38rem.
-// Mobile values live in lengths-mobile.elyx.
+// Space between blocks of running text, at the 18px base size (_base.scss).
+export textGaps = tokens {
+  // Under a heading.
+  heading-gap: 12,
+  // Between paragraphs (1.15em).
+  paragraph-gap: 21,
+  // Above an h2 (1.8em of its own size).
+  section-gap: 55
+}
+
+// Layout widths. Most sizes on the site scale with the window, so these are
+// the values at a 1024px window. Phone values live in lengths-mobile.elyx.
 @variants(mobile.mobileSizes)
 export sizes = tokens {
   screen-width: 1024,
-  content-width: 684,
-  wide-width: 960,
-  frame-width: 960,
-  // Post images break out of the text column: min(wide-width - 48, 100vw - 96).
-  breakout-width: 912,
+  // The heights of the boards whose text sits in the middle of the card.
+  screen-height: 768,
+  // The reading column: 34 times the body size, about 70 characters.
+  content-width: 612,
+  // Closing lines and lists of years: 24 times the closing size.
+  closing-width: 664,
+  note-width: 594,
+  byline-width: 553,
   // Images cap at 85vh, assuming a 1024 x 768 window.
   image-max: 653,
-  // The floated About portrait.
-  portrait-width: 220,
-  logo-size: 40
+  portrait-width: 210,
+  // The two columns of the experience and awards lists.
+  years-width: 101,
+  details-width: 483,
+  divider-width: 92,
+  mark-size: 48,
+  home-mark-size: 61
 }
 
-// Responsive padding and gaps from _layout.scss and _components.scss.
+// Fluid padding and gaps from _variables.scss, _layout.scss and _components.scss.
 @variants(mobile.mobileInsets)
 export insets = tokens {
-  // Space either side of the 960px frame at a 1024px screen.
-  screen-gutter: 32,
-  // Side padding of the header, footer and main column.
-  frame-padding: 24,
-  // Top and bottom padding of the main column.
-  main-padding: 32,
-  // Main padding plus the footer's 48px top margin.
-  main-bottom: 80,
-  panel-padding: 32,
-  nav-gap: 24
+  card-padding-x: 61,
+  card-padding-y: 61,
+  card-gap: 31,
+  years-gap: 31,
+  // How far the sheet sits in from the edges of the card.
+  sheet-margin: 51,
+  sheet-padding-x: 61,
+  sheet-padding-y: 72,
+  // Between a sheet's opening and its text.
+  sheet-gap: 45,
+  // Above and below the short dividers.
+  divider-gap: 31,
+  // Between the sheet and the closing line.
+  sheet-closing-gap: 61,
+  sheet-page-bottom: 41,
+  // Extra space around the fh mark, on top of the gap.
+  footer-mark-gap: 10,
+  home-mark-gap: 14
 }
 
 export radii = tokens {
   radius-xs: 2,
   radius-code: 3,
-  radius-sm: 4,
-  radius-panel: 10
+  radius-sm: 4
 }

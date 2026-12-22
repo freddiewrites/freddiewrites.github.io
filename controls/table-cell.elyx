@@ -2,7 +2,7 @@ import "tokens/colors.elyx" as colorTokens
 import "tokens/lengths.elyx" as lengthTokens
 import "tokens/typography.elyx" as typeTokens
 
-// A table body cell from _base.scss: sans text, 16px padding, a row separator below.
+// A table body cell from _base.scss: slightly smaller text, 16px padding, a row separator below.
 @variants(lastRowCell, headerCell)
 export tableCell = frame {
   left: 0px,
@@ -18,8 +18,8 @@ export tableCell = frame {
     width: 100%,
     fill: colorTokens.colors.text-color,
     contents: "Cell",
-    font-size: typeTokens.fontSizes.ui,
-    font-family: typeTokens.fonts.font-ui,
+    font-size: typeTokens.fontSizes.table,
+    font-family: typeTokens.fonts.font-body,
     line-height: typeTokens.lineHeights.body,
     font-features: [.lining-figures, .tabular-figures]
   }
@@ -41,8 +41,8 @@ export headerCell = frame : tableCell {
   cellText {
     fill[0].color: colorTokens.colors.text-muted,
     contents: "HEADER",
-    font-size: typeTokens.fontSizes.small,
-    font-style: "SemiBold",
+    font-size: typeTokens.fontSizes.label,
+    font-style: "Bold",
     letter-spacing: 3%
   }
 }

@@ -1,115 +1,177 @@
 import "tokens/colors.elyx" as colorTokens
-import "tokens/lengths.elyx" as lengthTokens
 import "tokens/typography.elyx" as typeTokens
-import "controls/text-field.elyx" as fields
-import "controls/button.elyx" as buttons
 import "controls/text-styles.elyx" as textStyles
+import "controls/text-field.elyx" as fields
 
-// The signup fields from _includes/newsletter-fields.html, in one row as on screens 600px and wider.
+// The newsletter signup from _includes/newsletter-fields.html: a sentence with
+// the fields inside it. Text can't wrap around a field here, so each line is a
+// row, broken where a 1024px window breaks it.
 @variants(mobileNewsletterForm)
 export newsletterForm = frame {
   left: 0px,
   top: 0px,
-  width: 570px,
+  width: 902px,
   height: .auto,
-  layout: {stack: {align-items: .end, item-gap: lengthTokens.spacing.space-sm}},
-  children: [firstNameField, emailField, subscribeButton],
+  layout: {stack: {direction: .column, align-items: .center}},
+  children: [nameRow, emailRow, sendRow, phoneRows],
 
-  firstNameField = frame : fields.textField {
-    width: 177px,
+  nameRow = frame {
+    width: .auto,
+    height: 69px,
+    layout: {stack: {align-items: .center}},
+    children: [nameLead, nameField, nameTail],
 
-    fieldLabel {
-      contents: "First name"
+    nameLead = text : textStyles.sentence {
+      contents: "Hello, my name is"
+    }
+
+    nameField = frame : fields.textField {}
+
+    nameTail = text : textStyles.sentence {
+      contents: ". My email address"
     }
   }
 
-  emailField = frame : fields.textField {
-    width: 249px
+  emailRow = frame {
+    width: .auto,
+    height: 69px,
+    layout: {stack: {align-items: .center}},
+    children: [emailLead, emailField, emailTail],
+
+    emailLead = text : textStyles.sentence {
+      contents: "is"
+    }
+
+    emailField = frame : fields.textField {
+      width: 386px,
+
+      fieldLine {
+        placeholder {
+          contents: "you@example.com"
+        }
+      }
+    }
+
+    emailTail = text : textStyles.sentence {
+      contents: ". Please"
+    }
   }
 
-  subscribeButton = frame : buttons.button {}
+  // The button looks like a link.
+  sendRow = frame {
+    width: 100%,
+    height: 69px,
+    layout: {stack: {align-items: .center}},
+    children: sendText,
+
+    sendText = text {
+      width: 100%,
+      fill: colorTokens.colors.card-text,
+      shadow: {
+        drop-shadow: {
+          color: colorTokens.colors.card-emboss,
+          offset: point(0px, 1px)
+        }
+      },
+      subrange: {range: [0, 22], font-style: "Bold Italic", underline: .single},
+      contents: "send me the newsletter.",
+      font-size: typeTokens.fontSizes.sentence,
+      font-family: typeTokens.fonts.font-body,
+      font-style: "Medium",
+      line-height: typeTokens.lineHeights.sentence,
+      letter-spacing: -0.8%,
+      align: .center
+    }
+  }
+
+  // Below 640px each part of the sentence gets its own line and full-width field.
+  phoneRows = frame {
+    width: 100%,
+    height: .auto,
+    display: .none,
+    layout: {stack: {direction: .column, item-gap: 26px}},
+    children: [phoneName, phoneEmail, phoneSend],
+
+    phoneName = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 2px}},
+      children: [phoneNameLabel, phoneNameField],
+
+      phoneNameLabel = text : textStyles.sentence {
+        width: 100%,
+        contents: "Hello, my name is"
+      }
+
+      phoneNameField = frame : fields.textField {
+        width: 100%,
+        padding-left: 0px
+      }
+    }
+
+    phoneEmail = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, item-gap: 2px}},
+      children: [phoneEmailLabel, phoneEmailField],
+
+      phoneEmailLabel = text : textStyles.sentence {
+        width: 100%,
+        contents: "My email address is"
+      }
+
+      phoneEmailField = frame : fields.textField {
+        width: 100%,
+        padding-left: 0px,
+
+        fieldLine {
+          placeholder {
+            contents: "you@example.com"
+          }
+        }
+      }
+    }
+
+    phoneSend = text {
+      width: 100%,
+      fill: colorTokens.colors.card-text,
+      shadow: {
+        drop-shadow: {
+          color: colorTokens.colors.card-emboss,
+          offset: point(0px, 1px)
+        }
+      },
+      subrange: {range: [7, 29], font-style: "Bold Italic", underline: .single},
+      contents: "Please send me the newsletter.",
+      font-size: typeTokens.fontSizes.sentence,
+      font-family: typeTokens.fonts.font-body,
+      font-style: "Medium",
+      line-height: typeTokens.lineHeights.sentence,
+      letter-spacing: -0.8%,
+      align: .center
+    }
+  }
 }
 
-// Below 600px the fields stack at full width and the button sits under them.
 @context(media="mobile")
 export mobileNewsletterForm = frame : newsletterForm {
   left: 0px,
-  top: 120px,
-  width: 294px,
-  layout.stack.align-items: .start,
-  layout.stack.direction: .column,
+  top: 280px,
+  width: 344px,
 
-  firstNameField {
-    width: 100%
+  nameRow {
+    display: .none
   }
 
-  emailField {
-    width: 100%
-  }
-}
-
-// The homepage signup panel from _includes/newsletter-form.html.
-@variants(mobileNewsletterPanel)
-export newsletterPanel = frame {
-  left: 640px,
-  top: 0px,
-  width: 636px,
-  height: .auto,
-  layout: {stack: {direction: .column}},
-  fill: colorTokens.colors.code-bg,
-  border: colorTokens.colors.border-color,
-  corner-radius: lengthTokens.radii.radius-panel,
-  padding: lengthTokens.insets.panel-padding,
-  children: [titleWrap, blurb, form],
-
-  titleWrap = frame {
-    width: 100%,
-    height: .auto,
-    layout: {stack: {direction: .column}},
-    padding-bottom: lengthTokens.spacing.space-xs,
-    children: [accentBar, newsletterTitle],
-
-    // The plum bar runs from the panel's outer edge (padding + 1px border), as tall as the heading.
-    accentBar = frame {
-      left: -33px,
-      top: 3px,
-      bottom: 11px,
-      width: 5px,
-      ignore-stack: .true,
-      fill: colorTokens.colors.link-color
-    }
-
-    newsletterTitle = text : textStyles.heading3 {
-      width: 100%,
-      contents: "From the desk of Freddie Harrison",
-      font-size: typeTokens.fontSizes.title-lg
-    }
+  emailRow {
+    display: .none
   }
 
-  blurb = text : textStyles.mutedParagraph {
-    width: 100%,
-    contents: "Get an occasional email of things I’ve been reading, watching, thinking and discovering. No tracking. Unsubscribe anytime."
+  sendRow {
+    display: .none
   }
 
-  form = frame : newsletterForm {
-    width: 100%,
-    padding-top: lengthTokens.spacing.space-md
-  }
-}
-
-// On phones the panel has 24px padding and the stacked form.
-@context(media="mobile")
-export mobileNewsletterPanel = frame : newsletterPanel {
-  left: 0px,
-  top: 460px,
-  width: 358px,
-
-  @with-variant(mobileNewsletterForm)
-  form {}
-
-  titleWrap {
-    accentBar {
-      left: -25px
-    }
+  phoneRows {
+    display: .visible
   }
 }

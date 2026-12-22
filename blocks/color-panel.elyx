@@ -3,24 +3,25 @@ import "tokens/lengths.elyx" as lengthTokens
 import "tokens/typography.elyx" as typeTokens
 import "controls/swatch.elyx" as swatches
 
-// Every color token on the site background. darkColorPanel shows the same tokens in dark mode.
+// Every color token on the sheet color. darkColorPanel shows the same tokens in dark mode.
 @variants(darkColorPanel)
 export colorPanel = frame {
+  left: 0px,
+  top: 0px,
   width: 1072px,
   height: .auto,
   layout: {stack: {direction: .column, item-gap: lengthTokens.spacing.space-md}},
-  fill: colorTokens.colors.bg-color,
+  fill: colorTokens.colors.sheet-color,
   border: colorTokens.colors.border-color,
-  corner-radius: lengthTokens.radii.radius-panel,
   padding: lengthTokens.spacing.space-md,
   children: [panelTitle, swatchGrid],
 
   panelTitle = text {
-    fill: colorTokens.colors.text-color,
+    fill: colorTokens.colors.heading-color,
     contents: "Light",
-    font-size: typeTokens.fontSizes.ui,
-    font-family: typeTokens.fonts.font-ui,
-    font-style: "SemiBold"
+    font-size: typeTokens.fontSizes.h4,
+    font-family: typeTokens.fonts.font-body,
+    font-style: "Bold Italic"
   }
 
   swatchGrid = frame {
@@ -34,24 +35,112 @@ export colorPanel = frame {
       }
     },
     children: [
-      bgSwatch,
-      textSwatch,
-      mutedSwatch,
-      linkSwatch,
-      linkHoverSwatch,
-      borderSwatch,
+      cardColorSwatch,
+      cardTextSwatch,
+      cardPlaceholderSwatch,
+      cardErrorSwatch,
+      cardEmbossSwatch,
+      markEmbossSwatch,
+      sheetColorSwatch,
+      textColorSwatch,
+      headingColorSwatch,
+      textMutedSwatch,
+      borderColorSwatch,
       codeBgSwatch,
-      markSwatch,
-      underlineSwatch,
-      selectionSwatch,
-      inputBorderSwatch,
-      errorSwatch
+      markBgSwatch,
+      underlineColorSwatch,
+      selectionBgSwatch,
+      dividerColorSwatch
     ]
   }
 
-  bgSwatch = frame : swatches.swatch {}
+  cardColorSwatch = frame : swatches.swatch {}
 
-  textSwatch = frame : swatches.swatch {
+  cardTextSwatch = frame : swatches.swatch {
+    chip {
+      fill[0].color: colorTokens.colors.card-text
+    }
+
+    tokenName {
+      contents: "card-text"
+    }
+
+    tokenValue {
+      contents: "#1D1A10"
+    }
+  }
+
+  cardPlaceholderSwatch = frame : swatches.swatch {
+    chip {
+      fill[0].color: colorTokens.colors.card-placeholder
+    }
+
+    tokenName {
+      contents: "card-placeholder"
+    }
+
+    tokenValue {
+      contents: "card-text, 72%"
+    }
+  }
+
+  cardErrorSwatch = frame : swatches.swatch {
+    chip {
+      fill[0].color: colorTokens.colors.card-error
+    }
+
+    tokenName {
+      contents: "card-error"
+    }
+
+    tokenValue {
+      contents: "#7A1A10"
+    }
+  }
+
+  cardEmbossSwatch = frame : swatches.swatch {
+    chip {
+      fill[0].color: colorTokens.colors.card-emboss
+    }
+
+    tokenName {
+      contents: "card-emboss"
+    }
+
+    tokenValue {
+      contents: "white, 38%"
+    }
+  }
+
+  markEmbossSwatch = frame : swatches.swatch {
+    chip {
+      fill[0].color: colorTokens.colors.mark-emboss
+    }
+
+    tokenName {
+      contents: "mark-emboss"
+    }
+
+    tokenValue {
+      contents: "white, 45%"
+    }
+  }
+
+  sheetColorSwatch = frame : swatches.swatch {
+    chip {
+      fill[0].color: colorTokens.colors.sheet-color
+    }
+
+    tokenName {
+      contents: "sheet-color"
+    }
+
+    tokenValue {
+      contents: "#F9F7F0"
+    }
+  }
+
+  textColorSwatch = frame : swatches.swatch {
     chip {
       fill[0].color: colorTokens.colors.text-color
     }
@@ -61,11 +150,25 @@ export colorPanel = frame {
     }
 
     tokenValue {
-      contents: "#2D2926"
+      contents: "#1D1A10"
     }
   }
 
-  mutedSwatch = frame : swatches.swatch {
+  headingColorSwatch = frame : swatches.swatch {
+    chip {
+      fill[0].color: colorTokens.colors.heading-color
+    }
+
+    tokenName {
+      contents: "heading-color"
+    }
+
+    tokenValue {
+      contents: "#1D1A10"
+    }
+  }
+
+  textMutedSwatch = frame : swatches.swatch {
     chip {
       fill[0].color: colorTokens.colors.text-muted
     }
@@ -75,39 +178,11 @@ export colorPanel = frame {
     }
 
     tokenValue {
-      contents: "#6B6560"
+      contents: "#66625A"
     }
   }
 
-  linkSwatch = frame : swatches.swatch {
-    chip {
-      fill[0].color: colorTokens.colors.link-color
-    }
-
-    tokenName {
-      contents: "link-color"
-    }
-
-    tokenValue {
-      contents: "#9D4E7E"
-    }
-  }
-
-  linkHoverSwatch = frame : swatches.swatch {
-    chip {
-      fill[0].color: colorTokens.colors.link-hover
-    }
-
-    tokenName {
-      contents: "link-hover"
-    }
-
-    tokenValue {
-      contents: "#7A3D62"
-    }
-  }
-
-  borderSwatch = frame : swatches.swatch {
+  borderColorSwatch = frame : swatches.swatch {
     chip {
       fill[0].color: colorTokens.colors.border-color
     }
@@ -117,7 +192,7 @@ export colorPanel = frame {
     }
 
     tokenValue {
-      contents: "#E3E0DB"
+      contents: "text-color, 22%"
     }
   }
 
@@ -131,11 +206,11 @@ export colorPanel = frame {
     }
 
     tokenValue {
-      contents: "#EFEDE8"
+      contents: "#EEEBE1"
     }
   }
 
-  markSwatch = frame : swatches.swatch {
+  markBgSwatch = frame : swatches.swatch {
     chip {
       fill[0].color: colorTokens.colors.mark-bg
     }
@@ -145,11 +220,11 @@ export colorPanel = frame {
     }
 
     tokenValue {
-      contents: "#FFF3CD"
+      contents: "#F9E08A"
     }
   }
 
-  underlineSwatch = frame : swatches.swatch {
+  underlineColorSwatch = frame : swatches.swatch {
     chip {
       fill[0].color: colorTokens.colors.underline-color
     }
@@ -159,11 +234,11 @@ export colorPanel = frame {
     }
 
     tokenValue {
-      contents: "link-color, 35%"
+      contents: "text-color"
     }
   }
 
-  selectionSwatch = frame : swatches.swatch {
+  selectionBgSwatch = frame : swatches.swatch {
     chip {
       fill[0].color: colorTokens.colors.selection-bg
     }
@@ -173,35 +248,21 @@ export colorPanel = frame {
     }
 
     tokenValue {
-      contents: "link-color, 18%"
+      contents: "text-color, 20%"
     }
   }
 
-  inputBorderSwatch = frame : swatches.swatch {
+  dividerColorSwatch = frame : swatches.swatch {
     chip {
-      fill[0].color: colorTokens.colors.input-border
+      fill[0].color: colorTokens.colors.divider-color
     }
 
     tokenName {
-      contents: "input-border"
+      contents: "divider-color"
     }
 
     tokenValue {
-      contents: "#CFCAC3"
-    }
-  }
-
-  errorSwatch = frame : swatches.swatch {
-    chip {
-      fill[0].color: colorTokens.colors.error-color
-    }
-
-    tokenName {
-      contents: "error-color"
-    }
-
-    tokenValue {
-      contents: "#B03A2E"
+      contents: "card-text, 32%"
     }
   }
 }
@@ -209,82 +270,94 @@ export colorPanel = frame {
 @context(theme="dark")
 export darkColorPanel = frame : colorPanel {
   left: 0px,
-  top: 400px,
+  top: 536px,
 
   panelTitle {
     contents: "Dark"
   }
 
   swatchGrid {
-    bgSwatch {
+    cardColorSwatch {
       tokenValue {
-        contents: "#1C1C1A"
+        contents: "#161513"
       }
     }
 
-    textSwatch {
+    cardTextSwatch {
       tokenValue {
-        contents: "#E8E6E3"
+        contents: "#E6E1D5"
       }
     }
 
-    mutedSwatch {
+    cardErrorSwatch {
       tokenValue {
-        contents: "#9A9590"
+        contents: "#F0958A"
       }
     }
 
-    linkSwatch {
+    cardEmbossSwatch {
       tokenValue {
-        contents: "#CF86B4"
+        contents: "none"
       }
     }
 
-    linkHoverSwatch {
+    markEmbossSwatch {
       tokenValue {
-        contents: "#E4B0D0"
+        contents: "white, 12%"
       }
     }
 
-    borderSwatch {
+    sheetColorSwatch {
       tokenValue {
-        contents: "#3A3835"
+        contents: "#23221E"
+      }
+    }
+
+    textColorSwatch {
+      tokenValue {
+        contents: "#DBD7CC"
+      }
+    }
+
+    headingColorSwatch {
+      tokenValue {
+        contents: "#F0ECE1"
+      }
+    }
+
+    textMutedSwatch {
+      tokenValue {
+        contents: "#A5A096"
+      }
+    }
+
+    borderColorSwatch {
+      tokenValue {
+        contents: "#EFEADB, 25%"
       }
     }
 
     codeBgSwatch {
       tokenValue {
-        contents: "#2A2926"
+        contents: "#302E29"
       }
     }
 
-    markSwatch {
+    markBgSwatch {
       tokenValue {
         contents: "#5C4A1F"
       }
     }
 
-    underlineSwatch {
+    underlineColorSwatch {
       tokenValue {
-        contents: "link-color, 45%"
+        contents: "#C9A537"
       }
     }
 
-    selectionSwatch {
+    selectionBgSwatch {
       tokenValue {
-        contents: "link-color, 30%"
-      }
-    }
-
-    inputBorderSwatch {
-      tokenValue {
-        contents: "#5A5652"
-      }
-    }
-
-    errorSwatch {
-      tokenValue {
-        contents: "#F0958A"
+        contents: "underline, 35%"
       }
     }
   }
