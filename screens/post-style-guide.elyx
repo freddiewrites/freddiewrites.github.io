@@ -27,10 +27,7 @@ export styleGuidePost = frame : layouts.sheetLayout {
 
   main {
     sheet {
-      overrides: [
-        insert(header, after = .nil),
-        insert(column, after = header)
-      ]
+      overrides: [insert(header, after = .nil), insert(column, after = header)]
     }
 
     closing {
@@ -226,7 +223,11 @@ export styleGuidePost = frame : layouts.sheetLayout {
         linkText = text {
           width: 100%,
           fill: colorTokens.colors.text-color,
-          subrange: {range: [11, 19], font-style: "Bold Italic", underline: .single},
+          subrange: {
+            range: [11, 19],
+            font-style: "Bold Italic",
+            underline: .single
+          },
           contents: "Links like this one are bold, italic and underlined, like the details on my business card. The underline gets thicker on hover.",
           font-size: typeTokens.fontSizes.body,
           font-family: typeTokens.fonts.font-body,
@@ -337,7 +338,10 @@ export styleGuidePost = frame : layouts.sheetLayout {
             width: 100%,
             height: .auto,
             layout: {
-              stack: {direction: .column, item-gap: lengthTokens.spacing.space-xs}
+              stack: {
+                direction: .column,
+                item-gap: lengthTokens.spacing.space-xs
+              }
             },
             children: [
               bulletOne,
@@ -456,7 +460,10 @@ export styleGuidePost = frame : layouts.sheetLayout {
             width: 100%,
             height: .auto,
             layout: {
-              stack: {direction: .column, item-gap: lengthTokens.spacing.space-xs}
+              stack: {
+                direction: .column,
+                item-gap: lengthTokens.spacing.space-xs
+              }
             },
             children: [stepOne, stepTwo, stepThree, stepNested, stepFour],
 
@@ -717,11 +724,12 @@ export styleGuidePost = frame : layouts.sheetLayout {
           contents: "Tables are useful for presenting structured data:"
         }
 
-        // Tables keep their natural width; on narrow screens the site scrolls them sideways.
+        // Tables keep their natural width; on narrow screens they scroll sideways.
         featureTable = frame {
           width: 100%,
           height: .auto,
           layout: {stack: {direction: .column}},
+          overflow: .scroll,
           children: [
             headerRow,
             projectsRow,
@@ -923,7 +931,12 @@ export styleGuidePost = frame : layouts.sheetLayout {
             width: .auto,
             height: .auto,
             layout: {stack: {}},
-            children: [apiFeatureCell, apiFreeCell, apiProCell, apiEnterpriseCell],
+            children: [
+              apiFeatureCell,
+              apiFreeCell,
+              apiProCell,
+              apiEnterpriseCell
+            ],
 
             apiFeatureCell = frame : cells.tableCell {
               width: 136px,
@@ -965,7 +978,12 @@ export styleGuidePost = frame : layouts.sheetLayout {
             width: .auto,
             height: .auto,
             layout: {stack: {}},
-            children: [ssoFeatureCell, ssoFreeCell, ssoProCell, ssoEnterpriseCell],
+            children: [
+              ssoFeatureCell,
+              ssoFreeCell,
+              ssoProCell,
+              ssoEnterpriseCell
+            ],
 
             ssoFeatureCell = frame : cells.lastRowCell {
               width: 136px,
@@ -1253,7 +1271,10 @@ export styleGuidePost = frame : layouts.sheetLayout {
             width: 100%,
             height: .auto,
             layout: {
-              stack: {direction: .column, item-gap: lengthTokens.spacing.space-xs}
+              stack: {
+                direction: .column,
+                item-gap: lengthTokens.spacing.space-xs
+              }
             },
             children: [shortSentences, activeVoice, frontLoad, shortParagraphs],
 
@@ -1560,6 +1581,12 @@ export styleGuidePost = frame : layouts.sheetLayout {
   closingText = text {
     width: 100%,
     fill: colorTokens.colors.card-text,
+    shadow: {
+      drop-shadow: {
+        color: colorTokens.colors.card-emboss,
+        offset: point(0px, 1px)
+      }
+    },
     subrange: [
       {range: [31, 35], font-style: "Bold Italic", underline: .single},
       {range: [48, 65], font-style: "Bold Italic", underline: .single}

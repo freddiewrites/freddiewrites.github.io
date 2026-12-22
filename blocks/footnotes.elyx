@@ -4,7 +4,7 @@ import "controls/text-styles.elyx" as textStyles
 
 // The footnotes list Kramdown adds at the end of a post: a rule, a small-caps
 // label and the numbered notes, 32px below the post text.
-// noteList is a slot for numbered list items.
+// noteList holds numbered list items.
 export footnotes = frame {
   left: 0px,
   top: 0px,
@@ -27,8 +27,7 @@ export footnotes = frame {
     noteList = frame {
       width: 100%,
       height: .auto,
-      layout: {direction: .column, item-gap: lengthTokens.spacing.space-sm},
-      slot: .true
+      layout: {direction: .column, item-gap: lengthTokens.spacing.space-sm}
     }
   }
 }

@@ -46,6 +46,12 @@ export newsletterPage = frame : layouts.cardLayout {
     wayBack = text {
       width: 100%,
       fill: colorTokens.colors.card-text,
+      shadow: {
+        drop-shadow: {
+          color: colorTokens.colors.card-emboss,
+          offset: point(0px, 1px)
+        }
+      },
       subrange: {range: [16, 33], font-style: "Bold Italic", underline: .single},
       contents: "Not for you? Go back to the start.",
       font-size: typeTokens.fontSizes.note,

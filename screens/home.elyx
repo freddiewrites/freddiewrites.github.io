@@ -30,6 +30,12 @@ export home = frame : layouts.cardLayout {
   sentence = text {
     width: 100%,
     fill: colorTokens.colors.card-text,
+    shadow: {
+      drop-shadow: {
+        color: colorTokens.colors.card-emboss,
+        offset: point(0px, 1px)
+      }
+    },
     subrange: [
       {range: [18, 34], font-style: "Bold Italic", underline: .single},
       {range: [42, 61], font-style: "Bold Italic", underline: .single},

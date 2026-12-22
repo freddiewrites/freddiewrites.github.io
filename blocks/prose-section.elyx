@@ -28,7 +28,6 @@ export proseSection = frame {
       stack: {direction: .column, item-gap: lengthTokens.textGaps.paragraph-gap}
     },
     overflow: .visible,
-    slot: .true,
     children: sectionText,
 
     sectionText = text : textStyles.paragraph {
@@ -63,7 +62,6 @@ export proseSubsection = frame {
       stack: {direction: .column, item-gap: lengthTokens.textGaps.paragraph-gap}
     },
     overflow: .visible,
-    slot: .true,
     children: subsectionText,
 
     subsectionText = text : textStyles.paragraph {

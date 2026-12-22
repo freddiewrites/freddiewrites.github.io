@@ -57,7 +57,10 @@ export about = frame : layouts.sheetLayout {
       width: 100%,
       height: .auto,
       layout: {
-        stack: {direction: .column, item-gap: lengthTokens.textGaps.paragraph-gap}
+        stack: {
+          direction: .column,
+          item-gap: lengthTokens.textGaps.paragraph-gap
+        }
       },
       children: [
         background,
@@ -109,7 +112,11 @@ export about = frame : layouts.sheetLayout {
       firstJob = text {
         width: 100%,
         fill: colorTokens.colors.text-color,
-        subrange: {range: [78, 98], font-style: "Bold Italic", underline: .single},
+        subrange: {
+          range: [78, 98],
+          font-style: "Bold Italic",
+          underline: .single
+        },
         contents: "I got my start at iCreate Magazine, where I co-authored the iTunes bestseller iCloud for Beginners and worked my way up to Features Editor.",
         font-size: typeTokens.fontSizes.body,
         font-family: typeTokens.fonts.font-body,
@@ -119,7 +126,11 @@ export about = frame : layouts.sheetLayout {
       education = text {
         width: 100%,
         fill: colorTokens.colors.text-color,
-        subrange: {range: [63, 85], font-style: "Bold Italic", underline: .single},
+        subrange: {
+          range: [63, 85],
+          font-style: "Bold Italic",
+          underline: .single
+        },
         contents: "I graduated from the renowned Multi-Media Journalism degree at Bournemouth University.",
         font-size: typeTokens.fontSizes.body,
         font-family: typeTokens.fonts.font-body,
@@ -464,6 +475,12 @@ export about = frame : layouts.sheetLayout {
   closingText = text {
     width: 100%,
     fill: colorTokens.colors.card-text,
+    shadow: {
+      drop-shadow: {
+        color: colorTokens.colors.card-emboss,
+        offset: point(0px, 1px)
+      }
+    },
     subrange: [
       {range: [25, 43], font-style: "Bold Italic", underline: .single},
       {range: [50, 67], font-style: "Bold Italic", underline: .single},

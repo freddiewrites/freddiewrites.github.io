@@ -2,7 +2,7 @@ import "tokens/lengths.elyx" as base
 
 // Values at a 390px phone, from the clamp() minimums and vw values in _sass.
 @context(media="mobile")
-__file__
+file {}
 
 export mobileSizes = tokens : base.sizes {
   screen-width: 390,

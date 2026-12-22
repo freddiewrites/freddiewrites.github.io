@@ -131,6 +131,12 @@ export now = frame : layouts.sheetLayout {
   closingText = text {
     width: 100%,
     fill: colorTokens.colors.card-text,
+    shadow: {
+      drop-shadow: {
+        color: colorTokens.colors.card-emboss,
+        offset: point(0px, 1px)
+      }
+    },
     subrange: [
       {range: [35, 48], font-style: "Bold Italic", underline: .single},
       {range: [56, 73], font-style: "Bold Italic", underline: .single}

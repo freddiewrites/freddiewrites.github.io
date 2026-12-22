@@ -67,6 +67,12 @@ export newsletterForm = frame {
     sendText = text {
       width: 100%,
       fill: colorTokens.colors.card-text,
+      shadow: {
+        drop-shadow: {
+          color: colorTokens.colors.card-emboss,
+          offset: point(0px, 1px)
+        }
+      },
       subrange: {range: [0, 22], font-style: "Bold Italic", underline: .single},
       contents: "send me the newsletter.",
       font-size: typeTokens.fontSizes.sentence,
@@ -129,6 +135,12 @@ export newsletterForm = frame {
     phoneSend = text {
       width: 100%,
       fill: colorTokens.colors.card-text,
+      shadow: {
+        drop-shadow: {
+          color: colorTokens.colors.card-emboss,
+          offset: point(0px, 1px)
+        }
+      },
       subrange: {range: [7, 29], font-style: "Bold Italic", underline: .single},
       contents: "Please send me the newsletter.",
       font-size: typeTokens.fontSizes.sentence,

@@ -3,10 +3,10 @@ import "tokens/lengths.elyx" as lengthTokens
 import "controls/fh-mark.elyx" as marks
 
 // The two page shells. The card fills every page (_layouts/default.html).
-// The site also gives the light card a fine paper grain and slightly embossed text.
-
+// The site also gives the light card a fine paper grain. It's a repeating image,
+// and Elyx image fills don't repeat, so it isn't drawn here.
 // Short pages: text straight on the card, with the fh mark below it.
-// Screens insert their content into the main slot.
+// Screens insert their content into the main frame.
 export cardLayout = frame {
   left: 0px,
   top: 0px,
@@ -21,7 +21,10 @@ export cardLayout = frame {
     }
   },
   fill: colorTokens.colors.card-color,
-  padding: [lengthTokens.insets.card-padding-y, lengthTokens.insets.card-padding-x],
+  padding: [
+    lengthTokens.insets.card-padding-y,
+    lengthTokens.insets.card-padding-x
+  ],
   children: [main, footerMark],
 
   main = frame {
@@ -34,16 +37,15 @@ export cardLayout = frame {
         item-gap: lengthTokens.insets.card-gap
       }
     },
-    overflow: .visible,
-    slot: .true
+    overflow: .visible
   }
 
   footerMark = frame : marks.fhMark {}
 }
 
 // Longer pages: text on an off-white sheet, with the card as a frame around it.
-// Screens insert their content into the sheet slot, and the line under it into
-// the closing slot.
+// Screens insert their content into the sheet frame, and the line under it into
+// the closing frame.
 export sheetLayout = frame {
   left: 1124px,
   top: 0px,
@@ -87,7 +89,6 @@ export sheetLayout = frame {
         }
       },
       fill: colorTokens.colors.sheet-color,
-      slot: .true,
       padding: [
         lengthTokens.insets.sheet-padding-y,
         lengthTokens.insets.sheet-padding-x
@@ -98,8 +99,7 @@ export sheetLayout = frame {
       width: 100%,
       height: .auto,
       max-width: lengthTokens.sizes.closing-width,
-      layout: {stack: {direction: .column}},
-      slot: .true
+      layout: {stack: {direction: .column}}
     }
   }
 

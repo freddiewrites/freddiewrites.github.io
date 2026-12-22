@@ -5,14 +5,14 @@ import "tokens/typography.elyx" as typeTokens
 import "controls/text-styles.elyx" as textStyles
 
 // An overview of the site's colors, type and spacing tokens.
+// Two boards: light and dark.
+@variants(foundationsDark)
 foundations = frame {
   left: 0px,
   top: 0px,
   width: 1200px,
   height: .auto,
-  layout: {
-    stack: {direction: .column, item-gap: 64px}
-  },
+  layout: {stack: {direction: .column, item-gap: 64px}},
   fill: colorTokens.colors.sheet-color,
   padding: 64px,
   children: [pageTitle, colorsSection, typeSection, spacingSection],
@@ -27,7 +27,7 @@ foundations = frame {
     layout: {
       stack: {direction: .column, item-gap: lengthTokens.spacing.space-md}
     },
-    children: [colorsLabel, lightPanel, darkPanel],
+    children: [colorsLabel, panel],
 
     colorsLabel = text {
       fill: colorTokens.colors.heading-color,
@@ -37,9 +37,7 @@ foundations = frame {
       font-style: "Bold Italic"
     }
 
-    lightPanel = frame : colorPanels.colorPanel {}
-
-    darkPanel = frame : colorPanels.darkColorPanel {}
+    panel = frame : colorPanels.colorPanel {}
   }
 
   typeSection = frame {
@@ -329,7 +327,7 @@ foundations = frame {
       xsBar = frame {
         width: lengthTokens.spacing.space-xs,
         height: 16px,
-        fill: colorTokens.colors.card-color
+        fill: colorTokens.colors.underline-color
       }
     }
 
@@ -351,7 +349,7 @@ foundations = frame {
       smBar = frame {
         width: lengthTokens.spacing.space-sm,
         height: 16px,
-        fill: colorTokens.colors.card-color
+        fill: colorTokens.colors.underline-color
       }
     }
 
@@ -373,7 +371,7 @@ foundations = frame {
       mdBar = frame {
         width: lengthTokens.spacing.space-md,
         height: 16px,
-        fill: colorTokens.colors.card-color
+        fill: colorTokens.colors.underline-color
       }
     }
 
@@ -395,7 +393,7 @@ foundations = frame {
       lgBar = frame {
         width: lengthTokens.spacing.space-lg,
         height: 16px,
-        fill: colorTokens.colors.card-color
+        fill: colorTokens.colors.underline-color
       }
     }
 
@@ -417,8 +415,22 @@ foundations = frame {
       xlBar = frame {
         width: lengthTokens.spacing.space-xl,
         height: 16px,
-        fill: colorTokens.colors.card-color
+        fill: colorTokens.colors.underline-color
       }
+    }
+  }
+}
+
+@context(theme="dark")
+foundationsDark = frame : foundations {
+  left: 1300px,
+  top: 0px,
+
+  colorsSection {
+    @with-variant(colorPanels.darkColorPanel)
+    panel {
+      left: .nil,
+      top: .nil
     }
   }
 }

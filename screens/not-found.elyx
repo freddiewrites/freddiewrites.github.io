@@ -18,6 +18,12 @@ export notFound = frame : layouts.cardLayout {
   sentence = text {
     width: 100%,
     fill: colorTokens.colors.card-text,
+    shadow: {
+      drop-shadow: {
+        color: colorTokens.colors.card-emboss,
+        offset: point(0px, 1px)
+      }
+    },
     subrange: [
       {range: [113, 123], font-style: "Bold Italic", underline: .single},
       {range: [136, 156], font-style: "Bold Italic", underline: .single},

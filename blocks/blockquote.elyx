@@ -5,7 +5,7 @@ import "controls/text-styles.elyx" as textStyles
 
 // A blockquote with a left rule. Its 32px margins assume a 21px gap in the
 // surrounding column, so the outer frame adds 11px above and below.
-// quoteBody is a slot for quote paragraphs, lists and a citation.
+// quoteBody holds quote paragraphs, lists and a citation.
 export blockquote = frame {
   left: 0px,
   top: 0px,
@@ -19,8 +19,11 @@ export blockquote = frame {
     width: 100%,
     height: .auto,
     layout: {direction: .column, item-gap: lengthTokens.spacing.space-sm},
-    border: {color: colorTokens.colors.underline-color, width: 3px, sides: .left},
-    slot: .true,
+    border: {
+      color: colorTokens.colors.underline-color,
+      width: 3px,
+      sides: .left
+    },
     padding-left: lengthTokens.spacing.space-md,
     children: quoteText,
 

@@ -11,15 +11,18 @@ export thoughtsTag = frame : layouts.cardLayout {
   top: 0px,
 
   main {
-    overrides: [
-      insert(sentence, after = .nil),
-      insert(years, after = sentence)
-    ]
+    overrides: [insert(sentence, after = .nil), insert(years, after = sentence)]
   }
 
   sentence = text {
     width: 100%,
     fill: colorTokens.colors.card-text,
+    shadow: {
+      drop-shadow: {
+        color: colorTokens.colors.card-emboss,
+        offset: point(0px, 1px)
+      }
+    },
     subrange: {range: [4, 20], font-style: "Bold Italic", underline: .single},
     contents: "I’m Freddie Harrison, and I’ve written 13 posts filed under Thoughts.",
     font-size: typeTokens.fontSizes.sentence,
@@ -38,18 +41,17 @@ export thoughtsTag = frame : layouts.cardLayout {
       stack: {direction: .column, item-gap: lengthTokens.insets.years-gap}
     },
     padding-top: lengthTokens.spacing.space-sm,
-    children: [
-      year2026,
-      year2019,
-      year2018,
-      year2016,
-      year2015,
-      ending
-    ],
+    children: [year2026, year2019, year2018, year2016, year2015, ending],
 
     year2026 = text {
       width: 100%,
       fill: colorTokens.colors.card-text,
+      shadow: {
+        drop-shadow: {
+          color: colorTokens.colors.card-emboss,
+          offset: point(0px, 1px)
+        }
+      },
       subrange: [
         {range: [17, 37], font-style: "Bold Italic", underline: .single},
         {range: [42, 65], font-style: "Bold Italic", underline: .single}
@@ -65,6 +67,12 @@ export thoughtsTag = frame : layouts.cardLayout {
     year2019 = text {
       width: 100%,
       fill: colorTokens.colors.card-text,
+      shadow: {
+        drop-shadow: {
+          color: colorTokens.colors.card-emboss,
+          offset: point(0px, 1px)
+        }
+      },
       subrange: [
         {range: [17, 40], font-style: "Bold Italic", underline: .single},
         {range: [42, 86], font-style: "Bold Italic", underline: .single},
@@ -81,6 +89,12 @@ export thoughtsTag = frame : layouts.cardLayout {
     year2018 = text {
       width: 100%,
       fill: colorTokens.colors.card-text,
+      shadow: {
+        drop-shadow: {
+          color: colorTokens.colors.card-emboss,
+          offset: point(0px, 1px)
+        }
+      },
       subrange: [
         {range: [17, 48], font-style: "Bold Italic", underline: .single},
         {range: [50, 70], font-style: "Bold Italic", underline: .single},
@@ -98,6 +112,12 @@ export thoughtsTag = frame : layouts.cardLayout {
     year2016 = text {
       width: 100%,
       fill: colorTokens.colors.card-text,
+      shadow: {
+        drop-shadow: {
+          color: colorTokens.colors.card-emboss,
+          offset: point(0px, 1px)
+        }
+      },
       subrange: [
         {range: [17, 58], font-style: "Bold Italic", underline: .single},
         {range: [63, 100], font-style: "Bold Italic", underline: .single}
@@ -113,6 +133,12 @@ export thoughtsTag = frame : layouts.cardLayout {
     year2015 = text {
       width: 100%,
       fill: colorTokens.colors.card-text,
+      shadow: {
+        drop-shadow: {
+          color: colorTokens.colors.card-emboss,
+          offset: point(0px, 1px)
+        }
+      },
       subrange: [
         {range: [17, 39], font-style: "Bold Italic", underline: .single},
         {range: [44, 101], font-style: "Bold Italic", underline: .single}
@@ -136,6 +162,12 @@ export thoughtsTag = frame : layouts.cardLayout {
       wayBack = text {
         width: 100%,
         fill: colorTokens.colors.card-text,
+        shadow: {
+          drop-shadow: {
+            color: colorTokens.colors.card-emboss,
+            offset: point(0px, 1px)
+          }
+        },
         subrange: [
           {range: [34, 44], font-style: "Bold Italic", underline: .single},
           {range: [52, 69], font-style: "Bold Italic", underline: .single}

@@ -39,6 +39,8 @@ export colorPanel = frame {
       cardTextSwatch,
       cardPlaceholderSwatch,
       cardErrorSwatch,
+      cardEmbossSwatch,
+      markEmbossSwatch,
       sheetColorSwatch,
       textColorSwatch,
       headingColorSwatch,
@@ -92,6 +94,34 @@ export colorPanel = frame {
 
     tokenValue {
       contents: "#7A1A10"
+    }
+  }
+
+  cardEmbossSwatch = frame : swatches.swatch {
+    chip {
+      fill[0].color: colorTokens.colors.card-emboss
+    }
+
+    tokenName {
+      contents: "card-emboss"
+    }
+
+    tokenValue {
+      contents: "white, 38%"
+    }
+  }
+
+  markEmbossSwatch = frame : swatches.swatch {
+    chip {
+      fill[0].color: colorTokens.colors.mark-emboss
+    }
+
+    tokenName {
+      contents: "mark-emboss"
+    }
+
+    tokenValue {
+      contents: "white, 45%"
     }
   }
 
@@ -225,7 +255,7 @@ export colorPanel = frame {
 @context(theme="dark")
 export darkColorPanel = frame : colorPanel {
   left: 0px,
-  top: 400px,
+  top: 536px,
 
   panelTitle {
     contents: "Dark"
@@ -247,6 +277,18 @@ export darkColorPanel = frame : colorPanel {
     cardErrorSwatch {
       tokenValue {
         contents: "#F0958A"
+      }
+    }
+
+    cardEmbossSwatch {
+      tokenValue {
+        contents: "none"
+      }
+    }
+
+    markEmbossSwatch {
+      tokenValue {
+        contents: "white, 12%"
       }
     }
 

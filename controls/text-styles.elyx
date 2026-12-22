@@ -5,12 +5,20 @@ import "tokens/typography.elyx" as typeTokens
 // instead of restyling text: `title = text : textStyles.heading2 {contents: "…"}`.
 // Links are bold, italic and underlined in the color of the text around them.
 // Subranges don't apply on text instances, so text with links uses a plain text
-// layer. On the site, dark-mode underlines use underline-color.
+// layer. On the site, dark-mode underlines use underline-color; Elyx underlines
+// always take the color of the text. Text on the card has a pale 1px lower edge,
+// so it looks slightly embossed.
 // The big sentence on the card. Every page opens with one, except posts.
 export sentence = text {
   left: 0px,
   top: 0px,
   fill: colorTokens.colors.card-text,
+  shadow: {
+    drop-shadow: {
+      color: colorTokens.colors.card-emboss,
+      offset: point(0px, 1px)
+    }
+  },
   contents: "Hello, my name is Freddie Harrison.",
   font-size: typeTokens.fontSizes.sentence,
   font-family: typeTokens.fonts.font-body,
@@ -39,6 +47,12 @@ export closing = text {
   left: 0px,
   top: 136px,
   fill: colorTokens.colors.card-text,
+  shadow: {
+    drop-shadow: {
+      color: colorTokens.colors.card-emboss,
+      offset: point(0px, 1px)
+    }
+  },
   contents: "That’s the end.",
   font-size: typeTokens.fontSizes.closing,
   font-family: typeTokens.fonts.font-body,
@@ -52,6 +66,12 @@ export note = text {
   left: 0px,
   top: 192px,
   fill: colorTokens.colors.card-text,
+  shadow: {
+    drop-shadow: {
+      color: colorTokens.colors.card-emboss,
+      offset: point(0px, 1px)
+    }
+  },
   contents: "No tracking. Unsubscribe anytime.",
   font-size: typeTokens.fontSizes.note,
   font-family: typeTokens.fonts.font-body,

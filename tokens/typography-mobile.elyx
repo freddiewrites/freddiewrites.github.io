@@ -2,7 +2,7 @@ import "tokens/typography.elyx" as base
 
 // Smaller type on phones, from the clamp() minimums in _sass/_variables.scss.
 @context(media="mobile")
-__file__
+file {}
 
 export mobileFontSizes = tokens : base.fontSizes {
   title: 46,
