@@ -1,0 +1,25 @@
+import "tokens/colors.elyx" as colorTokens
+import "tokens/lengths.elyx" as lengthTokens
+import "tokens/typography.elyx" as typeTokens
+
+// The solid button that sends the newsletter form. Yellow on the light sheet,
+// off-white on the dark one. It fills the sheet's width on phones.
+export button = frame {
+  left: 0px,
+  top: 0px,
+  width: .auto,
+  height: 54px,
+  layout: {stack: {justify-content: .center, align-items: .center}},
+  fill: colorTokens.colors.button-color,
+  padding: [0px, 29px],
+  children: buttonLabel,
+
+  buttonLabel = text {
+    fill: colorTokens.colors.button-text,
+    contents: "Send me the newsletter",
+    font-size: typeTokens.fontSizes.body,
+    font-family: typeTokens.fonts.font-body,
+    font-style: "Bold Italic",
+    line-height: typeTokens.lineHeights.heading
+  }
+}

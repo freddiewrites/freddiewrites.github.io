@@ -141,13 +141,12 @@ foundations = frame {
       noteCaption = text {
         width: 240px,
         fill: colorTokens.colors.text-muted,
-        contents: "Note · Medium 18",
+        contents: "Note · Regular 16",
         font-size: typeTokens.fontSizes.meta,
         font-family: typeTokens.fonts.font-body
       }
 
       noteSample = text : textStyles.note {
-        fill[0].color: colorTokens.colors.text-color,
         contents: "No tracking. Unsubscribe anytime."
       }
     }

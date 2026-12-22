@@ -61,21 +61,27 @@ export closing = text {
   align: .center
 }
 
-// Small print on the card, such as the newsletter notes.
+// The words beside the blanks in the newsletter form.
+export fieldLead = text {
+  left: 0px,
+  top: 984px,
+  fill: colorTokens.colors.text-color,
+  contents: "My name is",
+  font-size: typeTokens.fontSizes.field,
+  font-family: typeTokens.fonts.font-body,
+  font-style: "Medium",
+  line-height: typeTokens.lineHeights.byline,
+  align: .center
+}
+
+// Small print on a sheet, such as the newsletter notes.
 export note = text {
   left: 0px,
   top: 192px,
-  fill: colorTokens.colors.card-text,
-  shadow: {
-    drop-shadow: {
-      color: colorTokens.colors.card-emboss,
-      offset: point(0px, 1px)
-    }
-  },
+  fill: colorTokens.colors.text-muted,
   contents: "No tracking. Unsubscribe anytime.",
   font-size: typeTokens.fontSizes.note,
   font-family: typeTokens.fonts.font-body,
-  font-style: "Medium",
   line-height: typeTokens.lineHeights.note,
   align: .center
 }

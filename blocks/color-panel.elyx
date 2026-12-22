@@ -37,7 +37,6 @@ export colorPanel = frame {
     children: [
       cardColorSwatch,
       cardTextSwatch,
-      cardPlaceholderSwatch,
       cardErrorSwatch,
       cardEmbossSwatch,
       markEmbossSwatch,
@@ -48,6 +47,10 @@ export colorPanel = frame {
       borderColorSwatch,
       codeBgSwatch,
       markBgSwatch,
+      buttonColorSwatch,
+      buttonTextSwatch,
+      fieldFocusSwatch,
+      placeholderColorSwatch,
       underlineColorSwatch,
       selectionBgSwatch,
       dividerColorSwatch
@@ -67,20 +70,6 @@ export colorPanel = frame {
 
     tokenValue {
       contents: "#1D1A10"
-    }
-  }
-
-  cardPlaceholderSwatch = frame : swatches.swatch {
-    chip {
-      fill[0].color: colorTokens.colors.card-placeholder
-    }
-
-    tokenName {
-      contents: "card-placeholder"
-    }
-
-    tokenValue {
-      contents: "card-text, 72%"
     }
   }
 
@@ -224,6 +213,62 @@ export colorPanel = frame {
     }
   }
 
+  buttonColorSwatch = frame : swatches.swatch {
+    chip {
+      fill[0].color: colorTokens.colors.button-color
+    }
+
+    tokenName {
+      contents: "button-color"
+    }
+
+    tokenValue {
+      contents: "#F5CB35"
+    }
+  }
+
+  buttonTextSwatch = frame : swatches.swatch {
+    chip {
+      fill[0].color: colorTokens.colors.button-text
+    }
+
+    tokenName {
+      contents: "button-text"
+    }
+
+    tokenValue {
+      contents: "#1D1A10"
+    }
+  }
+
+  fieldFocusSwatch = frame : swatches.swatch {
+    chip {
+      fill[0].color: colorTokens.colors.field-focus
+    }
+
+    tokenName {
+      contents: "field-focus"
+    }
+
+    tokenValue {
+      contents: "text-color, 9%"
+    }
+  }
+
+  placeholderColorSwatch = frame : swatches.swatch {
+    chip {
+      fill[0].color: colorTokens.colors.placeholder-color
+    }
+
+    tokenName {
+      contents: "placeholder-color"
+    }
+
+    tokenValue {
+      contents: "text-color, 65%"
+    }
+  }
+
   underlineColorSwatch = frame : swatches.swatch {
     chip {
       fill[0].color: colorTokens.colors.underline-color
@@ -346,6 +391,18 @@ export darkColorPanel = frame : colorPanel {
     markBgSwatch {
       tokenValue {
         contents: "#5C4A1F"
+      }
+    }
+
+    buttonColorSwatch {
+      tokenValue {
+        contents: "#DBD7CC"
+      }
+    }
+
+    buttonTextSwatch {
+      tokenValue {
+        contents: "#23221E"
       }
     }
 

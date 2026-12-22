@@ -27,8 +27,12 @@ export fontSizes = tokens {
   lede: 23,
   byline: 20,
   body: 18,
-  // Small print on the card, such as the newsletter notes.
-  note: 18,
+  // The line under the newsletter sheet.
+  back-link: 18,
+  // The blanks in the newsletter form, and the words beside them.
+  field: 22,
+  // Small print on a sheet, such as the newsletter notes.
+  note: 16,
   table: 17,
   // Captions and footnotes.
   meta: 16,
@@ -41,7 +45,7 @@ export fontSizes = tokens {
 export lineHeights = tokens {
   body: 1.68,
   code: 1.6,
-  note: 1.6,
+  note: 1.55,
   byline: 1.5,
   lede: 1.5,
   closing: 1.48,

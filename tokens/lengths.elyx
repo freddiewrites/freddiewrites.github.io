@@ -30,7 +30,12 @@ export sizes = tokens {
   content-width: 612,
   // Closing lines and lists of years: 24 times the closing size.
   closing-width: 664,
-  note-width: 594,
+  // The newsletter’s sheet is narrower than the others.
+  newsletter-width: 860,
+  // Sentences on a sheet: 23 times their size.
+  sheet-sentence-width: 805,
+  // Small print: 34 times the note size.
+  note-width: 544,
   byline-width: 553,
   // Images cap at 85vh, assuming a 1024 x 768 window.
   image-max: 653,

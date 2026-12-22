@@ -44,7 +44,7 @@ JEKYLL_ENV=production bundle exec ruby -e 'load Gem.bin_path("jekyll","jekyll")'
 
 ## Rules that aren’t obvious from one file
 
-- **Card and sheet.** The body is the yellow “card”. Short pages use layout `default` and put a `.sentence` straight on it. Longer ones (`post`, `page`, `now`) wrap their text in `.sheet` and follow it with a `.closing` line. There’s no menu: links inside the sentences are the navigation, so every page needs a way back to `/`.
+- **Card and sheet.** The body is the yellow “card”. Short pages use layout `default` and put a `.sentence` straight on it. Longer ones (`post`, `page`, `now`) and `newsletter.html` wrap their text in `.sheet` and follow it with a `.closing` line. There’s no menu: links inside the sentences are the navigation, so every page needs a way back to `/`.
 - **The fh mark** sits above the sentence on the homepage (`home.html`) and below the text everywhere else (`footer.html`).
 - **Hidden posts.** Now updates (`tags: [now]`) never appear in lists or feeds. The “Style Guide” post is hidden in production only. It has no category (so no tag page lists it), and `sitemap: false` and `noindex: true` in its front matter keep it out of search engines. This filter is repeated in `_includes/visible-posts.html`, `feed.xml` and `feed.json`, and `_layouts/tag.html`, `_layouts/now.html` and `_plugins/og_cards.rb` check for `now` too. Change them together. Use `{% include visible-posts.html %}` for any new post list.
 - **Categories are tags.** `categories:` in front matter drives the “filed under Thoughts” links and the `/tags/name/` pages (jekyll-archives). Existing ones: `thoughts`, `work`, `personal`. `tags:` is only used for `now`.

@@ -3,22 +3,49 @@ import "tokens/lengths.elyx" as lengthTokens
 import "tokens/typography.elyx" as typeTokens
 import "blocks/page-layout.elyx" as layouts
 import "controls/text-styles.elyx" as textStyles
+import "controls/divider.elyx" as dividers
 import "blocks/newsletter.elyx" as newsletter
 
-// The newsletter signup page (newsletter.html) in _layouts/default.html.
+// The newsletter signup page (newsletter.html) in _layouts/default.html: a
+// narrower sheet than the other longer pages.
 // Four boards: desktop light, desktop dark, mobile light and mobile dark.
 @variants(newsletterPageDark, newsletterPageMobile)
-export newsletterPage = frame : layouts.cardLayout {
+export newsletterPage = frame : layouts.sheetLayout {
   left: 0px,
   top: 0px,
-  height: lengthTokens.sizes.screen-height,
 
   main {
-    overrides: [
-      insert(signupForm, after = .nil),
-      insert(notes, after = signupForm)
-    ]
+    sheet {
+      max-width: lengthTokens.sizes.newsletter-width,
+      layout.stack.item-gap: lengthTokens.insets.divider-gap,
+      overrides: [
+        insert(sentence, after = .nil),
+        insert(openingDivider, after = sentence),
+        insert(signupForm, after = openingDivider),
+        insert(notes, after = signupForm)
+      ]
+    }
+
+    closing {
+      overrides: [insert(wayBack, after = .nil)]
+    }
   }
+
+  sentence = text {
+    width: 100%,
+    max-width: lengthTokens.sizes.sheet-sentence-width,
+    fill: colorTokens.colors.heading-color,
+    subrange: {range: [4, 20], font-style: "Bold Italic", underline: .single},
+    contents: "I’m Freddie Harrison, and I send an occasional email of things I’ve been reading, watching, thinking and discovering.",
+    font-size: typeTokens.fontSizes.sheet-sentence,
+    font-family: typeTokens.fonts.font-body,
+    font-style: "Medium",
+    line-height: typeTokens.lineHeights.sentence,
+    letter-spacing: -0.8%,
+    align: .center
+  }
+
+  openingDivider = frame : dividers.divider {}
 
   signupForm = frame : newsletter.newsletterForm {
     width: 100%
@@ -28,38 +55,36 @@ export newsletterPage = frame : layouts.cardLayout {
     width: 100%,
     height: .auto,
     max-width: lengthTokens.sizes.note-width,
-    layout: {
-      stack: {direction: .column, item-gap: lengthTokens.insets.card-gap}
-    },
-    children: [aboutNote, buttondownNote, wayBack],
+    layout: {stack: {direction: .column, item-gap: 11px}},
+    children: [promiseNote, buttondownNote],
 
-    aboutNote = text : textStyles.note {
+    promiseNote = text : textStyles.note {
       width: 100%,
-      contents: "It’s an occasional email of things I’ve been reading, watching, thinking and discovering. No tracking. Unsubscribe anytime."
+      contents: "No tracking. Unsubscribe anytime."
     }
 
     buttondownNote = text : textStyles.note {
       width: 100%,
       contents: "Buttondown, the service I use to send it, opens in a new tab to finish signing you up. You’ll get an email asking you to confirm your address."
     }
+  }
 
-    wayBack = text {
-      width: 100%,
-      fill: colorTokens.colors.card-text,
-      shadow: {
-        drop-shadow: {
-          color: colorTokens.colors.card-emboss,
-          offset: point(0px, 1px)
-        }
-      },
-      subrange: {range: [16, 33], font-style: "Bold Italic", underline: .single},
-      contents: "Not for you? Go back to the start.",
-      font-size: typeTokens.fontSizes.note,
-      font-family: typeTokens.fonts.font-body,
-      font-style: "Medium",
-      line-height: typeTokens.lineHeights.note,
-      align: .center
-    }
+  wayBack = text {
+    width: 100%,
+    fill: colorTokens.colors.card-text,
+    shadow: {
+      drop-shadow: {
+        color: colorTokens.colors.card-emboss,
+        offset: point(0px, 1px)
+      }
+    },
+    subrange: {range: [16, 33], font-style: "Bold Italic", underline: .single},
+    contents: "Not for you? Go back to the start.",
+    font-size: typeTokens.fontSizes.back-link,
+    font-family: typeTokens.fonts.font-body,
+    font-style: "Medium",
+    line-height: typeTokens.lineHeights.closing,
+    align: .center
   }
 }
 
@@ -77,8 +102,10 @@ newsletterPageMobile = frame : newsletterPage {
   width: 390px,
 
   main {
-    @with-variant(newsletter.mobileNewsletterForm)
-    signupForm {}
+    sheet {
+      @with-variant(newsletter.mobileNewsletterForm)
+      signupForm {}
+    }
   }
 }
 
