@@ -12,7 +12,6 @@ export colors = tokens {
   card-border: rgb(11.3725%, 10.1961%, 6.2745%, 25%),
   card-error: rgb(47.8431%, 10.1961%, 6.2745%),
   card-emboss: rgb(100%, 100%, 100%, 38%),
-  mark-emboss: rgb(100%, 100%, 100%, 45%),
   // The sheet: where longer pages sit.
   sheet-color: rgb(97.6471%, 96.8627%, 94.1176%),
   text-color: rgb(11.3725%, 10.1961%, 6.2745%),

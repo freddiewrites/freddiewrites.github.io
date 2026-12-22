@@ -4,7 +4,7 @@ import "resources/icons/fh-logo.svg" as fhLogo
 
 // The round fh mark. This one sits below the text on every page except the
 // homepage and links back to it (_includes/footer.html).
-// Its pale 1px lower edge makes it look pressed into the card.
+// It’s flat, unlike the type, because embossing made it look blurry.
 @variants(homeMark)
 export fhMark = frame {
   left: 0px,
@@ -20,18 +20,7 @@ export fhMark = frame {
     width: lengthTokens.sizes.mark-size,
     height: lengthTokens.sizes.mark-size,
     overflow: .visible,
-    children: [markEdge, markInk],
-
-    // The pale edge is a second copy, 1px lower. A shadow on an asset is
-    // square, so it can't follow the shape of the mark.
-    markEdge = asset {
-      left: 0px,
-      top: 1px,
-      width: lengthTokens.sizes.mark-size,
-      height: lengthTokens.sizes.mark-size,
-      fill: colorTokens.colors.mark-emboss,
-      contents: fhLogo
-    }
+    children: markInk,
 
     markInk = asset {
       left: 0px,
@@ -53,11 +42,6 @@ export homeMark = frame : fhMark {
   markDisc {
     width: lengthTokens.sizes.home-mark-size,
     height: lengthTokens.sizes.home-mark-size,
-
-    markEdge {
-      width: lengthTokens.sizes.home-mark-size,
-      height: lengthTokens.sizes.home-mark-size
-    }
 
     markInk {
       width: lengthTokens.sizes.home-mark-size,

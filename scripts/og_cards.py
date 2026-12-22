@@ -60,16 +60,17 @@ def blank_card():
 
 
 def press(im, mask):
-    """Print a mask onto the card in ink, with a highlight just below it."""
+    """Print a mask of the text onto the card in ink, with a highlight just below it."""
     highlight = Image.new("RGBA", im.size, HIGHLIGHT[:3] + (0,))
     highlight.putalpha(ImageChops.offset(mask, 0, 2).point(lambda a: a * HIGHLIGHT[3] // 255))
     im.alpha_composite(highlight)
     im.paste(INK, (0, 0), mask)
 
 
-def add_marque(mask, y, size):
+def add_marque(im, y, size):
+    """Draw the marque flat, as on the site: embossing makes it look blurry."""
     alpha = Image.open(MARQUE).convert("RGBA").getchannel("A").resize((size, size), Image.LANCZOS)
-    mask.paste(alpha, ((W - size) // 2, y))
+    im.paste(INK, ((W - size) // 2, y), alpha)
 
 
 def save(im, path):
@@ -114,7 +115,7 @@ def draw_card(title, out_path):
     mask = Image.new("L", (W, H))
     draw = ImageDraw.Draw(mask)
 
-    add_marque(mask, TOP, MARQUE_SIZE)
+    add_marque(im, TOP, MARQUE_SIZE)
 
     # Center the title in the space between the marque and the clear strip
     face, size, lines = fit_title(title, W - 2 * PAD)
@@ -136,7 +137,7 @@ def draw_homepage():
     size = 62
     plain, detail = font(size, italic=False, weight=500, optical_size=32), font(size)
 
-    add_marque(mask, 118, 120)
+    add_marque(im, 118, 120)
     y = 352
     for line in HOMEPAGE_LINES:
         # Every second part sits between asterisks
