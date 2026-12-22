@@ -41,7 +41,6 @@ export colorPanel = frame {
       cardBorderSwatch,
       cardErrorSwatch,
       cardEmbossSwatch,
-      markEmbossSwatch,
       sheetColorSwatch,
       textColorSwatch,
       headingColorSwatch,
@@ -128,20 +127,6 @@ export colorPanel = frame {
 
     tokenValue {
       contents: "white, 38%"
-    }
-  }
-
-  markEmbossSwatch = frame : swatches.swatch {
-    chip {
-      fill[0].color: colorTokens.colors.mark-emboss
-    }
-
-    tokenName {
-      contents: "mark-emboss"
-    }
-
-    tokenValue {
-      contents: "white, 45%"
     }
   }
 
@@ -377,12 +362,6 @@ export darkColorPanel = frame : colorPanel {
     }
 
     cardEmbossSwatch {
-      tokenValue {
-        contents: "none"
-      }
-    }
-
-    markEmbossSwatch {
       tokenValue {
         contents: "none"
       }

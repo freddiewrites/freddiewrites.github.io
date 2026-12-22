@@ -11,7 +11,6 @@ export darkColors = tokens : base.colors {
   card-border: rgb(90.1961%, 88.2353%, 83.5294%, 25%),
   card-error: rgb(94.1176%, 58.4314%, 54.1176%),
   card-emboss: rgb(100%, 100%, 100%, 0%),
-  mark-emboss: rgb(100%, 100%, 100%, 0%),
   sheet-color: rgb(13.7255%, 13.3333%, 11.7647%),
   text-color: rgb(85.8824%, 84.3137%, 80%),
   heading-color: rgb(94.1176%, 92.549%, 88.2353%),
