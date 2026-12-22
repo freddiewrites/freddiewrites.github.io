@@ -22,11 +22,21 @@ Locally, the site runs in development mode, which shows the style guide in post 
 | `_posts/` | Blog posts, named `YYYY-MM-DD-slug.md` |
 | `index.markdown`, `about.markdown`, `posts.md`, `now.md`, `404.md` | Pages |
 | `_layouts/` | Page templates (home, post, page, tag, now) |
-| `_includes/` | Reusable pieces: header, footer, post lists, the logo |
+| `_includes/` | Reusable pieces: post lists, the newsletter form, the fh mark |
 | `_sass/` | Styles. `_variables.scss` holds colors, spacing and fonts |
 | `assets/fonts/` | Self-hosted fonts (see the README in that folder) |
 | `uploads/` | Images used in posts |
 | `feed.xml`, `feed.json` | RSS (Atom) and JSON feeds |
+
+## The design
+
+The site is based on Freddie’s business card. Every page is the card: yellow paper, black serif, and sentences with the details in bold italic and underlined. Those details are the navigation, so there’s no menu.
+
+- **Short pages** (home, posts, tags, newsletter, 404) are written straight onto the card.
+- **Longer pages** (posts, About, Now) sit on an off-white sheet, with the card as a frame.
+- **Dark mode** swaps the card for near-black and the sheet for charcoal. Yellow only shows up in the underlines.
+
+The homepage sentence is in `index.markdown`. The latest two posts and the number of older ones fill themselves in. The line under the About sheet is `closing` in `about.markdown`.
 
 ## Writing a post
 
@@ -37,20 +47,20 @@ Create a file in `_posts/` named with the date and a short slug, like `2026-10-0
 layout: post
 title: "On editing"
 categories: thoughts
-excerpt: One or two sentences for the homepage, feeds and social previews.
+excerpt: One or two sentences for feeds and social previews.
 image: /uploads/2026/10/editing.jpg   # optional hero image
 ---
 ```
 
-- **`excerpt`** shows on the homepage and in link previews. Always write one.
-- **`categories`** become tags, like “in Thoughts,” and each one gets a page at `/tags/name/`. Existing ones: `thoughts`, `work`, `personal`.
+- **`excerpt`** shows in feeds and link previews. Always write one.
+- **`categories`** become tags, like “filed under Thoughts,” and each one gets a page at `/tags/name/`. Existing ones: `thoughts`, `work`, `personal`.
 - **`image`** is optional. It shows full width under the title and becomes the preview image when the post is shared. Posts without one get a generated preview card with the title (see below).
 
 ### Formatting
 
 The style guide post (`_posts/2026-01-13-style-guide.markdown`) shows every element. It only appears on the live site if you know its URL. The ones specific to this site:
 
-- **Section break:** a line of dashes (`---`) shows as `* * *`. Leave a blank line above and below it. Without the blank line above, Markdown turns the paragraph before it into a heading.
+- **Section break:** a line of dashes (`---`) shows as a bold italic ampersand (&). Leave a blank line above and below it. Without the blank line above, Markdown turns the paragraph before it into a heading.
 - **Pull quote:** add `{: .pullquote}` on the line directly after a blockquote.
 
   ```markdown

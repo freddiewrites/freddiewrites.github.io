@@ -1,17 +1,24 @@
 :root {
-  /* Colors - Light Mode */
-  --bg-color: #F8F6F1;            /* warm cream */
-  --text-color: #2D2926;          /* warm charcoal */
-  --text-muted: #6B6560;          /* warm gray */
-  --link-color: #9D4E7E;          /* vibrant plum */
-  --link-hover: #7A3D62;          /* deep plum */
-  --border-color: #E3E0DB;        /* warm light gray for borders */
-  --code-bg: #EFEDE8;             /* subtle warm gray for code */
-  --mark-bg: #FFF3CD;             /* warm yellow highlight */
-  --underline-color: rgba(157, 78, 126, 0.35); /* plum at low opacity */
-  --selection-bg: rgba(157, 78, 126, 0.18);
-  --input-border: #CFCAC3;        /* form fields, stronger than other borders */
-  --error-color: #B03A2E;         /* warm red for form errors */
+  /* The card: every page's background, and the text printed on it */
+  --card-color: #F5CB35;            /* business card yellow */
+  --card-text: #1D1A10;             /* near-black ink */
+  --card-grain: url("/assets/images/card-grain.png");
+  --card-emboss: 0 1px 0 rgba(255, 255, 255, 0.38);  /* pale lower edge, like pressed type */
+  --mark-emboss: 0 1px 0 rgba(255, 255, 255, 0.45);
+  --card-error: #7A1A10;            /* dark red for form errors */
+
+  /* The sheet: where longer pages sit */
+  --sheet-color: #F9F7F0;           /* soft off-white */
+  --text-color: #1D1A10;
+  --heading-color: #1D1A10;
+  --text-muted: #66625A;            /* warm gray */
+  --border-color: rgba(29, 26, 16, 0.22);
+  --code-bg: #EEEBE1;
+  --mark-bg: #F9E08A;               /* pale card yellow highlight */
+
+  /* Both */
+  --underline-color: currentColor;
+  --selection-bg: rgba(29, 26, 16, 0.2);
 
   /* Spacing */
   --space-xs: 8px;
@@ -20,42 +27,48 @@
   --space-lg: 32px;
   --space-xl: 48px;
   --space-2xl: 64px;
-  --space-3xl: 96px;
+
+  /* Fluid spacing, from phone to desktop */
+  --card-padding-x: clamp(22px, 6vw, 96px);
+  --card-padding-y: clamp(36px, 6vw, 84px);
+  --card-gap: clamp(24px, 3vw, 40px);
+  --sheet-margin: clamp(12px, 5vw, 72px);
+  --sheet-padding-x: clamp(20px, 6vw, 88px);
+  --sheet-padding-y: clamp(40px, 7vw, 100px);
+  --sheet-gap: clamp(32px, 4.4vw, 60px);
 
   /* Typography */
   --font-body: "FH Serif", Georgia, "Times New Roman", serif;
-  --font-ui: "FH Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-size-base: 18px;
-  --line-height-base: 1.7;
-  --content-width: 38rem;           /* ~70 characters per line; grows with the base size */
-  --wide-width: 960px;              /* images that break out of the text column */
-  --frame-width: 960px;             /* header and footer, framing the text column */
-
-  /* Transitions */
-  --transition-fast: 150ms ease;
-  --transition-medium: 200ms ease-out;
-}
-
-/* Larger type on big screens. The text column is in rem, so it widens with it */
-@media (min-width: 1200px) {
-  :root {
-    --font-size-base: 20px;
-  }
+  --font-code: "SF Mono", "Monaco", "Inconsolata", "Fira Code", monospace;
+  --text-body: clamp(1.125rem, 1.6vw, 1.3125rem);
+  --text-note: clamp(1.125rem, 1.55vw, 1.25rem);
+  --text-byline: clamp(1.25rem, 2vw, 1.625rem);
+  --text-closing: clamp(1.375rem, 2.7vw, 2.125rem);
+  --text-sentence: clamp(1.5625rem, 1.15rem + 2.05vw, 3.125rem);       /* on the card */
+  --text-sheet-sentence: clamp(1.5625rem, 1.1rem + 1.7vw, 2.625rem);   /* on the sheet */
+  --text-title: clamp(2.875rem, 8vw, 6.5rem);
+  --line-height-base: 1.68;
+  --content-width: calc(34 * var(--text-body));   /* ~70 characters per line */
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg-color: #1C1C1A;          /* warm black */
-    --text-color: #E8E6E3;        /* warm off-white */
-    --text-muted: #9A9590;        /* warm muted gray */
-    --link-color: #CF86B4;        /* bright plum */
-    --link-hover: #E4B0D0;        /* pale plum */
-    --border-color: #3A3835;      /* warm dark gray for borders */
-    --code-bg: #2A2926;           /* dark warm gray for code */
-    --mark-bg: #5C4A1F;           /* muted yellow highlight */
-    --underline-color: rgba(207, 134, 180, 0.45);
-    --selection-bg: rgba(207, 134, 180, 0.3);
-    --input-border: #5A5652;
-    --error-color: #F0958A;
+    --card-color: #161513;          /* near-black */
+    --card-text: #E6E1D5;           /* soft cream */
+    --card-grain: none;
+    --card-emboss: none;
+    --mark-emboss: 0 1px 0 rgba(255, 255, 255, 0.12);
+    --card-error: #F0958A;
+
+    --sheet-color: #23221E;         /* charcoal */
+    --text-color: #DBD7CC;
+    --heading-color: #F0ECE1;
+    --text-muted: #A5A096;
+    --border-color: rgba(239, 234, 219, 0.25);
+    --code-bg: #302E29;
+    --mark-bg: #5C4A1F;
+
+    --underline-color: #C9A537;     /* muted card yellow, only ever used for lines */
+    --selection-bg: rgba(201, 165, 55, 0.35);
   }
 }

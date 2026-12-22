@@ -1,14 +1,5 @@
-{% comment %}Year-grouped list of `include.posts`, newest first.{% endcomment %}
+{% comment %}One sentence per year listing `include.posts`, newest first: “In 2025, I wrote just 2024.”{% endcomment %}
 {% assign posts_by_year = include.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
-<div class="archive">
-  {% for year_group in posts_by_year %}
-    <section class="archive-year">
-      <h2>{{ year_group.name }}</h2>
-      <div class="archive-posts">
-        {% for post in year_group.items %}
-          {% include post-card.html %}
-        {% endfor %}
-      </div>
-    </section>
-  {% endfor %}
-</div>
+{% for year_group in posts_by_year %}
+<p>In {{ year_group.name }}, I wrote {% if year_group.items.size == 1 %}just {% endif %}{% for post in year_group.items %}<a href="{{ post.url | relative_url }}">{{ post.title }}</a>{% if forloop.last %}.{% elsif forloop.rindex == 2 %}{% if forloop.length > 2 %},{% endif %} and {% else %}, {% endif %}{% endfor %}</p>
+{% endfor %}

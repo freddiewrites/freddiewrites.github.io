@@ -2,11 +2,9 @@
 <html lang="en-GB">
 {% include head.html %}
 <body>
-  <a href="#main-content" class="skip-link">Skip to content</a>
-  {% include header.html %}
-  <main id="main-content">
+  <main>
     {{ content }}
   </main>
-  {% include footer.html %}
+  {% unless page.layout == "home" %}{% include footer.html %}{% endunless %}
 </body>
 </html>

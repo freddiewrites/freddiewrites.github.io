@@ -1,7 +1,9 @@
 ---
 layout: default
 ---
-<article class="page">
-  <h1>{{ page.title }}</h1>
+{% comment %}A page to read: a sheet on the card. Pages can open with their own `# Heading` sentence, and set `closing` in front matter for the line under the sheet.{% endcomment %}
+<article class="sheet page">
+  {% unless content contains "<h1" %}<h1 class="sheet-title">{{ page.title }}</h1>{% endunless %}
   {{ content }}
 </article>
+{% if page.closing %}<div class="closing">{{ page.closing | markdownify }}</div>{% endif %}

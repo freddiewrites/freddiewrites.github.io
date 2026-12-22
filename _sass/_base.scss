@@ -8,16 +8,11 @@
   padding: 0;
 }
 
-html {
-  font-size: var(--font-size-base);
-}
-
 body {
   font-family: var(--font-body);
-  font-variant-numeric: oldstyle-nums proportional-nums;
+  font-size: var(--text-body);
+  font-weight: 420;
   line-height: var(--line-height-base);
-  color: var(--text-color);
-  background-color: var(--bg-color);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -28,32 +23,25 @@ body {
 
 /* Typography */
 h1, h2, h3, h4, h5, h6 {
-  margin-top: var(--space-lg);
-  margin-bottom: var(--space-sm);
-  line-height: 1.25;
-  font-weight: 600;
-  font-family: var(--font-body);
+  margin: 1.8em 0 0.4em;
+  line-height: 1.2;
+  font-weight: 700;
+  font-style: italic;
   letter-spacing: -0.01em;
-  font-variant-numeric: lining-nums;
+  color: var(--heading-color);
   text-wrap: balance;
 }
 
-h1 {
-  font-size: 2.4em;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
-}
-
 h2 {
-  font-size: 1.6em;
+  font-size: 1.7em;
 }
 
 h3 {
-  font-size: 1.3em;
+  font-size: 1.55em;
 }
 
 h4 {
-  font-size: 1.1em;
+  font-size: 1.25em;
 }
 
 h5, h6 {
@@ -65,43 +53,33 @@ h6 {
 }
 
 p {
-  margin-bottom: var(--space-md);
+  margin-bottom: 1.15em;
   text-wrap: pretty;
 }
 
 /* Strong and emphasis */
 strong, b {
-  font-weight: 600;
+  font-weight: 700;
 }
 
-/* Links */
-a {
-  color: var(--link-color);
-  text-decoration: none;
-  transition: color var(--transition-fast);
-
-  &:hover {
-    color: var(--link-hover);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--link-color);
-    outline-offset: 2px;
-    border-radius: 2px;
-  }
-}
-
-/* Links in running text get an underline so they don't rely on color alone */
-:is(.post-content, .page, .intro) :is(p, li, dd, td, figcaption, blockquote) a:not([class]) {
+/* Links look like the details on the card: bold, italic and underlined */
+a, .newsletter-button {
+  color: inherit;
+  font-weight: 700;
+  font-style: italic;
   text-decoration: underline;
   text-decoration-color: var(--underline-color);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-  transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
+  text-decoration-thickness: 0.075em;
+  text-underline-offset: 0.17em;
 
   &:hover {
-    text-decoration-color: currentColor;
+    text-decoration-thickness: 0.17em;
   }
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
 }
 
 /* Lists */
@@ -114,7 +92,7 @@ li {
   margin-bottom: var(--space-xs);
 
   &::marker {
-    color: var(--link-color);
+    color: var(--text-muted);
   }
 
   > ul, > ol {
@@ -129,7 +107,6 @@ img {
   height: auto;
   display: block;
   margin: var(--space-md) 0;
-  border-radius: 4px;
 }
 
 figure {
@@ -143,12 +120,6 @@ figure {
     margin-top: var(--space-xs);
     font-size: 0.9em;
     color: var(--text-muted);
-    font-family: var(--font-ui);
-    text-align: right;
-  }
-
-  &.portrait {
-    max-width: 280px;
   }
 }
 
@@ -156,7 +127,7 @@ figure {
 blockquote {
   margin: var(--space-lg) 0;
   padding: 0 0 0 var(--space-md);
-  border-left: 2px solid var(--link-color);
+  border-left: 3px solid var(--underline-color);
   font-style: italic;
 
   p, ul, ol {
@@ -175,7 +146,6 @@ blockquote {
     font-size: 0.85em;
     color: var(--text-muted);
     font-style: normal;
-    font-family: var(--font-ui);
 
     &::before {
       content: "— ";
@@ -185,10 +155,10 @@ blockquote {
 
 /* Pull quotes: add {: .pullquote} under a blockquote in Markdown */
 blockquote.pullquote {
-  margin: var(--space-xl) 0;
+  margin-block: var(--space-xl);
   padding: var(--space-md) 0 0;
   border: 0;
-  background: linear-gradient(var(--link-color), var(--link-color)) top left / 48px 3px no-repeat;
+  border-top: 3px solid var(--underline-color);
   font-size: 1.45em;
   line-height: 1.35;
   letter-spacing: -0.005em;
@@ -209,21 +179,22 @@ hr {
   margin: var(--space-lg) 0;
 }
 
-/* In running text, a rule is a section break: a dinkus (* * *) */
+/* In running text, a rule is a section break: the card's bold italic ampersand */
 :is(.post-content, .page) hr {
   border: 0;
   height: auto;
-  margin: var(--space-xl) 0;
+  margin-block: var(--space-lg);
   overflow: visible;
+  color: inherit;
   text-align: center;
   clear: both;
 
   &::after {
-    content: "*\2003*\2003*";
-    font-family: var(--font-body);
-    font-size: 1.25em;
+    content: "&" / "";
+    font-size: 1.7em;
+    font-weight: 700;
+    font-style: italic;
     line-height: 1;
-    color: var(--text-muted);
   }
 }
 
@@ -239,7 +210,6 @@ table {
   margin: var(--space-md) 0;
   border-collapse: collapse;
   font-size: 0.95em;
-  font-family: var(--font-ui);
 
   &::-webkit-scrollbar {
     display: none;
@@ -253,7 +223,7 @@ thead {
 th {
   padding: var(--space-sm) var(--space-sm);
   text-align: left;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text-muted);
   font-size: 0.85em;
   text-transform: uppercase;
@@ -271,7 +241,7 @@ tbody tr:last-child td {
 
 /* Code */
 code {
-  font-family: "SF Mono", "Monaco", "Inconsolata", "Fira Code", monospace;
+  font-family: var(--font-code);
   font-size: 0.875em;
   background-color: var(--code-bg);
   padding: 0.15em 0.4em;
@@ -300,8 +270,7 @@ dl {
 }
 
 dt {
-  font-weight: 600;
-  font-family: var(--font-ui);
+  font-weight: 700;
   margin-top: var(--space-sm);
 
   &:first-child {
@@ -322,6 +291,7 @@ abbr[title] {
 
 /* Mark/highlight */
 mark {
+  color: inherit;
   background-color: var(--mark-bg);
   padding: 0.1em 0.2em;
   border-radius: 2px;
@@ -351,7 +321,7 @@ sub {
 
 /* Keyboard input */
 kbd {
-  font-family: "SF Mono", "Monaco", "Inconsolata", "Fira Code", monospace;
+  font-family: var(--font-code);
   font-size: 0.85em;
   background-color: var(--code-bg);
   border: 1px solid var(--border-color);
@@ -370,7 +340,7 @@ kbd {
   &::before {
     content: "Footnotes";
     display: block;
-    font-weight: 600;
+    font-weight: 700;
     font-variant-caps: all-small-caps;
     letter-spacing: 0.08em;
     color: var(--text-muted);
@@ -394,6 +364,9 @@ kbd {
 /* Footnote reference link in text */
 a.footnote {
   font-size: 0.75em;
+  font-weight: inherit;
+  font-style: normal;
+  text-decoration: none;
   vertical-align: super;
   line-height: 0;
   padding: 0 0.2em;
@@ -414,29 +387,11 @@ a.reversefootnote {
   text-decoration: none;
 }
 
-/* Skip link for accessibility */
-.skip-link {
+/* Read by screen readers, but not shown */
+.visually-hidden {
   position: absolute;
-  left: -9999px;
-  top: auto;
   width: 1px;
   height: 1px;
   overflow: hidden;
-  z-index: 100;
-
-  &:focus {
-    position: fixed;
-    top: var(--space-sm);
-    left: var(--space-sm);
-    width: auto;
-    height: auto;
-    padding: var(--space-sm) var(--space-md);
-    background: var(--link-color);
-    color: var(--bg-color);
-    text-decoration: none;
-    border-radius: 4px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-    font-weight: 600;
-    font-family: var(--font-ui);
-  }
+  clip-path: inset(50%);
 }
