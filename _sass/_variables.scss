@@ -66,7 +66,7 @@
   :root {
     --card-color: #161513;          /* near-black */
     --card-text: #E6E1D5;           /* soft cream */
-    --logo-color: #DFB836;          /* halfway between card yellow and the underlines */
+    --logo-color: #DFB836;          /* softer card yellow, for the mark and lines but never text */
     --card-grain: none;
     --card-emboss: none;
     --mark-emboss: 0 1px 0 rgba(255, 255, 255, 0.12);
@@ -85,8 +85,8 @@
     --button-text: #23221E;
     --field-focus: rgba(219, 215, 204, 0.09);
 
-    --underline-color: #C9A537;     /* muted card yellow, for lines and never text */
-    --underline-faint: rgba(201, 165, 55, 0.6);
-    --selection-bg: rgba(201, 165, 55, 0.35);
+    --underline-color: var(--logo-color);
+    --underline-faint: rgba(223, 184, 54, 0.6);
+    --selection-bg: rgba(223, 184, 54, 0.35);
   }
 }

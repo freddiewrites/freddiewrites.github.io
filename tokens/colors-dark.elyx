@@ -23,8 +23,8 @@ export darkColors = tokens : base.colors {
   button-text: rgb(13.7255%, 13.3333%, 11.7647%),
   field-focus: rgb(85.8824%, 84.3137%, 80%, 9%),
   placeholder-color: rgb(85.8824%, 84.3137%, 80%, 65%),
-  // Muted card yellow, for lines and never text.
-  underline-color: rgb(78.8235%, 64.7059%, 21.5686%),
-  selection-bg: rgb(78.8235%, 64.7059%, 21.5686%, 35%),
+  // Same yellow as logo-color, for lines and never text.
+  underline-color: rgb(87.451%, 72.1569%, 21.1765%),
+  selection-bg: rgb(87.451%, 72.1569%, 21.1765%, 35%),
   divider-color: rgb(90.1961%, 88.2353%, 83.5294%, 32%)
 }

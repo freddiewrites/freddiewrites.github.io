@@ -444,7 +444,7 @@ export darkColorPanel = frame : colorPanel {
 
     underlineColorSwatch {
       tokenValue {
-        contents: "#C9A537"
+        contents: "logo-color"
       }
     }
 
