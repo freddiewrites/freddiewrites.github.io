@@ -18,11 +18,11 @@ Freddie is a writer and marketer learning to code. Explain what you changed and 
 | `about.markdown`, `posts.md`, `now.md`, `404.md`, `newsletter.html` | Pages |
 | `feed.xml`, `feed.json` | Hand-written Liquid feeds, not a plugin |
 | `_layouts/` | `default` wraps everything; `home`, `post`, `page`, `tag`, `now` extend it |
-| `_includes/` | Footer mark, post lists, newsletter form, encoded email link, logo SVG |
+| `_includes/` | Footer mark, post lists, newsletter form, email link, logo SVG |
 | `_sass/` | `_variables.scss` (colors, spacing, fonts, dark mode), `_base`, `_layout`, `_components` |
 | `assets/css/main.scss` | Entry point that pulls in the partials |
 | `assets/js/newsletter.js` | Form validation for the newsletter |
-| `assets/js/email.js` | Adds the address to the homepage’s “email me” link when someone uses it |
+| `assets/js/email.js` | Adds the address to email links when someone uses them |
 | `_plugins/` | `hero_images.rb` (hero size and srcset), `og_cards.rb` (preview card list) |
 | `scripts/og_cards.py` | Draws preview cards after the build (Python + Pillow) |
 | `uploads/YYYY/MM/` | Post images, with optional `-960` copies for small screens |
@@ -55,7 +55,7 @@ JEKYLL_ENV=production bundle exec ruby -e 'load Gem.bin_path("jekyll","jekyll")'
 - **Styles.** Use the CSS custom properties in `_variables.scss`. Don’t hardcode colors or spacing. Any new color needs a dark-mode value in the `prefers-color-scheme: dark` block. In dark mode, yellow is for underlines and rules, never text. The stylesheet link is cache-busted automatically.
 - **Feeds** rewrite root-relative URLs to absolute ones through `_includes/absolute-urls.html`. Keep links and image paths in posts root-relative (`/uploads/...`).
 - **Newsletter** posts to Buttondown and opens in a new tab. The form is `_includes/newsletter-fields.html`, used on `/newsletter/`.
-- **The email address** is kept out of the homepage’s text and code to deter scrapers. `_includes/email-link.html` is an “email me” link, and `assets/js/email.js` adds the address when someone uses it. Two 2018 posts link to an address that’s HTML-entity encoded. Never write an address in plain text.
+- **The email address** is kept out of every page and feed to deter scrapers. `assets/js/email.js` adds it to any link marked `data-email-link` when someone uses the link, and `default.html` loads the script on pages that have one. The homepage’s link is `_includes/email-link.html`. In a post, write `[email me](/){:data-email-link="true"}`, so feed readers get a link to the homepage. Never write an address in plain text, in the site or the repo.
 - **New repo-only files** (docs, scripts) must be added to `exclude` in `_config.yml` so they aren’t published. Jekyll already skips dotfiles and `_`-prefixed paths.
 - **Don’t edit `Gemfile.lock` by hand.** Use `bundle` commands.
 

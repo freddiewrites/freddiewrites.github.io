@@ -37,7 +37,7 @@ MARQUE_SIZE = 96
 TOP, BOTTOM = 72, 96  # clear space above the marque and below the title
 
 # The homepage image. Words in *asterisks* are bold, italic and underlined, like the card.
-HOMEPAGE_LINES = ["Hello, my name is *Freddie Harrison*.", "I’m a *writer and marketer*."]
+HOMEPAGE_LINES = ["Hello, my name is *Freddie Harrison*.", "I’m a *writer and (accidental) marketer*."]
 
 
 @lru_cache(maxsize=None)  # loading a font is slow, and cards share sizes
