@@ -24,6 +24,7 @@
 
   /* Both */
   --underline-color: currentColor;
+  --underline-faint: rgba(29, 26, 16, 0.32);   /* titles in the lists of posts */
   --selection-bg: rgba(29, 26, 16, 0.2);
 
   /* Spacing */
@@ -83,6 +84,7 @@
     --field-focus: rgba(219, 215, 204, 0.09);
 
     --underline-color: #C9A537;     /* muted card yellow, only ever used for lines */
+    --underline-faint: rgba(201, 165, 55, 0.6);
     --selection-bg: rgba(201, 165, 55, 0.35);
   }
 }

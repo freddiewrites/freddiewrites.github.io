@@ -2,8 +2,9 @@ import "tokens/colors.elyx" as colorTokens
 import "tokens/lengths.elyx" as lengthTokens
 import "tokens/typography.elyx" as typeTokens
 
-// A post title in a list of posts. It's a link, with a thinner underline on the
-// site than links in sentences.
+// A post title in a list of posts. It's a link, but plainer than links in
+// sentences because there are so many in a row. On the site its underline is
+// thin and faint; Elyx underlines always take the color of the text.
 export archiveTitle = text {
   left: 0px,
   top: 120px,
@@ -17,7 +18,6 @@ export archiveTitle = text {
   contents: "Invisible Shopfronts",
   font-size: typeTokens.fontSizes.archive,
   font-family: typeTokens.fonts.font-body,
-  font-style: "Bold Italic",
   line-height: typeTokens.lineHeights.archive,
   underline: .single
 }

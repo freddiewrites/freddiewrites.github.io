@@ -102,10 +102,19 @@ main {
   li {
     margin: 0;
     padding: 0.2em 0;
+    text-wrap: balance;
   }
 
-  a:not(:hover) {
-    text-decoration-thickness: 1px;
+  /* Quieter than links in sentences, because there are so many in a row */
+  a {
+    font-weight: 450;
+    font-style: normal;
+    text-underline-offset: 0.24em;
+
+    &:not(:hover) {
+      text-decoration-color: var(--underline-faint);
+      text-decoration-thickness: 1px;
+    }
   }
 }
 
