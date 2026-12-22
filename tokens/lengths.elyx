@@ -28,7 +28,7 @@ export sizes = tokens {
   screen-height: 768,
   // The reading column: 34 times the body size, about 70 characters.
   content-width: 612,
-  // Closing lines and lists of years: 24 times the closing size.
+  // Closing lines: 24 times the closing size.
   closing-width: 664,
   // The newsletter’s sheet is narrower than the others.
   newsletter-width: 860,
@@ -43,6 +43,10 @@ export sizes = tokens {
   // The two columns of the experience and awards lists.
   years-width: 101,
   details-width: 483,
+  // Lists of posts, and their two columns.
+  archive-width: 820,
+  archive-year-width: 58,
+  archive-titles-width: 739,
   divider-width: 92,
   mark-size: 48,
   home-mark-size: 61
@@ -54,7 +58,8 @@ export insets = tokens {
   card-padding-x: 61,
   card-padding-y: 61,
   card-gap: 31,
-  years-gap: 31,
+  // Between a year and its titles in the lists of posts.
+  archive-gap: 23,
   // How far the sheet sits in from the edges of the card.
   sheet-margin: 51,
   sheet-padding-x: 61,

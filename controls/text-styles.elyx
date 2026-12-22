@@ -42,7 +42,7 @@ export sheetSentence = text {
   align: .center
 }
 
-// The line under a sheet, and the years in the archive.
+// The line under a sheet, or under a list of posts.
 export closing = text {
   left: 0px,
   top: 136px,

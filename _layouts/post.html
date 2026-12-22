@@ -33,4 +33,4 @@ layout: default
     {% break %}
   {% endif %}
 {% endfor %}
-<div class="closing"><p>That’s the end. You could read {% if older_post %}<a href="{{ older_post.url | relative_url }}" rel="prev">{{ older_post.title }}</a> next{% else %}<a href="/posts/">something else</a>{% endif %}, or go <a href="/">back to the start</a>.</p></div>
+<div class="closing"><p>That’s the end. You could read {% if older_post %}<a class="post-title" href="{{ older_post.url | relative_url }}" rel="prev">{{ older_post.title }}</a> next{% else %}<a href="/posts/">something else</a>{% endif %}, or go <a href="/">back to the start</a>.</p></div>

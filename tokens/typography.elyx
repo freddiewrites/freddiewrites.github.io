@@ -12,6 +12,8 @@ export fonts = tokens {
 // stylesheets. Phone sizes live in typography-mobile.elyx.
 @variants(mobile.mobileFontSizes)
 export fontSizes = tokens {
+  // Titles and years in the lists of posts.
+  archive: 20,
   // Post titles.
   title: 82,
   // The big sentence on the card, and its smaller version on the sheet.
@@ -20,7 +22,7 @@ export fontSizes = tokens {
   h2: 31,
   section-break: 31,
   h3: 28,
-  // The line under the sheet, and the years in the archive.
+  // The line under a sheet, or under a list of posts.
   closing: 28,
   pullquote: 26,
   h4: 23,
@@ -43,6 +45,7 @@ export fontSizes = tokens {
 }
 
 export lineHeights = tokens {
+  archive: 1.35,
   body: 1.68,
   code: 1.6,
   note: 1.55,

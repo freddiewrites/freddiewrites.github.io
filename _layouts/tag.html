@@ -8,7 +8,5 @@ layout: default
   {% endunless %}
 {% endfor %}
 <h1 class="sentence">I’m <a href="/">Freddie Harrison</a>, and I’ve written {{ tag_posts.size }} {% if tag_posts.size == 1 %}post{% else %}posts{% endif %} filed under {{ page.title | capitalize }}.</h1>
-<div class="years">
-  {% include post-archive.html posts=tag_posts %}
-  <p>That’s all of them. You could see <a href="/posts/">every post</a>, or go <a href="/">back to the start</a>.</p>
-</div>
+{% include post-archive.html posts=tag_posts %}
+<div class="closing"><p>That’s all of them. You could see <a href="/posts/">every post</a>, or go <a href="/">back to the start</a>.</p></div>
