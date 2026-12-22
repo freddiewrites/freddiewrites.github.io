@@ -3,8 +3,8 @@ import "tokens/lengths.elyx" as lengthTokens
 import "tokens/typography.elyx" as typeTokens
 import "controls/text-styles.elyx" as textStyles
 
-// An award in the About page's awards list: the year, then the award, with a
-// rule above. On phones the award wraps under the year.
+// A year in the About page's awards list: the year, then its awards, one per
+// line, with a rule above. On phones the awards wrap under the year.
 export awardItem = frame {
   left: 0px,
   top: 0px,
@@ -13,7 +13,7 @@ export awardItem = frame {
   layout: {stack: {item-gap: 28px, wrap: .true, line-gap: 2px}},
   border: {color: colorTokens.colors.border-color, sides: .top},
   padding: [15px, 0px],
-  children: [awardYear, awardName],
+  children: [awardYear, awardNames],
 
   awardYear = text {
     width: lengthTokens.sizes.years-width,
@@ -25,8 +25,15 @@ export awardItem = frame {
     font-features: .lining-figures
   }
 
-  awardName = text : textStyles.paragraph {
+  awardNames = frame {
     width: lengthTokens.sizes.details-width,
-    contents: "HEIST Awards — Best Use of Innovation"
+    height: .auto,
+    layout: {stack: {direction: .column, item-gap: 6px}},
+    children: awardName,
+
+    awardName = text : textStyles.paragraph {
+      width: 100%,
+      contents: "HEIST Awards — Best Use of Innovation"
+    }
   }
 }

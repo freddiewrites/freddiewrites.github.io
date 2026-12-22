@@ -386,3 +386,8 @@ a.reversefootnote {
   margin-left: 0.3em;
   text-decoration: none;
 }
+
+/* Keep a word or phrase on one line */
+.nowrap {
+  white-space: nowrap;
+}
