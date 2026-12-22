@@ -45,10 +45,10 @@ export home = frame : layouts.cardLayout {
       {range: [170, 193], font-style: "Bold Italic", underline: .single},
       {range: [209, 216], font-style: "Bold Italic", underline: .single},
       {range: [257, 275], font-style: "Bold Italic", underline: .single},
-      {range: [289, 309], font-style: "Bold Italic", underline: .single},
-      {range: [321, 342], font-style: "Bold Italic", underline: .single}
+      {range: [277, 285], font-style: "Bold Italic", underline: .single},
+      {range: [297, 318], font-style: "Bold Italic", underline: .single}
     ],
-    contents: "Hello, my name is Freddie Harrison. I’m a writer and marketer, currently working on Elyx and Sketch. The last thing I wrote was Invisible Shopfronts. Before that, it was The Inattention Economy, and there are 22 more where those came from. You can find out what I’m doing now, email me at hello@freddiewrit.es, or get my occasional newsletter.",
+    contents: "Hello, my name is Freddie Harrison. I’m a writer and marketer, currently working on Elyx and Sketch. The last thing I wrote was Invisible Shopfronts. Before that, it was The Inattention Economy, and there are 22 more where those came from. You can find out what I’m doing now, email me, or get my occasional newsletter.",
     font-size: typeTokens.fontSizes.sentence,
     font-family: typeTokens.fonts.font-body,
     font-style: "Medium",
