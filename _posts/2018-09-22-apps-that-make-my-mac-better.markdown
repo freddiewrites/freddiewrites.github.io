@@ -44,4 +44,4 @@ Vanilla hides your Mac’s menu bar icons in a really elegant way that makes me 
 
 ---------------
 
-I think five recommendations is a good place to start. I could go on for some time, but I don’t want to overwhelm you. Or worse, bore you. If you’re looking for a specific recommendation for an app, feel free to [email me](mailto:freddie@freddiewrit.es). At best I’ll have the perfect app for you, and at worst we’ll work it out together.
+I think five recommendations is a good place to start. I could go on for some time, but I don’t want to overwhelm you. Or worse, bore you. If you’re looking for a specific recommendation for an app, feel free to [email me](&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#102;&#114;&#101;&#100;&#100;&#105;&#101;&#64;&#102;&#114;&#101;&#100;&#100;&#105;&#101;&#119;&#114;&#105;&#116;&#46;&#101;&#115;). At best I’ll have the perfect app for you, and at worst we’ll work it out together.
