@@ -50,4 +50,4 @@ Go on, write that sentence in active voice. You can do it. I believe in you.
 
 **Question:** I still don’t understand what you’re on about / I have another reason why passive voice is entirely necessary.
 
-**Answer:** Look, buddy, people are getting bored now. [Let’s chat over email](https://freddiewrit.es/contact/) about it? I’d be more than happy to go over it/prove your manager wrong.
+**Answer:** Look, buddy, people are getting bored now. [Let’s chat over email](&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#102;&#114;&#101;&#100;&#100;&#105;&#101;&#64;&#102;&#114;&#101;&#100;&#100;&#105;&#101;&#119;&#114;&#105;&#116;&#46;&#101;&#115;) about it? I’d be more than happy to go over it/prove your manager wrong.

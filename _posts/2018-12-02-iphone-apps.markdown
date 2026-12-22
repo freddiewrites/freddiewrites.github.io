@@ -4,7 +4,7 @@ title:  "Apps that make my iPhone better"
 categories: thoughts
 excerpt: A round up of the apps that I rely on to make my iPhone more useful.
 ---
-Back in September, I wrote about some of the [apps that make my Mac better](https://freddiewrit.es/apps-that-make-my-mac-better/). So I figured it’d make sense to do the same for iOS. Or more specifically, my iPhone.
+Back in September, I wrote about some of the [apps that make my Mac better](/journal/2018/apps-that-make-my-mac-better/). So I figured it’d make sense to do the same for iOS. Or more specifically, my iPhone.
 
 ---------------
 
