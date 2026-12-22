@@ -11,17 +11,14 @@ foundations = frame {
   width: 1200px,
   height: .auto,
   layout: {
-    stack: {direction: .column, item-gap: lengthTokens.spacing.space-2xl}
+    stack: {direction: .column, item-gap: 64px}
   },
-  fill: colorTokens.colors.bg-color,
-  padding: lengthTokens.spacing.space-2xl,
+  fill: colorTokens.colors.sheet-color,
+  padding: 64px,
   children: [pageTitle, colorsSection, typeSection, spacingSection],
 
-  pageTitle = text {
-    fill: colorTokens.colors.text-color,
-    contents: "Foundations",
-    font-style: "SemiBold",
-    letter-spacing: -1.5%
+  pageTitle = text : textStyles.heading1 {
+    contents: "Foundations"
   }
 
   colorsSection = frame {
@@ -33,11 +30,11 @@ foundations = frame {
     children: [colorsLabel, lightPanel, darkPanel],
 
     colorsLabel = text {
-      fill: colorTokens.colors.text-muted,
+      fill: colorTokens.colors.heading-color,
       contents: "Colors",
-      font-style: "SemiBold",
-      letter-spacing: 8%,
-      font-features: [.capitals-to-small-capitals, .small-capitals]
+      font-size: typeTokens.fontSizes.h2,
+      font-family: typeTokens.fonts.font-body,
+      font-style: "Bold Italic"
     }
 
     lightPanel = frame : colorPanels.colorPanel {}
@@ -53,62 +50,107 @@ foundations = frame {
     },
     children: [
       typeLabel,
-      h1Row,
-      mastheadRow,
-      h2Row,
+      sentenceRow,
+      sheetSentenceRow,
+      closingRow,
+      noteRow,
       titleRow,
+      bylineRow,
+      h2Row,
       h3Row,
-      introRow,
+      ledeRow,
       bodyRow,
-      uiRow,
-      metaRow,
-      sectionLabelRow
+      captionRow
     ],
 
     typeLabel = text {
-      fill: colorTokens.colors.text-muted,
+      fill: colorTokens.colors.heading-color,
       contents: "Type",
-      font-style: "SemiBold",
-      letter-spacing: 8%,
-      font-features: [.capitals-to-small-capitals, .small-capitals]
+      font-size: typeTokens.fontSizes.h2,
+      font-family: typeTokens.fonts.font-body,
+      font-style: "Bold Italic"
     }
 
-    h1Row = frame {
+    sentenceRow = frame {
       width: 100%,
       height: .auto,
       layout: {stack: {align-items: .center}},
-      children: [h1Caption, h1Sample],
+      overflow: .visible,
+      children: [sentenceCaption, sentenceSample],
 
-      h1Caption = text {
-        width: 220px,
+      sentenceCaption = text {
+        width: 240px,
         fill: colorTokens.colors.text-muted,
-        contents: "h1 · Serif SemiBold 43"
+        contents: "Sentence · Medium 39",
+        font-size: typeTokens.fontSizes.meta,
+        font-family: typeTokens.fonts.font-body
+      }
+
+      sentenceSample = text : textStyles.sentence {
+        fill[0].color: colorTokens.colors.text-color,
+        contents: "Hello, my name is Freddie Harrison."
       }
     }
 
-    mastheadRow = frame {
+    sheetSentenceRow = frame {
       width: 100%,
       height: .auto,
       layout: {stack: {align-items: .center}},
-      children: [mastheadCaption, mastheadSample],
+      overflow: .visible,
+      children: [sheetSentenceCaption, sheetSentenceSample],
 
-      mastheadCaption = text {
-        width: 220px,
+      sheetSentenceCaption = text {
+        width: 240px,
         fill: colorTokens.colors.text-muted,
-        contents: "Masthead · Serif 36"
+        contents: "Sheet sentence · Medium 35",
+        font-size: typeTokens.fontSizes.meta,
+        font-family: typeTokens.fonts.font-body
+      }
+
+      sheetSentenceSample = text : textStyles.sheetSentence {
+        contents: "I’m Freddie Harrison."
       }
     }
 
-    h2Row = frame {
+    closingRow = frame {
       width: 100%,
       height: .auto,
       layout: {stack: {align-items: .center}},
-      children: [h2Caption, h2Sample],
+      overflow: .visible,
+      children: [closingCaption, closingSample],
 
-      h2Caption = text {
-        width: 220px,
+      closingCaption = text {
+        width: 240px,
         fill: colorTokens.colors.text-muted,
-        contents: "h2 · Serif SemiBold 29"
+        contents: "Closing · Medium 28",
+        font-size: typeTokens.fontSizes.meta,
+        font-family: typeTokens.fonts.font-body
+      }
+
+      closingSample = text : textStyles.closing {
+        fill[0].color: colorTokens.colors.text-color,
+        contents: "That’s the end."
+      }
+    }
+
+    noteRow = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {align-items: .center}},
+      overflow: .visible,
+      children: [noteCaption, noteSample],
+
+      noteCaption = text {
+        width: 240px,
+        fill: colorTokens.colors.text-muted,
+        contents: "Note · Medium 18",
+        font-size: typeTokens.fontSizes.meta,
+        font-family: typeTokens.fonts.font-body
+      }
+
+      noteSample = text : textStyles.note {
+        fill[0].color: colorTokens.colors.text-color,
+        contents: "No tracking. Unsubscribe anytime."
       }
     }
 
@@ -116,12 +158,59 @@ foundations = frame {
       width: 100%,
       height: .auto,
       layout: {stack: {align-items: .center}},
+      overflow: .visible,
       children: [titleCaption, titleSample],
 
       titleCaption = text {
-        width: 220px,
+        width: 240px,
         fill: colorTokens.colors.text-muted,
-        contents: "Large title · Serif SemiBold 25"
+        contents: "Title · Bold Italic 82",
+        font-size: typeTokens.fontSizes.meta,
+        font-family: typeTokens.fonts.font-body
+      }
+
+      titleSample = text : textStyles.heading1 {
+        contents: "Invisible Shopfronts"
+      }
+    }
+
+    bylineRow = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {align-items: .center}},
+      overflow: .visible,
+      children: [bylineCaption, bylineSample],
+
+      bylineCaption = text {
+        width: 240px,
+        fill: colorTokens.colors.text-muted,
+        contents: "Byline · Medium 20",
+        font-size: typeTokens.fontSizes.meta,
+        font-family: typeTokens.fonts.font-body
+      }
+
+      bylineSample = text : textStyles.byline {
+        contents: "It takes about 4 minutes to read."
+      }
+    }
+
+    h2Row = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {align-items: .center}},
+      overflow: .visible,
+      children: [h2Caption, h2Sample],
+
+      h2Caption = text {
+        width: 240px,
+        fill: colorTokens.colors.text-muted,
+        contents: "h2 · Bold Italic 31",
+        font-size: typeTokens.fontSizes.meta,
+        font-family: typeTokens.fonts.font-body
+      }
+
+      h2Sample = text : textStyles.heading2 {
+        contents: "Selected clients"
       }
     }
 
@@ -129,25 +218,39 @@ foundations = frame {
       width: 100%,
       height: .auto,
       layout: {stack: {align-items: .center}},
+      overflow: .visible,
       children: [h3Caption, h3Sample],
 
       h3Caption = text {
-        width: 220px,
+        width: 240px,
         fill: colorTokens.colors.text-muted,
-        contents: "h3 · Serif SemiBold 23"
+        contents: "h3 · Bold Italic 28",
+        font-size: typeTokens.fontSizes.meta,
+        font-family: typeTokens.fonts.font-body
+      }
+
+      h3Sample = text : textStyles.heading3 {
+        contents: "Enjoying fatherhood"
       }
     }
 
-    introRow = frame {
+    ledeRow = frame {
       width: 100%,
       height: .auto,
       layout: {stack: {align-items: .center}},
-      children: [introCaption, introSample],
+      overflow: .visible,
+      children: [ledeCaption, ledeSample],
 
-      introCaption = text {
-        width: 220px,
+      ledeCaption = text {
+        width: 240px,
         fill: colorTokens.colors.text-muted,
-        contents: "Intro · Serif 20 / 1.7"
+        contents: "Lede · Regular 23",
+        font-size: typeTokens.fontSizes.meta,
+        font-family: typeTokens.fonts.font-body
+      }
+
+      ledeSample = text : textStyles.lede {
+        contents: "Everything is your shopfront now."
       }
     }
 
@@ -155,51 +258,39 @@ foundations = frame {
       width: 100%,
       height: .auto,
       layout: {stack: {align-items: .center}},
+      overflow: .visible,
       children: [bodyCaption, bodySample],
 
       bodyCaption = text {
-        width: 220px,
+        width: 240px,
         fill: colorTokens.colors.text-muted,
-        contents: "Body · Serif 18 / 1.7"
+        contents: "Body · Regular 18 / 1.68",
+        font-size: typeTokens.fontSizes.meta,
+        font-family: typeTokens.fonts.font-body
+      }
+
+      bodySample = text : textStyles.paragraph {
+        contents: "The best thing you can do is get out of the way."
       }
     }
 
-    uiRow = frame {
+    captionRow = frame {
       width: 100%,
       height: .auto,
       layout: {stack: {align-items: .center}},
-      children: [uiCaption, uiSample],
+      overflow: .visible,
+      children: [captionCaption, captionSample],
 
-      uiCaption = text {
-        width: 220px,
+      captionCaption = text {
+        width: 240px,
         fill: colorTokens.colors.text-muted,
-        contents: "UI · Sans 17"
+        contents: "Caption · Regular 16",
+        font-size: typeTokens.fontSizes.meta,
+        font-family: typeTokens.fonts.font-body
       }
-    }
 
-    metaRow = frame {
-      width: 100%,
-      height: .auto,
-      layout: {stack: {align-items: .center}},
-      children: [metaCaption, metaSample],
-
-      metaCaption = text {
-        width: 220px,
-        fill: colorTokens.colors.text-muted,
-        contents: "Meta · Sans 16"
-      }
-    }
-
-    sectionLabelRow = frame {
-      width: 100%,
-      height: .auto,
-      layout: {stack: {align-items: .center}},
-      children: [sectionLabelCaption, sectionLabelSample],
-
-      sectionLabelCaption = text {
-        width: 220px,
-        fill: colorTokens.colors.text-muted,
-        contents: "Section label · Serif small caps"
+      captionSample = text : textStyles.caption {
+        contents: "Photo: Naomi Jane"
       }
     }
   }
@@ -210,33 +301,35 @@ foundations = frame {
     layout: {
       stack: {direction: .column, item-gap: lengthTokens.spacing.space-sm}
     },
-    children: [spacingLabel, xsRow, smRow, mdRow, lgRow, xlRow, xxlRow, xxxlRow],
+    children: [spacingLabel, xsRow, smRow, mdRow, lgRow, xlRow],
 
     spacingLabel = text {
-      fill: colorTokens.colors.text-muted,
+      fill: colorTokens.colors.heading-color,
       contents: "Spacing",
-      font-style: "SemiBold",
-      letter-spacing: 8%,
-      font-features: [.capitals-to-small-capitals, .small-capitals]
+      font-size: typeTokens.fontSizes.h2,
+      font-family: typeTokens.fonts.font-body,
+      font-style: "Bold Italic"
     }
 
     xsRow = frame {
       width: 100%,
       height: .auto,
       layout: {stack: {align-items: .center}},
+      overflow: .visible,
       children: [xsCaption, xsBar],
 
       xsCaption = text {
-        width: 220px,
+        width: 240px,
         fill: colorTokens.colors.text-muted,
-        contents: "space-xs · 8"
+        contents: "space-xs · 8",
+        font-size: typeTokens.fontSizes.meta,
+        font-family: typeTokens.fonts.font-body
       }
 
       xsBar = frame {
         width: lengthTokens.spacing.space-xs,
         height: 16px,
-        fill: colorTokens.colors.link-color,
-        corner-radius: 2px
+        fill: colorTokens.colors.card-color
       }
     }
 
@@ -244,19 +337,21 @@ foundations = frame {
       width: 100%,
       height: .auto,
       layout: {stack: {align-items: .center}},
+      overflow: .visible,
       children: [smCaption, smBar],
 
       smCaption = text {
-        width: 220px,
+        width: 240px,
         fill: colorTokens.colors.text-muted,
-        contents: "space-sm · 16"
+        contents: "space-sm · 16",
+        font-size: typeTokens.fontSizes.meta,
+        font-family: typeTokens.fonts.font-body
       }
 
       smBar = frame {
         width: lengthTokens.spacing.space-sm,
         height: 16px,
-        fill: colorTokens.colors.link-color,
-        corner-radius: 2px
+        fill: colorTokens.colors.card-color
       }
     }
 
@@ -264,19 +359,21 @@ foundations = frame {
       width: 100%,
       height: .auto,
       layout: {stack: {align-items: .center}},
+      overflow: .visible,
       children: [mdCaption, mdBar],
 
       mdCaption = text {
-        width: 220px,
+        width: 240px,
         fill: colorTokens.colors.text-muted,
-        contents: "space-md · 24"
+        contents: "space-md · 24",
+        font-size: typeTokens.fontSizes.meta,
+        font-family: typeTokens.fonts.font-body
       }
 
       mdBar = frame {
         width: lengthTokens.spacing.space-md,
         height: 16px,
-        fill: colorTokens.colors.link-color,
-        corner-radius: 2px
+        fill: colorTokens.colors.card-color
       }
     }
 
@@ -284,19 +381,21 @@ foundations = frame {
       width: 100%,
       height: .auto,
       layout: {stack: {align-items: .center}},
+      overflow: .visible,
       children: [lgCaption, lgBar],
 
       lgCaption = text {
-        width: 220px,
+        width: 240px,
         fill: colorTokens.colors.text-muted,
-        contents: "space-lg · 32"
+        contents: "space-lg · 32",
+        font-size: typeTokens.fontSizes.meta,
+        font-family: typeTokens.fonts.font-body
       }
 
       lgBar = frame {
         width: lengthTokens.spacing.space-lg,
         height: 16px,
-        fill: colorTokens.colors.link-color,
-        corner-radius: 2px
+        fill: colorTokens.colors.card-color
       }
     }
 
@@ -304,107 +403,22 @@ foundations = frame {
       width: 100%,
       height: .auto,
       layout: {stack: {align-items: .center}},
+      overflow: .visible,
       children: [xlCaption, xlBar],
 
       xlCaption = text {
-        width: 220px,
+        width: 240px,
         fill: colorTokens.colors.text-muted,
-        contents: "space-xl · 48"
+        contents: "space-xl · 48",
+        font-size: typeTokens.fontSizes.meta,
+        font-family: typeTokens.fonts.font-body
       }
 
       xlBar = frame {
         width: lengthTokens.spacing.space-xl,
         height: 16px,
-        fill: colorTokens.colors.link-color,
-        corner-radius: 2px
+        fill: colorTokens.colors.card-color
       }
     }
-
-    xxlRow = frame {
-      width: 100%,
-      height: .auto,
-      layout: {stack: {align-items: .center}},
-      children: [xxlCaption, xxlBar],
-
-      xxlCaption = text {
-        width: 220px,
-        fill: colorTokens.colors.text-muted,
-        contents: "space-2xl · 64"
-      }
-
-      xxlBar = frame {
-        width: lengthTokens.spacing.space-2xl,
-        height: 16px,
-        fill: colorTokens.colors.link-color,
-        corner-radius: 2px
-      }
-    }
-
-    xxxlRow = frame {
-      width: 100%,
-      height: .auto,
-      layout: {stack: {align-items: .center}},
-      children: [xxxlCaption, xxxlBar],
-
-      xxxlCaption = text {
-        width: 220px,
-        fill: colorTokens.colors.text-muted,
-        contents: "space-3xl · 96"
-      }
-
-      xxxlBar = frame {
-        width: lengthTokens.spacing.space-3xl,
-        height: 16px,
-        fill: colorTokens.colors.link-color,
-        corner-radius: 2px
-      }
-    }
-  }
-
-  h1Sample = text : textStyles.heading1 {
-    contents: "Invisible Shopfronts"
-  }
-
-  mastheadSample = text {
-    fill: colorTokens.colors.text-color,
-    contents: "I’m a writer and accidental marketer",
-    font-size: typeTokens.fontSizes.masthead,
-    font-family: typeTokens.fonts.font-body,
-    line-height: typeTokens.lineHeights.masthead,
-    letter-spacing: -1.2%
-  }
-
-  h2Sample = text : textStyles.heading2 {
-    contents: "What I’m reading"
-  }
-
-  titleSample = text : textStyles.heading3 {
-    contents: "From the desk of Freddie Harrison",
-    font-size: typeTokens.fontSizes.title-lg
-  }
-
-  h3Sample = text : textStyles.heading3 {
-    contents: "Books I read in 2019"
-  }
-
-  introSample = text : textStyles.paragraph {
-    contents: "Here, I write about what I’ve been thinking, seeing and reading.",
-    font-size: typeTokens.fontSizes.intro
-  }
-
-  bodySample = text : textStyles.paragraph {
-    contents: "Everything is your shopfront now. The best thing you can do is get out of the way."
-  }
-
-  uiSample = text : textStyles.uiLink {}
-
-  metaSample = text : textStyles.postMeta {
-    contents: "3 October 2026",
-    font-size: typeTokens.fontSizes.meta,
-    font-features: .oldstyle-figures
-  }
-
-  sectionLabelSample = text : textStyles.sectionLabel {
-    contents: "Latest posts"
   }
 }

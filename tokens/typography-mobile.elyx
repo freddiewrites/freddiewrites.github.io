@@ -1,14 +1,12 @@
 import "tokens/typography.elyx" as base
 
-// Smaller headings on phones, from the max-width: 768px block in _layout.scss.
+// Smaller type on phones, from the clamp() minimums in _sass/_variables.scss.
 @context(media="mobile")
 __file__
 
 export mobileFontSizes = tokens : base.fontSizes {
-  // The newsletter page title scales with the viewport (clamp in _components.scss).
-  signup-title: 40,
-  h1: 32,
-  masthead: 29,
-  h2: 27,
-  h3: 22
+  title: 46,
+  sentence: 26,
+  sheet-sentence: 25,
+  closing: 22
 }

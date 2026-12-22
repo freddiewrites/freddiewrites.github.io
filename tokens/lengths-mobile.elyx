@@ -1,23 +1,30 @@
 import "tokens/lengths.elyx" as base
 
-// Phone widths (480px and below), from the max-width media queries in _sass.
+// Values at a 390px phone, from the clamp() minimums and vw values in _sass.
 @context(media="mobile")
 __file__
 
 export mobileSizes = tokens : base.sizes {
   screen-width: 390,
-  // Images fill the 358px text column on phones.
-  breakout-width: 358,
-  image-max: 358,
-  portrait-width: 280,
-  logo-size: 34
+  screen-height: 844,
+  // Images and list details fill the sheet's text column.
+  image-max: 304,
+  details-width: 304,
+  home-mark-size: 60
 }
 
 export mobileInsets = tokens : base.insets {
-  screen-gutter: 0,
-  frame-padding: 16,
-  main-padding: 16,
-  main-bottom: 64,
-  panel-padding: 24,
-  nav-gap: 12
+  card-padding-x: 23,
+  card-padding-y: 36,
+  card-gap: 24,
+  years-gap: 24,
+  sheet-margin: 20,
+  sheet-padding-x: 23,
+  sheet-padding-y: 40,
+  sheet-gap: 32,
+  header-gap: 20,
+  sheet-closing-gap: 44,
+  sheet-page-bottom: 36,
+  footer-mark-gap: 4,
+  home-mark-gap: 6
 }

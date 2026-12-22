@@ -2,26 +2,32 @@ import "tokens/colors.elyx" as colorTokens
 import "tokens/lengths.elyx" as lengthTokens
 import "tokens/typography.elyx" as typeTokens
 
-// A labeled, empty input from the newsletter form.
+// An empty field in the newsletter sentence: a line to write on, with a faint
+// placeholder. The 8px on the left stands in for the space before it.
 export textField = frame {
-  width: 240px,
+  left: 0px,
+  top: 0px,
+  width: 260px,
   height: .auto,
-  layout: {direction: .column, item-gap: 4px},
-  children: [fieldLabel, inputBox],
+  layout: {stack: {direction: .column}},
+  padding-left: lengthTokens.spacing.space-xs,
+  children: fieldLine,
 
-  fieldLabel = text {
-    fill: colorTokens.colors.text-muted,
-    contents: "Email",
-    font-size: typeTokens.fontSizes.label,
-    font-family: typeTokens.fonts.font-ui,
-    line-height: typeTokens.lineHeights.body
-  }
-
-  inputBox = frame {
+  fieldLine = frame {
     width: 100%,
-    height: 51px,
-    fill: colorTokens.colors.bg-color,
-    border: colorTokens.colors.input-border,
-    corner-radius: lengthTokens.radii.radius-sm
+    height: 50px,
+    layout: {stack: {justify-content: .center, align-items: .center}},
+    border: {color: colorTokens.colors.card-text, width: 3px, sides: .bottom},
+    children: placeholder,
+
+    placeholder = text {
+      fill: colorTokens.colors.card-placeholder,
+      contents: "first name",
+      font-size: typeTokens.fontSizes.sentence,
+      font-family: typeTokens.fonts.font-body,
+      font-style: "Bold Italic",
+      line-height: typeTokens.lineHeights.heading,
+      letter-spacing: -0.8%
+    }
   }
 }

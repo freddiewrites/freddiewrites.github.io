@@ -3,7 +3,7 @@ import "tokens/lengths.elyx" as lengthTokens
 import "tokens/typography.elyx" as typeTokens
 import "controls/text-styles.elyx" as textStyles
 
-// A bulleted list item. The plum marker hangs in the 24px list indent.
+// A bulleted list item. The muted marker hangs in the 24px list indent.
 // itemContent is a slot: swap itemText for a plain text layer when the item needs inline styles.
 @variants(numberedListItem)
 export listItem = frame {
@@ -20,7 +20,7 @@ export listItem = frame {
     top: 0px,
     width: 18px,
     ignore-stack: .true,
-    fill: colorTokens.colors.link-color,
+    fill: colorTokens.colors.text-muted,
     contents: "•",
     font-size: typeTokens.fontSizes.body,
     font-family: typeTokens.fonts.font-body,

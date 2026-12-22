@@ -1,534 +1,217 @@
+import "tokens/colors.elyx" as colorTokens
 import "tokens/lengths.elyx" as lengthTokens
+import "tokens/typography.elyx" as typeTokens
 import "blocks/page-layout.elyx" as layouts
-import "controls/nav-link.elyx" as navLinks
-import "blocks/site-footer.elyx" as footer
-import "controls/text-styles.elyx" as textStyles
-import "blocks/archive-year.elyx" as archives
-import "controls/post-card.elyx" as postCards
 
-// The Posts archive (posts.md) in _layouts/page.html: every visible post, grouped by year.
+// The Posts archive (posts.md): every visible post, one sentence per year
+// (_includes/post-archive.html).
 // Four boards: desktop light, desktop dark, mobile light and mobile dark.
 @variants(postsDark, postsMobile)
-export posts = frame : layouts.pageLayout {
+export posts = frame : layouts.cardLayout {
   left: 0px,
   top: 0px,
 
   main {
-    overrides: [insert(pageContent, after = .nil)]
+    overrides: [
+      insert(sentence, after = .nil),
+      insert(years, after = sentence)
+    ]
   }
 
-  siteHeader {
-    navGroup {
-      @with-variant(navLinks.activeNavLink)
-      postsLink {
-        left: .nil,
-        top: .nil
-      }
-    }
+  sentence = text {
+    width: 100%,
+    fill: colorTokens.colors.card-text,
+    subrange: {range: [4, 20], font-style: "Bold Italic", underline: .single},
+    contents: "I’m Freddie Harrison, and I’ve written 24 posts here since 2015.",
+    font-size: typeTokens.fontSizes.sentence,
+    font-family: typeTokens.fonts.font-body,
+    font-style: "Medium",
+    line-height: typeTokens.lineHeights.sentence,
+    letter-spacing: -0.8%,
+    align: .center
   }
 
-  pageContent = frame {
+  years = frame {
     width: 100%,
     height: .auto,
+    max-width: lengthTokens.sizes.closing-width,
     layout: {
-      stack: {direction: .column, item-gap: lengthTokens.spacing.space-md}
+      stack: {direction: .column, item-gap: lengthTokens.insets.years-gap}
     },
-    children: [pageTitle, archive],
+    padding-top: lengthTokens.spacing.space-sm,
+    children: [
+      year2026,
+      year2025,
+      year2021,
+      year2020,
+      year2019,
+      year2018,
+      year2017,
+      year2016,
+      year2015,
+      ending
+    ],
 
-    pageTitle = text : textStyles.heading1 {
+    year2026 = text {
       width: 100%,
-      contents: "Posts"
+      fill: colorTokens.colors.card-text,
+      subrange: [
+        {range: [17, 37], font-style: "Bold Italic", underline: .single},
+        {range: [42, 65], font-style: "Bold Italic", underline: .single}
+      ],
+      contents: "In 2026, I wrote Invisible Shopfronts and The Inattention Economy.",
+      font-size: typeTokens.fontSizes.closing,
+      font-family: typeTokens.fonts.font-body,
+      font-style: "Medium",
+      line-height: typeTokens.lineHeights.closing,
+      align: .center
     }
 
-    archive = frame {
+    year2025 = text {
+      width: 100%,
+      fill: colorTokens.colors.card-text,
+      subrange: {range: [22, 26], font-style: "Bold Italic", underline: .single},
+      contents: "In 2025, I wrote just 2024.",
+      font-size: typeTokens.fontSizes.closing,
+      font-family: typeTokens.fonts.font-body,
+      font-style: "Medium",
+      line-height: typeTokens.lineHeights.closing,
+      align: .center
+    }
+
+    year2021 = text {
+      width: 100%,
+      fill: colorTokens.colors.card-text,
+      subrange: [
+        {range: [17, 35], font-style: "Bold Italic", underline: .single},
+        {range: [40, 67], font-style: "Bold Italic", underline: .single}
+      ],
+      contents: "In 2021, I wrote My news media diet and Making social media painful.",
+      font-size: typeTokens.fontSizes.closing,
+      font-family: typeTokens.fonts.font-body,
+      font-style: "Medium",
+      line-height: typeTokens.lineHeights.closing,
+      align: .center
+    }
+
+    year2020 = text {
+      width: 100%,
+      fill: colorTokens.colors.card-text,
+      subrange: [
+        {range: [17, 37], font-style: "Bold Italic", underline: .single},
+        {range: [42, 44], font-style: "Bold Italic", underline: .single}
+      ],
+      contents: "In 2020, I wrote Books I read in 2019 and 30.",
+      font-size: typeTokens.fontSizes.closing,
+      font-family: typeTokens.fonts.font-body,
+      font-style: "Medium",
+      line-height: typeTokens.lineHeights.closing,
+      align: .center
+    }
+
+    year2019 = text {
+      width: 100%,
+      fill: colorTokens.colors.card-text,
+      subrange: [
+        {range: [17, 40], font-style: "Bold Italic", underline: .single},
+        {range: [42, 86], font-style: "Bold Italic", underline: .single},
+        {range: [88, 100], font-style: "Bold Italic", underline: .single},
+        {range: [106, 128], font-style: "Bold Italic", underline: .single}
+      ],
+      contents: "In 2019, I wrote Write shorter sentences, A pricing model for freelancers and agencies, Hello Sketch, and The everything machine.",
+      font-size: typeTokens.fontSizes.closing,
+      font-family: typeTokens.fonts.font-body,
+      font-style: "Medium",
+      line-height: typeTokens.lineHeights.closing,
+      align: .center
+    }
+
+    year2018 = text {
+      width: 100%,
+      fill: colorTokens.colors.card-text,
+      subrange: [
+        {range: [17, 48], font-style: "Bold Italic", underline: .single},
+        {range: [50, 70], font-style: "Bold Italic", underline: .single},
+        {range: [72, 100], font-style: "Bold Italic", underline: .single},
+        {range: [106, 135], font-style: "Bold Italic", underline: .single}
+      ],
+      contents: "In 2018, I wrote Apps that make my iPhone better, The big green button, Apps that make my Mac better, and How to spot the passive voice.",
+      font-size: typeTokens.fontSizes.closing,
+      font-family: typeTokens.fonts.font-body,
+      font-style: "Medium",
+      line-height: typeTokens.lineHeights.closing,
+      align: .center
+    }
+
+    year2017 = text {
+      width: 100%,
+      fill: colorTokens.colors.card-text,
+      subrange: [
+        {range: [17, 31], font-style: "Bold Italic", underline: .single},
+        {range: [33, 64], font-style: "Bold Italic", underline: .single},
+        {range: [66, 122], font-style: "Bold Italic", underline: .single},
+        {range: [128, 169], font-style: "Bold Italic", underline: .single}
+      ],
+      contents: "In 2017, I wrote Hello Sideshow, Helping Sketch find their voice, Writing for one of the web’s most respected publications, and Writing the book on perfect presentations.",
+      font-size: typeTokens.fontSizes.closing,
+      font-family: typeTokens.fonts.font-body,
+      font-style: "Medium",
+      line-height: typeTokens.lineHeights.closing,
+      align: .center
+    }
+
+    year2016 = text {
+      width: 100%,
+      fill: colorTokens.colors.card-text,
+      subrange: [
+        {range: [17, 53], font-style: "Bold Italic", underline: .single},
+        {range: [55, 96], font-style: "Bold Italic", underline: .single},
+        {range: [102, 139], font-style: "Bold Italic", underline: .single}
+      ],
+      contents: "In 2016, I wrote Creating a new magazine from scratch, Seven freelancing tips that worked for me, and Writing great app store release notes.",
+      font-size: typeTokens.fontSizes.closing,
+      font-family: typeTokens.fonts.font-body,
+      font-style: "Medium",
+      line-height: typeTokens.lineHeights.closing,
+      align: .center
+    }
+
+    year2015 = text {
+      width: 100%,
+      fill: colorTokens.colors.card-text,
+      subrange: [
+        {range: [17, 39], font-style: "Bold Italic", underline: .single},
+        {range: [44, 101], font-style: "Bold Italic", underline: .single}
+      ],
+      contents: "In 2015, I wrote The ad that ate itself and App is performing a database migration, please be patient.",
+      font-size: typeTokens.fontSizes.closing,
+      font-family: typeTokens.fonts.font-body,
+      font-style: "Medium",
+      line-height: typeTokens.lineHeights.closing,
+      align: .center
+    }
+
+    // 1em more space above the last line.
+    ending = frame {
       width: 100%,
       height: .auto,
-      layout: {
-        stack: {direction: .column, item-gap: lengthTokens.spacing.space-lg}
-      },
-      children: [
-        year2026,
-        year2025,
-        year2021,
-        year2020,
-        year2019,
-        year2018,
-        year2017,
-        year2016,
-        year2015
-      ],
+      layout: {stack: {direction: .column}},
+      padding-top: typeTokens.fontSizes.closing,
+      children: wayBack,
 
-      year2026 = frame : archives.archiveYear {
+      wayBack = text {
         width: 100%,
-
-        yearPosts {
-          overrides: [
-            insert(invisibleShopfronts2026, after = .nil),
-            insert(theInattentionEconomy2026, after = invisibleShopfronts2026),
-            remove(archives.archiveYear.yearPosts.examplePost)
-          ]
-        }
-
-        invisibleShopfronts2026 = frame : postCards.postCard {
-          width: 100%,
-          padding-left: 73px,
-
-          postDate {
-            width: 57px,
-            contents: "03 Oct"
-          }
-
-          postTitle {
-            contents: "Invisible Shopfronts"
-          }
-        }
-
-        theInattentionEconomy2026 = frame : postCards.postCard {
-          width: 100%,
-          padding-left: 73px,
-
-          postDate {
-            width: 57px,
-            contents: "28 Sep"
-          }
-
-          postTitle {
-            contents: "The Inattention Economy"
-          }
-        }
-      }
-
-      year2025 = frame : archives.archiveYear {
-        width: 100%,
-
-        yearPosts {
-          overrides: [
-            insert(post20242025, after = .nil),
-            remove(archives.archiveYear.yearPosts.examplePost)
-          ]
-        }
-
-        yearLabel {
-          contents: "2025"
-        }
-
-        post20242025 = frame : postCards.postCard {
-          width: 100%,
-          padding-left: 73px,
-
-          postDate {
-            width: 57px,
-            contents: "17 Apr"
-          }
-
-          postTitle {
-            contents: "2024"
-          }
-        }
-      }
-
-      year2021 = frame : archives.archiveYear {
-        width: 100%,
-
-        yearPosts {
-          overrides: [
-            insert(myNewsMediaDiet2021, after = .nil),
-            insert(makingSocialMediaPainful2021, after = myNewsMediaDiet2021),
-            remove(archives.archiveYear.yearPosts.examplePost)
-          ]
-        }
-
-        yearLabel {
-          contents: "2021"
-        }
-
-        myNewsMediaDiet2021 = frame : postCards.postCard {
-          width: 100%,
-          padding-left: 73px,
-
-          postDate {
-            width: 57px,
-            contents: "16 Apr"
-          }
-
-          postTitle {
-            contents: "My news media diet"
-          }
-        }
-
-        makingSocialMediaPainful2021 = frame : postCards.postCard {
-          width: 100%,
-          padding-left: 73px,
-
-          postDate {
-            width: 57px,
-            contents: "03 Apr"
-          }
-
-          postTitle {
-            contents: "Making social media painful"
-          }
-        }
-      }
-
-      year2020 = frame : archives.archiveYear {
-        width: 100%,
-
-        yearPosts {
-          overrides: [
-            insert(booksIReadIn2020, after = .nil),
-            insert(post302020, after = booksIReadIn2020),
-            remove(archives.archiveYear.yearPosts.examplePost)
-          ]
-        }
-
-        yearLabel {
-          contents: "2020"
-        }
-
-        booksIReadIn2020 = frame : postCards.postCard {
-          width: 100%,
-          padding-left: 73px,
-
-          postDate {
-            width: 57px,
-            contents: "25 Jan"
-          }
-
-          postTitle {
-            contents: "Books I read in 2019"
-          }
-        }
-
-        post302020 = frame : postCards.postCard {
-          width: 100%,
-          padding-left: 73px,
-
-          postDate {
-            width: 57px,
-            contents: "05 Jan"
-          }
-
-          postTitle {
-            contents: "30"
-          }
-        }
-      }
-
-      year2019 = frame : archives.archiveYear {
-        width: 100%,
-
-        yearPosts {
-          overrides: [
-            insert(writeShorterSentences2019, after = .nil),
-            insert(aPricingModelFor2019, after = writeShorterSentences2019),
-            insert(helloSketch2019, after = aPricingModelFor2019),
-            insert(theEverythingMachine2019, after = helloSketch2019),
-            remove(archives.archiveYear.yearPosts.examplePost)
-          ]
-        }
-
-        yearLabel {
-          contents: "2019"
-        }
-
-        writeShorterSentences2019 = frame : postCards.postCard {
-          width: 100%,
-          padding-left: 73px,
-
-          postDate {
-            width: 57px,
-            contents: "23 Sep"
-          }
-
-          postTitle {
-            contents: "Write shorter sentences"
-          }
-        }
-
-        aPricingModelFor2019 = frame : postCards.postCard {
-          width: 100%,
-          padding-left: 73px,
-
-          postDate {
-            width: 57px,
-            contents: "17 Apr"
-          }
-
-          postTitle {
-            contents: "A pricing model for freelancers and agencies"
-          }
-        }
-
-        helloSketch2019 = frame : postCards.postCard {
-          width: 100%,
-          padding-left: 73px,
-
-          postDate {
-            width: 57px,
-            contents: "01 Apr"
-          }
-
-          postTitle {
-            contents: "Hello Sketch"
-          }
-        }
-
-        theEverythingMachine2019 = frame : postCards.postCard {
-          width: 100%,
-          padding-left: 73px,
-
-          postDate {
-            width: 57px,
-            contents: "04 Jan"
-          }
-
-          postTitle {
-            contents: "The everything machine"
-          }
-        }
-      }
-
-      year2018 = frame : archives.archiveYear {
-        width: 100%,
-
-        yearPosts {
-          overrides: [
-            insert(appsThatMakeMy2018, after = .nil),
-            insert(howToSpotThe2018, after = appsThatMakeMy2018),
-            insert(theBigGreenButton2018, after = howToSpotThe2018),
-            remove(archives.archiveYear.yearPosts.examplePost)
-          ]
-        }
-
-        yearLabel {
-          contents: "2018"
-        }
-
-        theBigGreenButton2018 = frame : postCards.postCard {
-          width: 100%,
-          padding-left: 73px,
-
-          postDate {
-            width: 57px,
-            contents: "25 Sep"
-          }
-
-          postTitle {
-            contents: "The big green button"
-          }
-        }
-
-        appsThatMakeMy2018 = frame : postCards.postCard {
-          width: 100%,
-          padding-left: 73px,
-
-          postDate {
-            width: 57px,
-            contents: "22 Sep"
-          }
-
-          postTitle {
-            contents: "Apps that make my Mac better"
-          }
-        }
-
-        howToSpotThe2018 = frame : postCards.postCard {
-          width: 100%,
-          padding-left: 73px,
-
-          postDate {
-            width: 57px,
-            contents: "16 Sep"
-          }
-
-          postTitle {
-            contents: "How to spot the passive voice"
-          }
-        }
-      }
-
-      year2017 = frame : archives.archiveYear {
-        width: 100%,
-
-        yearPosts {
-          overrides: [
-            insert(helloSideshow2017, after = .nil),
-            insert(helpingSketchFindTheir2017, after = helloSideshow2017),
-            insert(writingForOneOf2017, after = helpingSketchFindTheir2017),
-            insert(writingTheBookOn2017, after = writingForOneOf2017),
-            remove(archives.archiveYear.yearPosts.examplePost)
-          ]
-        }
-
-        yearLabel {
-          contents: "2017"
-        }
-
-        helloSideshow2017 = frame : postCards.postCard {
-          width: 100%,
-          padding-left: 73px,
-
-          postDate {
-            width: 57px,
-            contents: "17 Jul"
-          }
-
-          postTitle {
-            contents: "Hello Sideshow"
-          }
-        }
-
-        helpingSketchFindTheir2017 = frame : postCards.postCard {
-          width: 100%,
-          padding-left: 73px,
-
-          postDate {
-            width: 57px,
-            contents: "20 Jun"
-          }
-
-          postTitle {
-            contents: "Helping Sketch find their voice"
-          }
-        }
-
-        writingForOneOf2017 = frame : postCards.postCard {
-          width: 100%,
-          padding-left: 73px,
-
-          postDate {
-            width: 57px,
-            contents: "17 Mar"
-          }
-
-          postTitle {
-            contents: "Writing for one of the web’s most respected publications"
-          }
-        }
-
-        writingTheBookOn2017 = frame : postCards.postCard {
-          width: 100%,
-          padding-left: 73px,
-
-          postDate {
-            width: 57px,
-            contents: "03 Jan"
-          }
-
-          postTitle {
-            contents: "Writing the book on perfect presentations"
-          }
-        }
-      }
-
-      year2016 = frame : archives.archiveYear {
-        width: 100%,
-
-        yearPosts {
-          overrides: [
-            insert(creatingANewMagazine2016, after = .nil),
-            insert(
-              sevenFreelancingTipsThat2016,
-              after = creatingANewMagazine2016
-            ),
-            insert(
-              writingGreatAppStore2016,
-              after = sevenFreelancingTipsThat2016
-            ),
-            remove(archives.archiveYear.yearPosts.examplePost)
-          ]
-        }
-
-        yearLabel {
-          contents: "2016"
-        }
-
-        creatingANewMagazine2016 = frame : postCards.postCard {
-          width: 100%,
-          padding-left: 73px,
-
-          postDate {
-            width: 57px,
-            contents: "12 Nov"
-          }
-
-          postTitle {
-            contents: "Creating a new magazine from scratch"
-          }
-        }
-
-        sevenFreelancingTipsThat2016 = frame : postCards.postCard {
-          width: 100%,
-          padding-left: 73px,
-
-          postDate {
-            width: 57px,
-            contents: "01 Oct"
-          }
-
-          postTitle {
-            contents: "Seven freelancing tips that worked for me"
-          }
-        }
-
-        writingGreatAppStore2016 = frame : postCards.postCard {
-          width: 100%,
-          padding-left: 73px,
-
-          postDate {
-            width: 57px,
-            contents: "15 Apr"
-          }
-
-          postTitle {
-            contents: "Writing great app store release notes"
-          }
-        }
-      }
-
-      year2015 = frame : archives.archiveYear {
-        width: 100%,
-
-        yearPosts {
-          overrides: [
-            insert(theAdThatAte2015, after = .nil),
-            insert(appIsPerformingA2015, after = theAdThatAte2015),
-            remove(archives.archiveYear.yearPosts.examplePost)
-          ]
-        }
-
-        yearLabel {
-          contents: "2015"
-        }
-
-        theAdThatAte2015 = frame : postCards.postCard {
-          width: 100%,
-          padding-left: 73px,
-
-          postDate {
-            width: 57px,
-            contents: "06 Nov"
-          }
-
-          postTitle {
-            contents: "The ad that ate itself"
-          }
-        }
-
-        appIsPerformingA2015 = frame : postCards.postCard {
-          width: 100%,
-          padding-left: 73px,
-
-          postDate {
-            width: 57px,
-            contents: "24 Oct"
-          }
-
-          postTitle {
-            contents: "App is performing a database migration, please be patient"
-          }
-        }
+        fill: colorTokens.colors.card-text,
+        subrange: [
+          {range: [32, 49], font-style: "Bold Italic", underline: .single},
+          {range: [57, 74], font-style: "Bold Italic", underline: .single}
+        ],
+        contents: "That’s all of them. You can get new ones by email, or go back to the start.",
+        font-size: typeTokens.fontSizes.closing,
+        font-family: typeTokens.fonts.font-body,
+        font-style: "Medium",
+        line-height: typeTokens.lineHeights.closing,
+        align: .center
       }
     }
   }
@@ -545,46 +228,7 @@ postsDark = frame : posts {
 postsMobile = frame : posts {
   left: 2248px,
   top: 0px,
-  width: 390px,
-
-  @with-variant(footer.mobileSiteFooter)
-  siteFooter {
-    left: .nil,
-    top: .nil
-  }
-
-  main {
-    pageContent {
-      archive {
-        @with-variant(archives.mobileArchiveYear)
-        year2015 {}
-
-        @with-variant(archives.mobileArchiveYear)
-        year2016 {}
-
-        @with-variant(archives.mobileArchiveYear)
-        year2017 {}
-
-        @with-variant(archives.mobileArchiveYear)
-        year2018 {}
-
-        @with-variant(archives.mobileArchiveYear)
-        year2019 {}
-
-        @with-variant(archives.mobileArchiveYear)
-        year2020 {}
-
-        @with-variant(archives.mobileArchiveYear)
-        year2021 {}
-
-        @with-variant(archives.mobileArchiveYear)
-        year2025 {}
-
-        @with-variant(archives.mobileArchiveYear)
-        year2026 {}
-      }
-    }
-  }
+  width: 390px
 }
 
 @context(media="mobile", theme="dark")

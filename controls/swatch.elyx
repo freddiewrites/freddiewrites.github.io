@@ -11,23 +11,22 @@ export swatch = frame {
   chip = frame {
     width: 100%,
     height: 64px,
-    fill: colorTokens.colors.bg-color,
-    border: colorTokens.colors.border-color,
-    corner-radius: 6px
+    fill: colorTokens.colors.card-color,
+    border: colorTokens.colors.border-color
   }
 
   tokenName = text {
     fill: colorTokens.colors.text-color,
-    contents: "bg-color",
+    contents: "card-color",
     font-size: typeTokens.fontSizes.label,
-    font-family: typeTokens.fonts.font-ui,
-    font-style: "SemiBold"
+    font-family: typeTokens.fonts.font-body,
+    font-style: "Bold"
   }
 
   tokenValue = text {
     fill: colorTokens.colors.text-muted,
-    contents: "#F8F6F1",
+    contents: "#F5CB35",
     font-size: typeTokens.fontSizes.label,
-    font-family: typeTokens.fonts.font-ui
+    font-family: typeTokens.fonts.font-body
   }
 }

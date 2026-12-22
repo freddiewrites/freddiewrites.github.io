@@ -1,38 +1,107 @@
 import "tokens/colors.elyx" as colorTokens
 import "tokens/lengths.elyx" as lengthTokens
-import "blocks/site-header.elyx" as header
-import "blocks/site-footer.elyx" as footer
+import "controls/fh-mark.elyx" as marks
 
-// The shell from _layouts/default.html: header, the main text column and footer.
+// The two page shells. The card fills every page (_layouts/default.html).
+// The site also gives the light card a fine paper grain and slightly embossed text.
+
+// Short pages: text straight on the card, with the fh mark below it.
 // Screens insert their content into the main slot.
-export pageLayout = frame {
+export cardLayout = frame {
+  left: 0px,
+  top: 0px,
   width: lengthTokens.sizes.screen-width,
   height: .auto,
-  layout: {direction: .column},
-  fill: colorTokens.colors.bg-color,
-  padding: [0px, lengthTokens.insets.screen-gutter],
-  children: [siteHeader, main, siteFooter],
+  layout: {
+    stack: {
+      direction: .column,
+      justify-content: .center,
+      align-items: .center,
+      item-gap: lengthTokens.insets.card-gap
+    }
+  },
+  fill: colorTokens.colors.card-color,
+  padding: [lengthTokens.insets.card-padding-y, lengthTokens.insets.card-padding-x],
+  children: [main, footerMark],
 
-  siteHeader = frame : header.siteHeader {
-    width: 100%
-  }
-
-  // The text column sits on the left edge of the nav and footer.
   main = frame {
     width: 100%,
     height: .auto,
-    max-width: lengthTokens.sizes.content-width,
-    layout: {direction: .column},
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: lengthTokens.insets.card-gap
+      }
+    },
     overflow: .visible,
-    slot: .true,
-    padding: [
-      lengthTokens.insets.main-padding,
-      lengthTokens.insets.frame-padding,
-      lengthTokens.insets.main-bottom
-    ]
+    slot: .true
   }
 
-  siteFooter = frame : footer.siteFooter {
-    width: 100%
+  footerMark = frame : marks.fhMark {}
+}
+
+// Longer pages: text on an off-white sheet, with the card as a frame around it.
+// Screens insert their content into the sheet slot, and the line under it into
+// the closing slot.
+export sheetLayout = frame {
+  left: 1124px,
+  top: 0px,
+  width: lengthTokens.sizes.screen-width,
+  height: .auto,
+  layout: {
+    stack: {
+      direction: .column,
+      align-items: .center,
+      item-gap: lengthTokens.insets.card-gap
+    }
+  },
+  fill: colorTokens.colors.card-color,
+  padding: [
+    lengthTokens.insets.sheet-margin,
+    lengthTokens.insets.sheet-margin,
+    lengthTokens.insets.sheet-page-bottom
+  ],
+  children: [main, footerMark],
+
+  main = frame {
+    width: 100%,
+    height: .auto,
+    layout: {
+      stack: {
+        direction: .column,
+        align-items: .center,
+        item-gap: lengthTokens.insets.sheet-closing-gap
+      }
+    },
+    children: [sheet, closing],
+
+    sheet = frame {
+      width: 100%,
+      height: .auto,
+      layout: {
+        stack: {
+          direction: .column,
+          align-items: .center,
+          item-gap: lengthTokens.insets.sheet-gap
+        }
+      },
+      fill: colorTokens.colors.sheet-color,
+      slot: .true,
+      padding: [
+        lengthTokens.insets.sheet-padding-y,
+        lengthTokens.insets.sheet-padding-x
+      ]
+    }
+
+    closing = frame {
+      width: 100%,
+      height: .auto,
+      max-width: lengthTokens.sizes.closing-width,
+      layout: {stack: {direction: .column}},
+      slot: .true
+    }
   }
+
+  footerMark = frame : marks.fhMark {}
 }

@@ -2,16 +2,19 @@ import "tokens/lengths.elyx" as lengthTokens
 import "tokens/typography.elyx" as typeTokens
 import "controls/text-styles.elyx" as textStyles
 
-// Post and page sections. A heading sits 16px above its body, and body
-// blocks are 24px apart (the paragraph margin). Sections are meant to sit in
-// a column with 24px gaps, so the extra space above each heading is padding.
-// An h2 section. Put these 64px apart (h2 margin-top in post content).
+// Post and page sections. A heading sits 12px above its body, and body
+// blocks are 21px apart (the paragraph margin). Subsections are meant to sit in
+// a column with 21px gaps, so the extra space above each heading is padding.
+// An h2 section. Put these 55px apart (section-gap).
 export proseSection = frame {
   left: 0px,
   top: 0px,
-  width: 636px,
+  width: 612px,
   height: .auto,
-  layout: {stack: {direction: .column, item-gap: lengthTokens.spacing.space-sm}},
+  layout: {
+    stack: {direction: .column, item-gap: lengthTokens.textGaps.heading-gap}
+  },
+  overflow: .visible,
   children: [sectionHeading, sectionBody],
 
   sectionHeading = text : textStyles.heading2 {
@@ -22,8 +25,9 @@ export proseSection = frame {
     width: 100%,
     height: .auto,
     layout: {
-      stack: {direction: .column, item-gap: lengthTokens.spacing.space-md}
+      stack: {direction: .column, item-gap: lengthTokens.textGaps.paragraph-gap}
     },
+    overflow: .visible,
     slot: .true,
     children: sectionText,
 
@@ -34,15 +38,18 @@ export proseSection = frame {
   }
 }
 
-// An h3 subsection: 48px above the heading (24px gap + 24px padding).
+// An h3 subsection: 50px above the heading (21px gap + 29px padding).
 @variants(minorSubsection)
 export proseSubsection = frame {
   left: 0px,
   top: 200px,
-  width: 636px,
+  width: 612px,
   height: .auto,
-  layout: {stack: {direction: .column, item-gap: lengthTokens.spacing.space-sm}},
-  padding-top: lengthTokens.spacing.space-md,
+  layout: {
+    stack: {direction: .column, item-gap: lengthTokens.textGaps.heading-gap}
+  },
+  overflow: .visible,
+  padding-top: 29px,
   children: [subsectionHeading, subsectionBody],
 
   subsectionHeading = text : textStyles.heading3 {
@@ -53,8 +60,9 @@ export proseSubsection = frame {
     width: 100%,
     height: .auto,
     layout: {
-      stack: {direction: .column, item-gap: lengthTokens.spacing.space-md}
+      stack: {direction: .column, item-gap: lengthTokens.textGaps.paragraph-gap}
     },
+    overflow: .visible,
     slot: .true,
     children: subsectionText,
 
@@ -65,11 +73,13 @@ export proseSubsection = frame {
   }
 }
 
-// An h4 to h6 subsection: 32px above the heading (24px gap + 8px padding).
+// An h4 to h6 subsection: about 36px above the heading (21px gap + 15px
+// padding), and a tighter 8px below it.
 export minorSubsection = frame : proseSubsection {
   left: 0px,
   top: 400px,
-  padding-top: lengthTokens.spacing.space-xs,
+  layout.stack.item-gap: lengthTokens.spacing.space-xs,
+  padding-top: 15px,
 
   subsectionHeading {
     font-size: typeTokens.fontSizes.h4

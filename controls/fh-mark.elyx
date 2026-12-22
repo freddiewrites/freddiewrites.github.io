@@ -1,0 +1,37 @@
+import "tokens/colors.elyx" as colorTokens
+import "tokens/lengths.elyx" as lengthTokens
+import "resources/icons/fh-logo.svg" as fhLogo
+
+// The round fh mark. This one sits below the text on every page except the
+// homepage and links back to it (_includes/footer.html).
+// The site also gives it a pale 1px lower edge, so it looks pressed into the card.
+@variants(homeMark)
+export fhMark = frame {
+  left: 0px,
+  top: 0px,
+  width: .auto,
+  height: .auto,
+  layout: {stack: {direction: .column}},
+  overflow: .visible,
+  padding: [lengthTokens.insets.footer-mark-gap, 0px, 0px],
+  children: markLogo,
+
+  markLogo = asset {
+    width: lengthTokens.sizes.mark-size,
+    height: lengthTokens.sizes.mark-size,
+    fill: colorTokens.colors.card-text,
+    contents: fhLogo
+  }
+}
+
+// The larger mark above the homepage sentence (_layouts/home.html).
+export homeMark = frame : fhMark {
+  left: 0px,
+  top: 96px,
+  padding: [0px, 0px, lengthTokens.insets.home-mark-gap],
+
+  markLogo {
+    width: lengthTokens.sizes.home-mark-size,
+    height: lengthTokens.sizes.home-mark-size
+  }
+}
