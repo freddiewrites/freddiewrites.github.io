@@ -25,6 +25,7 @@ Freddie is a writer and marketer learning to code. Explain what you changed and 
 | `assets/js/email.js` | Adds the address to email links when someone uses them |
 | `_plugins/` | `hero_images.rb` (hero size and srcset), `og_cards.rb` (preview card list) |
 | `scripts/og_cards.py` | Draws preview cards after the build (Python + Pillow) |
+| `favicon.svg`, `favicon.png`, `apple-touch-icon.png` | Tab icon (swaps with light and dark mode), its backup for older browsers, and the phone home screen icon, which needs a solid background |
 | `uploads/YYYY/MM/` | Post images, with optional `-960` copies for small screens |
 
 ## Build and check
