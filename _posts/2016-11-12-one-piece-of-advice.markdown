@@ -31,7 +31,7 @@ I worked closely with photographer and AUB alumnus [Bill Bradshaw](https://www.b
 
 With copy for the magazine coming in from around 15 contributors, I edited every piece to ensure the overall tone and flow of the editorial was coherent, while retaining the individual voices throughout.
 
-I was also incredibly fortunate to contribute one of the magazine’s larger features — an in-depth interview with legendary architect [Sir Peter Cook](http://www.crab-studio.com/peter-cook.html).
+I was also incredibly fortunate to contribute one of the magazine’s larger features — an in-depth interview with legendary architect Sir Peter Cook.
 
 The whole project, from concept to completion, took around three months.
 
