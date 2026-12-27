@@ -3,7 +3,7 @@
   --card-color: #F5CB35;            /* business card yellow */
   --card-text: #1D1A10;             /* near-black ink */
   --logo-color: var(--card-text);   /* the round fh mark */
-  --card-grain: url("/assets/images/card-grain.png");
+  --card-grain: url("/assets/images/card-grain.webp");
   --card-emboss: 0 1px 0 rgba(255, 255, 255, 0.38);  /* pale lower edge, like pressed type */
   --card-border: rgba(29, 26, 16, 0.25);
   --card-error: #7A1A10;            /* dark red for form errors */
@@ -45,7 +45,7 @@
   --divider-gap: clamp(28px, 3vw, 40px);  /* above and below the short dividers */
 
   /* Typography */
-  --font-body: "FH Serif", Georgia, "Times New Roman", serif;
+  --font-body: "FH Serif", "FH Georgia", "FH Noto", Georgia, "Times New Roman", serif;
   --font-code: "SF Mono", "Monaco", "Inconsolata", "Fira Code", monospace;
   --text-body: clamp(1.125rem, 1.6vw, 1.3125rem);
   --text-note: clamp(1.125rem, 1.55vw, 1.25rem);

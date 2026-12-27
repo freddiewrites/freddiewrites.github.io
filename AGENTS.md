@@ -17,16 +17,18 @@ Freddie is a writer and marketer learning to code. Explain what you changed and 
 | `index.markdown` | Homepage sentence (layout `home`). Post titles and counts fill in through Liquid |
 | `about.markdown`, `posts.md`, `now.md`, `404.md`, `newsletter.html` | Pages |
 | `feed.xml`, `feed.json` | Hand-written Liquid feeds, not a plugin |
+| `llms.txt` | Guide to the site for AI tools, filled in through Liquid |
 | `_layouts/` | `default` wraps everything; `home`, `post`, `page`, `tag`, `now` extend it |
 | `_includes/` | Footer mark, post lists, newsletter form, email link, logo SVG |
 | `_sass/` | `_variables.scss` (colors, spacing, fonts, dark mode), `_base`, `_layout`, `_components` |
 | `assets/css/main.scss` | Entry point that pulls in the partials |
 | `assets/js/newsletter.js` | Form validation for the newsletter |
 | `assets/js/email.js` | Adds the address to email links when someone uses them |
-| `_plugins/` | `hero_images.rb` (hero size and srcset), `og_cards.rb` (preview card list) |
+| `_plugins/` | `hero_images.rb` (hero size, alt and srcset), `og_cards.rb` (preview card list), `topic_pages.rb` (search titles for `/tags/` pages, from `topics` in `_config.yml`) |
 | `scripts/og_cards.py` | Draws preview cards after the build (Python + Pillow) |
+| `scripts/webp.py` | Makes WebP copies of photos in `uploads/`. Run by hand after adding one |
 | `favicon.svg`, `favicon.png`, `apple-touch-icon.png` | Tab icon (swaps with light and dark mode), its backup for older browsers, and the phone home screen icon, which needs a solid background |
-| `uploads/YYYY/MM/` | Post images, with optional `-960` copies for small screens |
+| `uploads/YYYY/MM/` | Post images, with WebP copies (`photo.webp`, `photo-960.webp`) |
 
 ## Build and check
 
@@ -48,12 +50,14 @@ JEKYLL_ENV=production bundle exec ruby -e 'load Gem.bin_path("jekyll","jekyll")'
 
 - **Card and sheet.** The body is the yellow “card”. Short pages use layout `default` and put a `.sentence` straight on it. Longer ones (`post`, `page`, `now`) and `newsletter.html` wrap their text in `.sheet` and follow it with a `.closing` line. There’s no menu: links inside the sentences are the navigation, so every page needs a way back to `/`.
 - **The fh mark** sits above the sentence on the homepage (`home.html`) and below the text everywhere else (`footer.html`).
-- **Hidden posts.** Now updates (`tags: [now]`) never appear in lists or feeds. The “Style Guide” post is hidden in production only. It has no category (so no tag page lists it), and `sitemap: false` and `noindex: true` in its front matter keep it out of search engines. This filter is repeated in `_includes/visible-posts.html`, `feed.xml` and `feed.json`, and `_layouts/tag.html`, `_layouts/now.html` and `_plugins/og_cards.rb` check for `now` too. Change them together. Use `{% include visible-posts.html %}` for any new post list.
+- **Hidden posts.** Now updates (`tags: [now]`) never appear in lists or feeds. The “Style Guide” post is hidden in production only. It has no category (so no tag page lists it), and `sitemap: false` and `noindex: true` in its front matter keep it out of search engines. Now updates have `sitemap: false` and `noindex: true` too. This filter is repeated in `_includes/visible-posts.html` and `feed.xml`, and `_layouts/tag.html`, `_layouts/now.html` and `_plugins/og_cards.rb` check for `now` too. Change them together. Use `{% include visible-posts.html %}` for any new post list, as `feed.json` and `llms.txt` do.
 - **Categories are tags.** `categories:` in front matter drives the “filed under Thoughts” links and the `/tags/name/` pages (jekyll-archives). Existing ones: `thoughts`, `work`, `personal`. `tags:` is only used for `now`.
-- **Every post needs `excerpt`.** It shows in feeds and link previews.
-- **Images.** `image:` in front matter becomes the hero and the share image. Without one, `og_cards.rb` assigns a generated card. Always write `alt` text for body images.
+- **Every post needs `excerpt`.** It shows in feeds and link previews. `seo_title` is optional and only changes the `<title>`.
+- **Headings in posts start at `##`.**
+- **Images.** `image:` in front matter becomes the hero and the share image. Without one, `og_cards.rb` assigns a generated card. Always write `alt` text for body images, and `image_alt` for a hero.
 - **Social preview defaults** are in `_config.yml` under `defaults`. jekyll-seo-tag renders the meta tags from `{% seo %}` in `_includes/head.html`.
 - **Styles.** Use the CSS custom properties in `_variables.scss`. Don’t hardcode colors or spacing. Any new color needs a dark-mode value in the `prefers-color-scheme: dark` block. In dark mode, yellow is for the fh mark, underlines and rules, never text. The stylesheet link is cache-busted automatically.
+- **Fonts.** `_fonts.scss` scales Georgia and Noto Serif to match FH Serif’s width, so lines don’t rewrap when the font loads. If the font files or the size of `.sentence` change, measure the scales again. The files only hold weights 400 to 700.
 - **Feeds** rewrite root-relative URLs to absolute ones through `_includes/absolute-urls.html`. Keep links and image paths in posts root-relative (`/uploads/...`).
 - **Newsletter** posts to Buttondown and opens in a new tab. The form is `_includes/newsletter-fields.html`, used on `/newsletter/`.
 - **The email address** is kept out of every page and feed to deter scrapers. `assets/js/email.js` adds it to any link marked `data-email-link` when someone uses the link, and `default.html` loads the script on pages that have one. The homepage’s link is `_includes/email-link.html`. In a post, write `[email me](/){:data-email-link="true"}`, so feed readers get a link to the homepage. Never write an address in plain text, in the site or the repo.

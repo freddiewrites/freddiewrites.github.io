@@ -10,7 +10,7 @@ Over the years, I’ve tried and tested a whole bunch of apps and utilities to m
 
 The list below is by no means exhaustive, nor will it likely read the same six months to a year from now. I’ll try to remember to keep it updated, if I can. No promises, though.
 
-### 1Password
+## 1Password
 
 I took longer than I’d like to admit to see the point in [1Password](https://1password.com/). But it’s been well over a year since I started taking it seriously, and I’m never looking back. If you’ve got a bad memory (like me) and huge amount of website and app logins to juggle (also me), this is your saviour.
 
@@ -18,25 +18,25 @@ It generates super secure passwords, saves them, and lets you log in to stuff fa
 
 Online security is important, but it’s also a lot of effort to get right. This makes it effortless. Seriously. It’s worth every penny.
 
-### Better
+## Better
 
 Ad blockers are an ethical minefield. On the one hand, online advertising (and particularly ad tracking tech) is creepy and invasive and probably worse than we all take for granted. On the other, ads pay the bills because most of us don’t pay for content online. And there’s some really great content online.
 
 [Better](https://better.fyi/) is about the best compromise in this ethical minefield. It seems to focus mainly on weeding out the worst culprits (i.e. the ad tracking that follows you around and doesn’t respect your privacy). The bonus is that disabling a lot of that stuff also makes websites much faster as your Mac isn’t trying to download so many tracking scripts.
 
-### SelfControl
+## SelfControl
 
 When my stupid monkey brain can’t focus, I flip on [SelfControl](https://selfcontrolapp.com/) so it blocks a bunch of the internet, as well as access to APIs that my third-party Twitter client (Tweetbot) uses. It’s annoying and embarrassing that I even have to physically block access to distractions. But this is by far and away the most effect way to do it.
 
 A word of warning: once you set SelfControl’s timer, there’s no way to avoid the block once its timer starts. For reals. Seriously. Don’t even try. If you do manage it, there’s a high chance you’ll be breaking something you don’t want to break.
 
-### iA Writer
+## iA Writer
 
 When you write for a living, there’s no getting around using Microsoft Word at some point. But there’s also no getting around the fact that it looks like the cockpit of a plane, when all you really want to see is the sky ahead of you. So. Many. Buttons.
 
 If and when I can, I switch to writing in [iA Writer](https://ia.net/writer). It’s beautifully designed and makes the writing process a lot calmer and more focussed. It’s Markdown friendly, exports to Word nicely, and even lets me upload straight to WordPress if I want. If you write regularly and don’t like looking at all that mess in Word, this is your app.
 
-### Vanilla
+## Vanilla
 
 We’re entering nerdy territory here, but I really like Matthew Palmer’s [Vanilla](https://matthewpalmer.net/vanilla/). So much so I paid for the upgrade to it, despite not really needing the upgrade features.
 

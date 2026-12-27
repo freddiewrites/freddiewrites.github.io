@@ -12,7 +12,7 @@ Stuart Heritage’s [hilarious take](https://www.theguardian.com/media/tvandradi
 
 ---------------
 
-### The John Lewis Christmas Ad has become its own genre
+## The John Lewis Christmas Ad has become its own genre
 
 Five years in and we’ve got a formula. High sentimental value, a couple of key characters, a twinkly soundtrack, the spirit of giving, a heartwarming ending. The names and faces change, but the moral remains the same; buy something special for someone special this Christmas.
 

@@ -8,7 +8,7 @@ The passive voice — or passive sentences — are subject to almost universal s
 
 So, in the spirit of making the complex stuff simple, I figured it might be helpful to others to write a super quick guide.
 
-### Why is passive voice so bad?
+## Why is passive voice so bad?
 
 Before we dive into what passive voice is, how to spot it, and what to do about it, let’s talk about why it’s got such a bad rap.
 
@@ -16,7 +16,7 @@ People write in the passive voice when they want to sound official or important.
 
 In the age of chatbots and smart speakers, cutting passive voice from your copy is even more important. Robots reading passive voice sound terrifying and even less human. And the last thing we want is anyone feeling terrified of your brand.
 
-### What is passive voice?
+## What is passive voice?
 
 There are a lot of ways to describe what passive voice. But this is the only one that clicked for me. Passive voice, in most (but not all) cases, involves removing I or we from the sentence, it isn’t clear who’s performing the action the sentence describes. For example:
 
@@ -32,7 +32,7 @@ See? Weird. It feels inhuman (literally), impersonal and a bit stuffy. If that�
 
 That’s it. Easy. That passive voice no longer exacts. It’s active voice now. And it feels a lot better. Don’t you think?
 
-### But wait, I have a question…
+## But wait, I have a question…
 
 **Question:** My manager says I have to write formally and I can’t say “we” in case someone takes us to court over a missing account details email. So, I can’t do it.
 

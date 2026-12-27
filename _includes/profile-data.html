@@ -1,0 +1,15 @@
+{% comment %}Tells search engines that About is a profile of one person, and which other profiles are theirs.{% endcomment %}<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": {{ page.url | absolute_url | jsonify }},
+    "mainEntity": {
+      "@type": "Person",
+      "name": {{ site.author.name | jsonify }},
+      "url": {{ "/" | absolute_url | jsonify }},
+      "description": {{ page.description | jsonify }},
+      "image": {{ "/assets/images/freddie-portrait.jpg" | absolute_url | jsonify }},
+      "sameAs": {{ site.social.links | jsonify }}
+    }
+  }
+  </script>

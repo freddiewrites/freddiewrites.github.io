@@ -7,7 +7,7 @@ closing: "That’s me. You could see [what I’m doing now](/now/), read [someth
 ---
 
 <figure class="portrait">
-  <img src="/assets/images/freddie-portrait.jpg" alt="Freddie Harrison smiling outdoors" width="800" height="801">
+  <img src="/assets/images/freddie-portrait.jpg" srcset="/assets/images/freddie-portrait-420.webp 420w, /assets/images/freddie-portrait-630.webp 630w" sizes="210px" alt="Freddie Harrison smiling outdoors" width="800" height="801">
   <figcaption>Photo: <a href="https://www.naomijanephotography.com">Naomi Jane</a></figcaption>
 </figure>
 

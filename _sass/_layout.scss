@@ -211,7 +211,7 @@ body:has(.sheet) {
   margin-bottom: var(--divider-gap);
 }
 
-.sentence + h3, .post-content > :first-child {
+.sentence + h2, .post-content > :first-child {
   margin-top: 0;
 }
 

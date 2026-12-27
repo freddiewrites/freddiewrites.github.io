@@ -7,5 +7,7 @@
   </main>
   {% unless page.layout == "home" %}{% include footer.html %}{% endunless %}
   {% if content contains "data-email-link" %}<script src="{{ '/assets/js/email.js' | relative_url }}" defer></script>{% endif %}
+  {% comment %}Browsers that support this get a page ready when someone hovers over or is about to tap its link, so it opens almost instantly. Others ignore it.{% endcomment %}
+  <script type="speculationrules">{"prerender": [{"where": {"href_matches": "/*"}, "eagerness": "moderate"}]}</script>
 </body>
 </html>
