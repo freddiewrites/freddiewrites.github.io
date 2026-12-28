@@ -1,9 +1,11 @@
+@use "sass:math";
+
 /* Self-hosted Source Serif 4 (Adobe, SIL Open Font License).
    Subset to Latin and renamed per the license; see assets/fonts/README.md. */
 @font-face {
   font-family: "FH Serif";
   src: url("/assets/fonts/fh-serif-roman.woff2") format("woff2");
-  font-weight: 200 900;
+  font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
@@ -11,7 +13,47 @@
 @font-face {
   font-family: "FH Serif";
   src: url("/assets/fonts/fh-serif-italic.woff2") format("woff2");
-  font-weight: 200 900;
+  font-weight: 400 700;
   font-style: italic;
   font-display: swap;
+}
+
+/* Stand-ins while the fonts above load. Each is a font already on the device
+   (Georgia on Apple and Windows, Noto Serif on Android), scaled so its words
+   take up about as much room as FH Serif's. Without this, more lines rewrap and
+   the page jumps when the real font arrives. FH Serif gets narrower as it gets
+   bigger, so there's a set of scales for the big sentences on a phone (26px)
+   and another for wide screens (46px). */
+$ascent: 1.036;
+$descent: 0.335;
+
+@mixin stand-in($family, $font, $weight, $style, $scale) {
+  @font-face {
+    font-family: $family;
+    src: local($font);
+    font-weight: $weight;
+    font-style: $style;
+    size-adjust: $scale * 100%;
+    ascent-override: math.div($ascent, $scale) * 100%;
+    descent-override: math.div($descent, $scale) * 100%;
+    line-gap-override: 0%;
+  }
+}
+
+/* Scales are in the order regular, bold, italic, bold italic */
+@mixin stand-ins($family, $font, $regular, $bold, $italic, $bold-italic) {
+  @include stand-in($family, $font, 400 599, normal, $regular);
+  @include stand-in($family, "#{$font} Bold", 600 700, normal, $bold);
+  @include stand-in($family, "#{$font} Italic", 400 599, italic, $italic);
+  @include stand-in($family, "#{$font} Bold Italic", 600 700, italic, $bold-italic);
+}
+
+@media (max-width: 799px) {
+  @include stand-ins("FH Georgia", "Georgia", 0.997, 0.876, 0.905, 0.833);
+  @include stand-ins("FH Noto", "Noto Serif", 0.925, 0.891, 0.881, 0.857);
+}
+
+@media (min-width: 800px) {
+  @include stand-ins("FH Georgia", "Georgia", 0.951, 0.838, 0.869, 0.796);
+  @include stand-ins("FH Noto", "Noto Serif", 0.882, 0.852, 0.846, 0.819);
 }

@@ -26,7 +26,7 @@ MANIFEST = ROOT / ".jekyll-cache" / "og-cards.json"
 SITE = ROOT / "_site"
 FONTS = ROOT / "assets" / "fonts"
 MARQUE = Path(__file__).resolve().parent / "og-marque.png"
-GRAIN = ROOT / "assets" / "images" / "card-grain.png"
+GRAIN = Path(__file__).resolve().parent / "card-grain.png"  # the site uses the WebP copy in assets/images
 HOMEPAGE_IMAGE = ROOT / "assets" / "images" / "social-image.png"
 
 W, H, PAD = 1200, 630, 90

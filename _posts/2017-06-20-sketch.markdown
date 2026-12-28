@@ -3,13 +3,14 @@ layout: post
 title:  "Helping Sketch find their voice"
 categories: work
 image: '/uploads/2018/02/Sketch-Website-Photo-by-Bram-Naus-on-Unsplash.jpg'
+image_alt: "A laptop on a wooden table showing the Sketch website, with a notebook, a glass of water, and a phone beside it"
 excerpt: Before I joined Sketch as a full-time employee, they asked me to help shape their voice.
 ---
 I got to commission some super cool people to write guest columns for us when I worked for [iCreate Magazine](http://www.futureplc.com/technology/). One of those people was Christopher Downer (who wrote about designing an ace app called Clear back in the day). Early in 2017, that came full circle when Chris got in touch to ask if I’d help Bohemian Coding (the ace folk who make [Sketch](https://www.sketch.com/)) with their copy.
 
 ---------------
 
-### What was the brief?
+## What was the brief?
 
 Sketch is well known and loved among the design community, but its developers — Bohemian Coding — felt there was room for improvement in the way they communicated the app’s rapid development.
 
@@ -19,7 +20,7 @@ Following that, I worked on their in-app prompts, subscriptions flows and the ho
 
 ---------------
 
-### What did I do?
+## What did I do?
 
 Before I got stuck in writing fresh posts, I took the opportunity to review what the team has previously published. I also looked at competitor communications, reaction from users and made a note of the kind of questions being asked after every update. With that in mind, I went about creating a consistent structure and voice that could be applied to every update post.
 
@@ -28,7 +29,7 @@ The new structure would give users some handy familiarity and allow them to easi
 > **“We move fast, and so does our excellent developer community. That’s awesome, but it means a lot of manual plugin updates. On some occasions, an older plugin might not be compatible with a new version of Sketch, which causes even more issues. With Sketch 45, we’ve taken some steps to fix this.”**
 
 <figure>
-  <img src="/uploads/2018/02/Sketch-Blog-Photo-by-Alejandro-Escamilla-on-Unsplash.jpg" alt="Hands typing on a MacBook keyboard" srcset="/uploads/2018/02/Sketch-Blog-Photo-by-Alejandro-Escamilla-on-Unsplash-960.jpg 960w, /uploads/2018/02/Sketch-Blog-Photo-by-Alejandro-Escamilla-on-Unsplash.jpg 2000w" sizes="(min-width: 1056px) 960px, 100vw" width="2000" height="1308" loading="lazy" decoding="async">
+  <img src="/uploads/2018/02/Sketch-Blog-Photo-by-Alejandro-Escamilla-on-Unsplash.jpg" alt="Hands typing on a MacBook keyboard" srcset="/uploads/2018/02/Sketch-Blog-Photo-by-Alejandro-Escamilla-on-Unsplash-960.webp 960w, /uploads/2018/02/Sketch-Blog-Photo-by-Alejandro-Escamilla-on-Unsplash.webp 2000w" sizes="(min-width: 1056px) 960px, 100vw" width="2000" height="1308" loading="lazy" decoding="async">
   <figcaption>Photo: Alejandro Escamilla / Unsplash</figcaption>
 </figure>
 

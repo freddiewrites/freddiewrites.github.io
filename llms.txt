@@ -1,0 +1,24 @@
+---
+layout: null
+---
+{% capture ignore %}{% include visible-posts.html %}{% endcapture %}# {{ site.title }}
+
+> {{ site.description | strip }}
+
+This is a personal site. The posts are Freddie’s own opinions, and older ones describe the time they were written.
+
+## About
+
+- [About]({{ site.url }}/about/): {{ site.pages | where: "url", "/about/" | map: "description" | first }}
+- [Now]({{ site.url }}/now/): What Freddie is doing at the moment
+- [Newsletter]({{ site.url }}/newsletter/): How to sign up for the occasional email
+- [All posts]({{ site.url }}/posts/): Every post by year
+
+## Posts
+{% for post in visible_posts %}
+- [{{ post.seo_title | default: post.title }}]({{ site.url }}{{ post.url }}): {{ post.excerpt | strip_html | strip }} ({{ post.date | date: "%Y" }}){% endfor %}
+
+## Feeds
+
+- [Atom feed]({{ site.url }}/feed.xml): The latest posts in full
+- [JSON feed]({{ site.url }}/feed.json): The latest posts in full, as JSON

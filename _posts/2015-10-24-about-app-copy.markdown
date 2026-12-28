@@ -3,6 +3,7 @@ layout: post
 title:  "App is performing a database migration, please be patient"
 categories: thoughts
 image: '/uploads/2015/10/app-database-migration.jpeg'
+image_alt: "A hand holding an iPhone that shows a blue screen with the message “App is performing a database migration, please be patient”"
 excerpt: Why great copy at every level of your product — and how bad copy can ruin an experience.
 ---
 I didn’t have a clue what that meant either.
@@ -23,7 +24,7 @@ Apparently there’s a database involved. Why does the app have a database? Am I
 
 ---------------
 
-### There has to be a better way
+## There has to be a better way
 
 Right, let’s give this another go. Let’s decipher the technical jargon, take some ownership for what’s going on, be a little more human about the process and give an instruction that actually benefits the user. Let’s try…
 

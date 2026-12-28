@@ -3,8 +3,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F5CB35" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
-  <title>{% if page.title %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+  {% comment %}`seo_title` in front matter changes the title in search results and tabs, but not the headline on the page{% endcomment %}
+  {% assign head_title = page.seo_title | default: page.title %}
+  <title>{% if page.layout == "home" %}{{ head_title | default: site.title }}{% elsif head_title %}{{ head_title }} · {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
   {% seo title=false %}
+  {% if page.url == "/about/" %}{% include profile-data.html %}{% endif %}
   {% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
   {% comment %}The PNG is for browsers that can't show SVG icons, so it has to work on light and dark tabs{% endcomment %}
   <link rel="icon" href="{{ "/favicon.png" | relative_url }}" type="image/png" sizes="192x192">
@@ -13,6 +16,6 @@
   <link rel="preload" href="{{ "/assets/fonts/fh-serif-roman.woff2" | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ "/assets/fonts/fh-serif-italic.woff2" | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ "/assets/css/main.css" | relative_url }}?v={{ site.time | date: "%s" }}">
-  <link rel="alternate" type="application/json" title="{{ site.title }}" href="{{ "/feed.json" | relative_url }}">
+  <link rel="alternate" type="application/feed+json" title="{{ site.title }}" href="{{ "/feed.json" | relative_url }}">
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ "/feed.xml" | relative_url }}">
 </head>

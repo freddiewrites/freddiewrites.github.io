@@ -7,7 +7,7 @@ excerpt: How one of the great technology feats of the 21st Century became a bit 
 ---
 The act of [converging technologies](https://en.wikipedia.org/wiki/Technological_convergence) is one of the great feats of the 21st Century. It’s evidenced by the meme that tends to show up in the slide decks of semi-knowledgable speakers at conferences. You know the one. There’s a desk full of objects. A calculators, a stack of books, a notepad, an alarm clock, a typewriter. In the next image, it’s a single Macintosh computer.
 
-{% include vimeoPlayer.html id=page.vimeoId %}
+{% include vimeoPlayer.html id=page.vimeoId title="The Evolution of the Desk, a video by the Harvard Innovation Lab" %}
 
 Having two separate devices for different jobs that share similar silicon has always been an inconvenience. And one that engineers have endeavoured to fix. Remember those combined TVs and VCRs? I had one in my bedroom when I was a kid. Go a little further back and there are those combined alarm clocks and tea-makers. Whenever a new thing combined two previously separate things, we were living in the future.
 

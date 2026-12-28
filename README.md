@@ -27,6 +27,7 @@ Locally, the site runs in development mode, which shows the style guide in post 
 | `assets/fonts/` | Self-hosted fonts (see the README in that folder) |
 | `uploads/` | Images used in posts |
 | `feed.xml`, `feed.json` | RSS (Atom) and JSON feeds |
+| `llms.txt` | A plain-text guide to the site for AI tools. It fills itself in |
 
 ## The design
 
@@ -49,14 +50,20 @@ title: "On editing"
 categories: thoughts
 excerpt: One or two sentences for feeds and social previews.
 image: /uploads/2026/10/editing.jpg   # optional hero image
+image_alt: What the hero image shows  # goes with image
+seo_title: How I edit my own writing   # optional title for search results
 ---
 ```
 
 - **`excerpt`** shows in feeds and link previews. Always write one.
 - **`categories`** become tags, like “filed under Thoughts,” and each one gets a page at `/tags/name/`. Existing ones: `thoughts`, `work`, `personal`.
 - **`image`** is optional. It shows full width under the title and becomes the preview image when the post is shared. Posts without one get a generated preview card with the title (see below).
+- **`image_alt`** describes the hero image for people using screen readers.
+- **`seo_title`** is optional. It replaces the title in search results and browser tabs, but not on the page. Use it when the headline doesn’t say much on its own, like “30.”
 
 ### Formatting
+
+Start headings inside a post at the second level (`##`). The title is the first level, and screen readers use the levels as an outline.
 
 The style guide post (`_posts/2026-01-13-style-guide.markdown`) shows every element. It only appears on the live site if you know its URL. The ones specific to this site:
 
@@ -87,13 +94,13 @@ Keep photos 1920px wide or smaller. On a Mac, the built-in `sips` command resize
 sips -Z 1920 photo.jpg
 ```
 
-Optionally, save a 960px copy with `-960` added to the name. Phones then download the smaller file instead:
+Then run this from the site’s folder. It saves smaller WebP copies beside the photo, including a 960px one for phones. It needs Pillow, like the preview cards below:
 
 ```sh
-sips -Z 960 photo.jpg --out photo-960.jpg
+python3 scripts/webp.py
 ```
 
-For a hero image, the post template finds the `-960` copy automatically. For images in the body of a post, add `srcset` and `sizes` to the `<img>` tag, as in `_posts/2017-03-17-offscreen.markdown`.
+For a hero image, the post template finds the copies automatically. For images in the body of a post, add `srcset` and `sizes` to the `<img>` tag, as in `_posts/2017-03-17-offscreen.markdown`. If you skip all this, the site just uses the original photo.
 
 ## Preview cards
 
@@ -123,5 +130,9 @@ Now updates are posts with `tags: [now]` in their front matter. The `/now/` page
 ---
 layout: post
 tags: [now]
+sitemap: false
+noindex: true
 ---
 ```
+
+The last two lines keep the update’s own page out of search engines, so people find `/now/` instead.

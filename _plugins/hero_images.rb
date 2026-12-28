@@ -1,7 +1,10 @@
 # Sets page.hero for posts with their own `image:`, with the image's real
 # width and height read from the file. The post layout uses these for the
-# srcset width descriptor and the width/height attributes, so the hero shows
-# at full width on high-density screens and doesn't shift the page as it loads.
+# width/height attributes, so the page doesn't shift as the hero loads.
+#
+# Also lists the WebP copies made by scripts/webp.py (photo.webp and
+# photo-960.webp) in page.hero.srcset, and passes the image's size and
+# `image_alt` on to the link preview tags.
 #
 # Runs before og_cards.rb, which replaces `image` with a preview card for
 # posts that don't have their own.
@@ -19,9 +22,24 @@ module HeroImages
         next if path.nil? || path == DEFAULT_IMAGE
 
         width, height = HeroImages.dimensions(File.join(site.source, path))
-        post.data["hero"] = { "path" => path, "width" => width, "height" => height }
+        alt = post.data["image_alt"] || post.data["title"]
+        post.data["hero"] = {
+          "path" => path, "width" => width, "height" => height, "alt" => alt,
+          "srcset" => HeroImages.srcset(site.source, path, width),
+        }
+        post.data["image"] = { "path" => path, "width" => width, "height" => height, "alt" => alt }.compact
       end
     end
+  end
+
+  # The WebP copies that exist for an image, as a srcset, or nil if there are none
+  def self.srcset(source, path, width)
+    return nil unless width
+
+    base = path.delete_suffix(File.extname(path))
+    copies = { "#{base}-960.webp" => 960, "#{base}.webp" => width }
+    copies.select! { |copy, _| File.file?(File.join(source, copy)) }
+    copies.map { |copy, w| "#{copy} #{w}w" }.join(", ") unless copies.empty?
   end
 
   # Width and height of a JPEG or PNG, read from the file header. Returns

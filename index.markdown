@@ -1,5 +1,6 @@
 ---
 layout: home
+seo_title: "Freddie Harrison, writer and marketer"
 ---
 
 {% include visible-posts.html %}{% assign older_count = visible_posts.size | minus: 2 %}

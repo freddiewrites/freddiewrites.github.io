@@ -2,14 +2,14 @@
 layout: post
 title:  "Writing great app store release notes"
 categories: thoughts
-excerpt: If you’re an indie developer trying to make yoiur mark on the App Store, don’t ignore your release notes.
+excerpt: If you’re an indie developer trying to make your mark on the App Store, don’t ignore your release notes.
 ---
-### Learning from the good, the average and the ugly
+## Learning from the good, the average and the ugly
 I’ve written before about how [great copy should live everywhere](/journal/2015/about-app-copy/). If you’re an indie developer trying to make your mark on the App Store, ensuring that the copy inside and around your app is written to win over users can only be a good thing. Not convinced? Here are a few reasons why:
 
 **It doesn’t have to be hard.** If you’ve ever stood in front of a stranger and explained how your app works to the point where they’re smiling, you’ve pretty much nailed it already. Write whatever you said down and you’ve got a solid starting point.
 
-**You’ll delight the nerds.** That’s right, the people (like me) who are prepared to pay money for your app and probably pay again for the next major update or release. Nerds like us notice notice the little things like personalised error messages or on-boarding tutorials and we’ll return the favour by evangelising about your app to anyone who’ll listen. That’s free marketing, right there.
+**You’ll delight the nerds.** That’s right, the people (like me) who are prepared to pay money for your app and probably pay again for the next major update or release. Nerds like us notice the little things like personalised error messages or on-boarding tutorials and we’ll return the favour by evangelising about your app to anyone who’ll listen. That’s free marketing, right there.
 
 **A lot of the time, it’s free!** Of course, if you hire a copywriter it will cost money (and as a copywriter, I’d recommend it), but places like the release notes you can find in the Updates tab of the App Store don’t charge extra when you write something nice.
 
@@ -20,11 +20,11 @@ Are you convinced yet? Good. Now, let’s get down to the business of writing gr
 ---------------
 
 <figure>
-  <img src="/uploads/2018/02/good-app-release-notes.jpeg" alt="Three iPhones showing release notes from Swarm, DICE, and SpareRoom" width="1000" height="682" loading="lazy" decoding="async">
+  <img src="/uploads/2018/02/good-app-release-notes.jpeg" alt="Three iPhones showing release notes from Swarm, DICE, and SpareRoom" srcset="/uploads/2018/02/good-app-release-notes.webp 1000w" sizes="(min-width: 1056px) 960px, 100vw" width="1000" height="682" loading="lazy" decoding="async">
   <figcaption>The good: Swarm, DICE, and SpareRoom get it right</figcaption>
 </figure>
 
-### The Good
+## The Good
 Above are some of the best release notes I’ve noticed recently. Before you say it, I know these are all from relatively big developers (Swarm being the biggest, here), but as we’ll see later on, release notes from big developers are a real mixed bag. And they’re where you, you brilliant indie dev, can differenciate yourself.
 
 What makes these so great? A few things:
@@ -38,11 +38,11 @@ What makes these so great? A few things:
 ---------------
 
 <figure>
-  <img src="/uploads/2018/02/bad-app-release-notes.jpeg" alt="Three iPhones showing release notes from Snapchat, Google Maps, and Fantastical" width="1000" height="682" loading="lazy" decoding="async">
+  <img src="/uploads/2018/02/bad-app-release-notes.jpeg" alt="Three iPhones showing release notes from Snapchat, Google Maps, and Fantastical" srcset="/uploads/2018/02/bad-app-release-notes.webp 1000w" sizes="(min-width: 1056px) 960px, 100vw" width="1000" height="682" loading="lazy" decoding="async">
   <figcaption>The average: Snapchat, Google Maps, and Fantastical miss opportunities</figcaption>
 </figure>
 
-### The Average
+## The Average
 
 These are all pretty average examples of release notes — in every sense. They’ve both average in terms of quality and average in terms of them being the most common style of release notes I see in my Updates tab. Here’s why they’re not good, though:
 
@@ -55,11 +55,11 @@ These are all pretty average examples of release notes — in every sense. T
 ---------------
 
 <figure>
-  <img src="/uploads/2018/02/ugly-app-release-notes.jpeg" alt="Three iPhones showing lazy release notes from Facebook, Instagram, and Messenger" width="1000" height="682" loading="lazy" decoding="async">
+  <img src="/uploads/2018/02/ugly-app-release-notes.jpeg" alt="Three iPhones showing lazy release notes from Facebook, Instagram, and Messenger" srcset="/uploads/2018/02/ugly-app-release-notes.webp 1000w" sizes="(min-width: 1056px) 960px, 100vw" width="1000" height="682" loading="lazy" decoding="async">
   <figcaption>The ugly: Facebook, Instagram, and Messenger phone it in</figcaption>
 </figure>
 
-### The Ugly
+## The Ugly
 
 Okay, let’s keep this short. Don’t state the obvious. I know you “make frequent updates to the app” because you’re in my updates tab every week with the same terrible message. Of course I’m going to “get the latest version” because automatic updates are a thing. You are telling me nothing helpful here. Nothing at all. All you’re telling me is that you’re lazy when it comes to communicating with your users.
 
@@ -67,7 +67,7 @@ If you’re still not sure what’s wrong with this last batch of examples, plea
 
 ---------------
 
-### But does anyone even read these?
+## But does anyone even read these?
 
 That’s a very good question! Not as many people read these since Apple made automatic updates a thing, but some people still do, is my answer. The thing is, it doesn’t matter whether four, 40 or 40,000 people read your release notes. The people that do are the people that judge you on your attention to detail, after all, they’re interested in the fine details of your point update. Please them with appropriately detailed, entertaining and useful release notes and you’ll turn a user into a fan. I’m sure of it.
 

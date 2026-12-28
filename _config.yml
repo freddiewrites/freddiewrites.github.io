@@ -61,6 +61,18 @@ jekyll-archives:
   permalinks:
     category: /tags/:name/
 
+# Search titles and descriptions for the topic pages, used by _plugins/topic_pages.rb
+topics:
+  thoughts:
+    title: "Thoughts on writing, technology and life"
+    description: "Everything Freddie Harrison has filed under Thoughts, from writing advice to life with a phone."
+  work:
+    title: "Posts about work"
+    description: "Projects, clients and new jobs, from Freddie Harrison’s years as a freelance writer to joining Sketch."
+  personal:
+    title: "Personal posts"
+    description: "Freddie Harrison on the less work-related things: turning 30, a look back at 2024 and more."
+
 sass:
   sass_dir: _sass
   style: compressed
