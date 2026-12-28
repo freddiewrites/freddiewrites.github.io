@@ -19,7 +19,8 @@
 }
 
 /* Stand-ins while the fonts above load. Each is a font already on the device
-   (Georgia on Apple and Windows, Noto Serif on Android), scaled so its words
+   (Georgia on Apple and Windows, Noto Serif on Android, Liberation Serif on
+   Linux, which speed tests like Lighthouse often run on), scaled so its words
    take up about as much room as FH Serif's. Without this, more lines rewrap and
    the page jumps when the real font arrives. FH Serif gets narrower as it gets
    bigger, so there's a set of scales for the big sentences on a phone (26px)
@@ -51,9 +52,11 @@ $descent: 0.335;
 @media (max-width: 799px) {
   @include stand-ins("FH Georgia", "Georgia", 0.997, 0.876, 0.905, 0.833);
   @include stand-ins("FH Noto", "Noto Serif", 0.925, 0.891, 0.881, 0.857);
+  @include stand-ins("FH Liberation", "Liberation Serif", 1.092, 1.051, 1.016, 1.053);
 }
 
 @media (min-width: 800px) {
   @include stand-ins("FH Georgia", "Georgia", 0.951, 0.838, 0.869, 0.796);
   @include stand-ins("FH Noto", "Noto Serif", 0.882, 0.852, 0.846, 0.819);
+  @include stand-ins("FH Liberation", "Liberation Serif", 1.041, 1.006, 0.976, 1.007);
 }

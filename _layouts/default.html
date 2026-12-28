@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 {% include head.html %}
-<body>
+{% comment %}iPhones only show a link being pressed on pages that listen for touches, so this listens and does nothing{% endcomment %}
+<body ontouchstart="">
   <main>
     {{ content }}
   </main>

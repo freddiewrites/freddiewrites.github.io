@@ -1,3 +1,16 @@
+/* Pages fade into each other. Browsers that can't do this, and people who have
+   asked their device for less motion, get an ordinary cut */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.2s;
+}
+
 /* The card fills every page. `html` gets the color too, so it shows when
    the page is pulled past its edges on a phone */
 html {
@@ -110,10 +123,18 @@ main {
     font-weight: 450;
     font-style: normal;
     text-underline-offset: 0.24em;
+    text-decoration-color: var(--underline-faint);
+    text-decoration-thickness: 1px;
 
-    &:not(:hover) {
-      text-decoration-color: var(--underline-faint);
-      text-decoration-thickness: 1px;
+    @media (hover: hover) {
+      &:hover {
+        text-decoration-color: var(--underline-color);
+      }
+    }
+
+    &:active {
+      text-decoration-color: var(--underline-color);
+      text-decoration-thickness: 0.17em;
     }
   }
 }
@@ -160,6 +181,18 @@ main {
 .mark-home {
   width: clamp(60px, 6vw, 80px);
   margin-bottom: clamp(6px, 1.4vw, 18px);
+}
+
+/* The mark at the foot of a page is a link home. It sinks a little when pressed */
+.site-footer .mark {
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 0.2s ease-out;
+
+    &:active {
+      transform: scale(0.92);
+      transition-duration: 0.05s;
+    }
+  }
 }
 
 .site-footer {

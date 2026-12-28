@@ -72,8 +72,25 @@ a {
   text-decoration-thickness: 0.075em;
   text-underline-offset: 0.17em;
 
-  &:hover {
+  /* The underline swells when pointed at or pressed. Phones keep a hover after
+     a tap, so only devices with a real pointer get the hover style */
+  @media (hover: hover) {
+    &:hover {
+      text-decoration-thickness: 0.17em;
+    }
+  }
+
+  &:active {
     text-decoration-thickness: 0.17em;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: text-decoration-thickness 0.15s ease-out, text-decoration-color 0.15s ease-out;
+
+    /* Thicken at once when pressed, so a quick tap shows, then ease back */
+    &:active {
+      transition-duration: 0s;
+    }
   }
 }
 

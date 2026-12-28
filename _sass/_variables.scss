@@ -45,7 +45,7 @@
   --divider-gap: clamp(28px, 3vw, 40px);  /* above and below the short dividers */
 
   /* Typography */
-  --font-body: "FH Serif", "FH Georgia", "FH Noto", Georgia, "Times New Roman", serif;
+  --font-body: "FH Serif", "FH Georgia", "FH Noto", "FH Liberation", Georgia, "Times New Roman", serif;
   --font-code: "SF Mono", "Monaco", "Inconsolata", "Fira Code", monospace;
   --text-body: clamp(1.125rem, 1.6vw, 1.3125rem);
   --text-note: clamp(1.125rem, 1.55vw, 1.25rem);
